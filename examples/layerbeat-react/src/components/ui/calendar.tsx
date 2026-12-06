@@ -103,7 +103,7 @@ function Calendar({
 					"font-semibold select-none",
 					captionLayout === "label"
 						? "text-sm"
-						: "flex h-7 items-center gap-1 rounded-md pr-1.5 pl-2 text-[13px] font-medium [&>svg]:size-3.5 [&>svg]:text-muted-foreground",
+						: "flex h-7 items-center gap-1 rounded-md pe-1.5 ps-2 text-[13px] font-medium [&>svg]:size-3.5 [&>svg]:text-muted-foreground",
 					defaultClassNames.caption_label,
 				),
 				month_grid: cn("w-full border-collapse", defaultClassNames.month_grid),
@@ -126,12 +126,12 @@ function Calendar({
 					defaultClassNames.day,
 				),
 				range_start: cn(
-					"relative isolate z-0 rounded-l-(--cell-radius) bg-accent",
+					"relative isolate z-0 rounded-s-(--cell-radius) bg-accent",
 					defaultClassNames.range_start,
 				),
 				range_middle: cn("rounded-none", defaultClassNames.range_middle),
 				range_end: cn(
-					"relative isolate z-0 rounded-r-(--cell-radius) bg-accent",
+					"relative isolate z-0 rounded-e-(--cell-radius) bg-accent",
 					defaultClassNames.range_end,
 				),
 				today: cn("rounded-(--cell-radius)", defaultClassNames.today),
@@ -160,12 +160,12 @@ function Calendar({
 				Chevron: ({ className, orientation, ...props }) => {
 					if (orientation === "left") {
 						return (
-							<CaretLeftIcon className={cn("size-4", className)} {...props} />
+							<CaretLeftIcon className={cn("size-4 rtl:rotate-180", className)} {...props} />
 						);
 					}
 					if (orientation === "right") {
 						return (
-							<CaretRightIcon className={cn("size-4", className)} {...props} />
+							<CaretRightIcon className={cn("size-4 rtl:rotate-180", className)} {...props} />
 						);
 					}
 					return (

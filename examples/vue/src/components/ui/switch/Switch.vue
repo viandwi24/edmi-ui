@@ -43,7 +43,7 @@ const defaultValue = computed(() => ((props.defaultValue as unknown) === "" ? tr
     <SwitchThumb
       data-slot="switch-thumb"
       :class="cn(
-        'pointer-events-none ml-[3px] block rounded-full bg-white shadow-[0_0_0_1px_rgb(0_0_0/0.1)] transition-transform group-data-[size=default]/switch:size-[18px] group-data-[size=sm]/switch:size-3 group-data-[size=default]/switch:data-[state=checked]:translate-x-4 group-data-[size=sm]/switch:data-[state=checked]:translate-x-3.5',
+        'pointer-events-none ms-[3px] block rounded-full bg-white shadow-[0_0_0_1px_rgb(0_0_0/0.1)] transition-transform group-data-[size=default]/switch:size-[18px] group-data-[size=sm]/switch:size-3 group-data-[size=default]/switch:data-[state=checked]:translate-x-4 rtl:group-data-[size=default]/switch:data-[state=checked]:-translate-x-4 group-data-[size=sm]/switch:data-[state=checked]:translate-x-3.5 rtl:group-data-[size=sm]/switch:data-[state=checked]:-translate-x-3.5 motion-reduce:transition-none',
         raised && 'bg-linear-to-b from-white to-[#eeede9] shadow-thumb',
       )"
     >

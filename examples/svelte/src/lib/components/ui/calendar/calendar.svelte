@@ -65,13 +65,13 @@ get along, so we shut typescript up by casting `value` to `never`.
 					data-slot="calendar-prev-button"
 					class={cn(buttonVariants({ variant: "outline" }), calendarNavButtonClass)}
 				>
-					<CaretLeftIcon class="size-4" />
+					<CaretLeftIcon class="size-4 rtl:rotate-180" />
 				</CalendarPrimitive.PrevButton>
 				<CalendarPrimitive.NextButton
 					data-slot="calendar-next-button"
 					class={cn(buttonVariants({ variant: "outline" }), calendarNavButtonClass)}
 				>
-					<CaretRightIcon class="size-4" />
+					<CaretRightIcon class="size-4 rtl:rotate-180" />
 				</CalendarPrimitive.NextButton>
 			</nav>
 			{#each months as month, monthIndex (month)}

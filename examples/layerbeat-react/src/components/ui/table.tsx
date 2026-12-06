@@ -80,7 +80,7 @@ function TableHead({
 			data-slot="table-head"
 			data-numeric={numeric ? "" : undefined}
 			className={cn(
-				"px-3 py-2.5 text-left align-middle text-[12.5px] font-medium whitespace-nowrap text-muted-foreground data-[numeric]:text-right [&:has([role=checkbox])]:pr-0",
+				"px-3 py-2.5 text-start align-middle text-[12.5px] font-medium whitespace-nowrap text-muted-foreground data-[numeric]:text-end [&:has([role=checkbox])]:pe-0",
 				className,
 			)}
 			{...props}
@@ -104,7 +104,7 @@ function TableCell({
 			data-numeric={numeric ? "" : undefined}
 			data-trend={trend}
 			className={cn(
-				"p-3 align-middle whitespace-nowrap data-[numeric]:text-right data-[numeric]:font-mono data-[numeric]:tabular-nums data-[trend=down]:text-destructive-text data-[trend=up]:text-success-text [&:has([role=checkbox])]:pr-0",
+				"p-3 align-middle whitespace-nowrap data-[numeric]:text-end data-[numeric]:font-mono data-[numeric]:tabular-nums data-[trend=down]:text-destructive-text data-[trend=up]:text-success-text [&:has([role=checkbox])]:pe-0",
 				className,
 			)}
 			{...props}

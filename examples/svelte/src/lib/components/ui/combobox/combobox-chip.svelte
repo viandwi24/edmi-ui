@@ -23,7 +23,7 @@
 	bind:this={ref}
 	data-slot="combobox-chip"
 	class={cn(
-		"flex h-[22px] w-fit items-center justify-center gap-1 rounded-md border border-border bg-secondary px-1.5 text-xs font-medium whitespace-nowrap text-secondary-foreground has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50 has-data-[slot=combobox-chip-remove]:pr-0",
+		"flex h-[22px] w-fit items-center justify-center gap-1 rounded-md border border-border bg-secondary px-1.5 text-xs font-medium whitespace-nowrap text-secondary-foreground has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50 has-data-[slot=combobox-chip-remove]:pe-0",
 		className
 	)}
 	{...restProps}
@@ -33,7 +33,7 @@
 		<Button
 			variant="ghost"
 			size="icon-xs"
-			class="-ml-1 size-5 opacity-50 hover:opacity-100"
+			class="-ms-1 size-5 opacity-50 hover:opacity-100"
 			data-slot="combobox-chip-remove"
 			aria-label="Remove"
 			{disabled}

@@ -32,7 +32,7 @@ const months = computed(() => createYear({ dateObj: props.date }))
 const wrap =
   "relative rounded-md border border-input bg-card has-focus:border-ring has-focus:shadow-ring"
 const label =
-  "pointer-events-none flex h-7 items-center gap-1 rounded-md pr-1.5 pl-2 text-[13px] font-medium [&>svg]:size-3.5 [&>svg]:text-muted-foreground"
+  "pointer-events-none flex h-7 items-center gap-1 rounded-md pe-1.5 ps-2 text-[13px] font-medium [&>svg]:size-3.5 [&>svg]:text-muted-foreground"
 const select = "absolute inset-0 w-full cursor-pointer bg-popover opacity-0"
 </script>
 

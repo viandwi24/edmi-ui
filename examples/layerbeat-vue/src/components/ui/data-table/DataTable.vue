@@ -73,11 +73,11 @@ const filterInput = computed(() =>
 	<div data-slot="data-table" :class="cn('w-full space-y-3', props.class)">
 		<div class="flex flex-wrap items-center gap-2">
 			<div v-if="filterInput" class="relative w-full max-w-[260px]">
-				<PhMagnifyingGlass class="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground" />
+				<PhMagnifyingGlass class="pointer-events-none absolute top-1/2 start-3 size-3.5 -translate-y-1/2 text-muted-foreground" />
 				<Input
 					:placeholder="filterPlaceholder"
 					:model-value="(filterInput.getFilterValue() as string) ?? ''"
-					class="h-9 pl-8"
+					class="h-9 ps-8"
 					@update:model-value="(value) => filterInput?.setFilterValue(value)"
 				/>
 			</div>

@@ -73,7 +73,7 @@ function toggle(value: string, checked: boolean) {
 					@update:model-value="(checked: boolean) => toggle(option.value, !!checked)"
 				>
 					{{ option.label }}
-					<span class="ml-auto font-mono text-xs text-muted-foreground">
+					<span class="ms-auto font-mono text-xs text-muted-foreground">
 						{{ facets?.get(option.value) ?? 0 }}
 					</span>
 				</DropdownMenuCheckboxItem>

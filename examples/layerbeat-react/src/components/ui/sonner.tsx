@@ -44,7 +44,7 @@ const Toaster = ({
 					<XCircleIcon className="size-4 text-destructive-text" />
 				),
 				loading: (
-					<SpinnerIcon className="size-4 animate-spin" />
+					<SpinnerIcon className="size-4 animate-spin motion-reduce:animate-none" />
 				),
 			}}
 			style={

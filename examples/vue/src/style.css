@@ -407,4 +407,8 @@
 	[data-elevation="floating"] {
 		background-origin: border-box;
 	}
+	[data-elevation="raised"],
+	[data-elevation="floating"] {
+		background-origin: border-box;
+	}
 }

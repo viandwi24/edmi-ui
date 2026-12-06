@@ -8,10 +8,10 @@ import { cn } from '@/lib/utils'
 import { type Elevation, useElevation } from '@/components/ui/elevation'
 
 // Array value: 1 = single, 2 = range, 3+ = multiple thumbs.
-const props = withDefaults(defineProps<SliderRootProps & { class?: HTMLAttributes["class"], elevation?: Elevation }>(), { elevation: undefined })
+const props = withDefaults(defineProps<SliderRootProps & { class?: HTMLAttributes["class"], elevation?: Elevation, ariaLabel?: string }>(), { elevation: undefined })
 const emits = defineEmits<SliderRootEmits>()
 
-const delegatedProps = reactiveOmit(props, "class", "elevation")
+const delegatedProps = reactiveOmit(props, "class", "elevation", "ariaLabel")
 
 const level = useElevation(() => props.elevation, "handle")
 const raised = computed(() => level.value === "raised" || level.value === "floating")
@@ -44,6 +44,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
     <SliderThumb
       v-for="(_, key) in modelValue"
       :key="key"
+      :aria-label="props.ariaLabel ? (modelValue && modelValue.length > 1 ? `${props.ariaLabel} ${key + 1}` : props.ariaLabel) : undefined"
       data-slot="slider-thumb"
       :class="cn(
         'relative block size-[18px] shrink-0 rounded-full border border-brand-edge bg-white transition-shadow outline-none select-none after:absolute after:-inset-2 focus-visible:shadow-[0_0_0_4px_var(--ring-soft)] data-[dragging]:shadow-[0_0_0_4px_var(--ring-soft)] active:shadow-[0_0_0_4px_var(--ring-soft)] disabled:pointer-events-none',

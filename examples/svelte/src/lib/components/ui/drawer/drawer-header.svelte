@@ -13,7 +13,7 @@
 <div
 	bind:this={ref}
 	data-slot="drawer-header"
-	class={cn("flex flex-col gap-1 text-center group-data-[vaul-drawer-direction=left]/drawer-content:text-left group-data-[vaul-drawer-direction=right]/drawer-content:text-left", className)}
+	class={cn("flex flex-col gap-1 text-center group-data-[vaul-drawer-direction=left]/drawer-content:text-start group-data-[vaul-drawer-direction=right]/drawer-content:text-start", className)}
 	{...restProps}
 >
 	{@render children?.()}

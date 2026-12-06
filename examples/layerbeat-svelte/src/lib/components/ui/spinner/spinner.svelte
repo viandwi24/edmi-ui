@@ -17,4 +17,4 @@
 	}: SVGAttributes<SVGSVGElement> = $props();
 </script>
 
-<SpinnerIcon data-slot="spinner" {role} {...name != null ? { name } : {}} {...color != null ? { color } : {}} {...stroke != null ? { stroke } : {}} {...legacyClassName != null ? { className: legacyClassName } : {}} aria-label={ariaLabel} class={cn("size-4 animate-spin", className)} {...restProps} />
+<SpinnerIcon data-slot="spinner" {role} {...name != null ? { name } : {}} {...color != null ? { color } : {}} {...stroke != null ? { stroke } : {}} {...legacyClassName != null ? { className: legacyClassName } : {}} aria-label={ariaLabel} class={cn("size-4 animate-spin motion-reduce:animate-none", className)} {...restProps} />

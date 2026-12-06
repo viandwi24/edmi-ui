@@ -7,7 +7,7 @@ import { computed } from "vue"
 import { cn } from '@/lib/utils'
 import { useCommand } from "."
 
-const props = defineProps<SeparatorProps & { class?: HTMLAttributes["class"] }>()
+const props = withDefaults(defineProps<SeparatorProps & { class?: HTMLAttributes["class"] }>(), { decorative: true })
 
 const delegatedProps = reactiveOmit(props, "class")
 

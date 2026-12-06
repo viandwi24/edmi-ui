@@ -53,7 +53,7 @@ const checked = computed(() => {
   }
 
   // A skipped item clears every answer, including controlled ones.
-  return item.status.value === "skipped" ? false : props.checked!
+  return item.status.value === "skipped" ? false : (props.checked ?? false)
 })
 const type = computed(() => (item.multiple.value ? "checkbox" : "radio"))
 const shortcut = computed(() =>
@@ -122,7 +122,7 @@ watch(() => props.defaultChecked, (defaultChecked) => {
 
 watch([() => props.checked, item.resetVersion], () => {
   if (controlled.value) {
-    item.syncControlledAnswerSelection(answerId, props.checked!)
+    item.syncControlledAnswerSelection(answerId, (props.checked ?? false))
   }
 }, { immediate: true })
 
@@ -135,7 +135,7 @@ watch([checked, inputElement, () => props.defaultChecked, item.resetVersion], ()
 
   // Keep the native reset target aligned with the questionnaire owned default,
   // including controlled choices whose `checked` prop stays authoritative.
-  inputElement.value.defaultChecked = controlled.value ? props.checked! : props.defaultChecked
+  inputElement.value.defaultChecked = controlled.value ? (props.checked ?? false) : props.defaultChecked
 
   syncCheckedElement()
 }, { flush: "post" })

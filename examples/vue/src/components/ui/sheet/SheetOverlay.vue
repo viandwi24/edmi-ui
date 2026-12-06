@@ -14,7 +14,7 @@ const delegatedProps = reactiveOmit(props, 'class')
   <DialogOverlay
     data-slot="sheet-overlay"
     v-bind="delegatedProps"
-    :class="cn('fixed inset-0 z-50 bg-overlay data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0', props.class)"
+    :class="cn('fixed inset-0 z-50 bg-overlay data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=open]:motion-reduce:animate-none data-[state=closed]:motion-reduce:animate-none', props.class)"
   >
     <slot />
   </DialogOverlay>

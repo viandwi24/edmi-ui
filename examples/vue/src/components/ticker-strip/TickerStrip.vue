@@ -14,12 +14,12 @@ const props = defineProps<{
 }>()
 
 const isDown = (s: string) => /^[-−–]/.test(s.trim())
-const cell = 'block min-w-[150px] flex-1 px-[18px] py-3.5 not-first:border-l not-first:border-border'
+const cell = 'block min-w-[150px] flex-1 px-[18px] py-3.5 not-first:border-s not-first:border-border'
 </script>
 
 <template>
   <!-- Horizontal row of price cells (avatar + symbol, mono price, up/down change). -->
-  <Card :elevation="elevation" data-slot="ticker-strip" :class="cn('flex-row gap-0 overflow-x-auto p-0', props.class)">
+  <Card :elevation="elevation" data-slot="ticker-strip" tabindex="0" :class="cn('flex-row gap-0 overflow-x-auto p-0 outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring', props.class)">
     <component
       :is="item.href ? 'a' : 'div'"
       v-for="item in items"

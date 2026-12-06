@@ -9,5 +9,5 @@ const props = defineProps<{
 </script>
 
 <template>
-  <PhCircleNotch data-slot="spinner" role="status" aria-label="Loading" :class="cn('size-4 animate-spin', props.class)" />
+  <PhCircleNotch data-slot="spinner" role="status" aria-label="Loading" :class="cn('size-4 animate-spin motion-reduce:animate-none', props.class)" />
 </template>

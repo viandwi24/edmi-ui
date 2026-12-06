@@ -46,7 +46,7 @@ function ProgressIndicator({
 		<ProgressPrimitive.Indicator
 			data-slot="progress-indicator"
 			className={cn(
-				"h-full rounded-full bg-primary transition-all [[data-variant=brand]_&]:bg-brand",
+				"h-full rounded-full bg-primary transition-all [[data-variant=brand]_&]:bg-brand motion-reduce:transition-none",
 				className,
 			)}
 			{...props}
@@ -68,7 +68,7 @@ function ProgressValue({ className, ...props }: ProgressPrimitive.Value.Props) {
 	return (
 		<ProgressPrimitive.Value
 			className={cn(
-				"ml-auto font-mono text-[13px] text-muted-foreground tabular-nums",
+				"ms-auto font-mono text-[13px] text-muted-foreground tabular-nums",
 				className,
 			)}
 			data-slot="progress-value"

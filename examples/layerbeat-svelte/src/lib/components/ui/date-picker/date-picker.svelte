@@ -9,14 +9,20 @@
 
 	// Date Picker = composition, not a component: Popover + outline Button + Calendar.
 	let {
+		ref = $bindable(null),
 		value = $bindable(),
+		defaultValue,
+		onValueChange,
 		placeholder = "Pick a date",
 		locale = "en-US",
 		disabled = false,
 		elevation = "auto",
 		class: className,
 	}: {
+		ref?: HTMLButtonElement | null;
 		value?: DateValue;
+		defaultValue?: DateValue;
+		onValueChange?: (value: DateValue | undefined) => void;
 		placeholder?: string;
 		locale?: string;
 		disabled?: boolean;
@@ -27,6 +33,10 @@
 
 	let open = $state(false);
 
+	// uncontrolled start value (`bind:value` still wins once it is set)
+	// svelte-ignore state_referenced_locally
+	if (value === undefined && defaultValue !== undefined) value = defaultValue;
+
 	const formatter = $derived(new DateFormatter(locale, { dateStyle: "long" }));
 </script>
 
@@ -34,15 +44,17 @@
 	<Popover.Trigger>
 		{#snippet child({ props })}
 			<Button
+				bind:ref
 				variant="outline"
 				{elevation}
 				{disabled}
 				data-empty={!value}
 				class={cn(
-					"w-[240px] justify-start text-left font-normal data-[empty=true]:text-muted-foreground",
+					"w-[240px] justify-start text-start font-normal data-[empty=true]:text-muted-foreground",
 					className
 				)}
 				{...props}
+				data-slot="date-picker"
 			>
 				<CalendarBlankIcon  />
 				{value ? formatter.format(value.toDate(getLocalTimeZone())) : placeholder}
@@ -56,7 +68,10 @@
 			captionLayout="dropdown"
 			{locale}
 			{elevation}
-			onValueChange={() => (open = false)}
+			onValueChange={(next) => {
+				onValueChange?.(next);
+				open = false;
+			}}
 		/>
 	</Popover.Content>
 </Popover.Root>

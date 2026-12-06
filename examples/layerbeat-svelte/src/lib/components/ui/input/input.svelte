@@ -16,8 +16,8 @@
 	const fieldElevation = {
 		sunken: "border-sk-bd bg-sk-bg shadow-sunken focus-visible:bg-card",
 		flat: "",
-		raised: "border-transparent shadow-raised",
-		floating: "border-transparent shadow-floating",
+		raised: "border-transparent bg-[image:linear-gradient(var(--bv-face-b),var(--bv-face-b))] shadow-raised focus-visible:border-ring focus-visible:shadow-ring",
+		floating: "border-transparent bg-[image:linear-gradient(var(--bv-face-b),var(--bv-face-b))] shadow-floating focus-visible:border-ring focus-visible:shadow-ring",
 	};
 
 
@@ -28,7 +28,6 @@
 		files = $bindable(),
 		class: className,
 		elevation = "auto",
-		"data-slot": dataSlot = "input",
 		...restProps
 	}: Props = $props();
 
@@ -38,7 +37,7 @@
 {#if type === "file"}
 	<input
 		bind:this={ref}
-		data-slot={dataSlot}
+		data-slot="input"
 		class={cn(
 			"flex h-9 w-full min-w-0 items-center gap-2 rounded-md border border-input bg-card px-3 text-sm text-foreground outline-none file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:shadow-ring disabled:cursor-not-allowed disabled:bg-muted disabled:opacity-50 aria-invalid:border-destructive aria-invalid:shadow-ring-error",
 			fieldElevation[level.current],
@@ -52,7 +51,7 @@
 {:else}
 	<input
 		bind:this={ref}
-		data-slot={dataSlot}
+		data-slot="input"
 		class={cn(
 			"flex h-9 w-full min-w-0 items-center gap-2 rounded-md border border-input bg-card px-3 text-sm text-foreground outline-none file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground placeholder:text-muted-foreground focus-visible:border-ring focus-visible:shadow-ring disabled:cursor-not-allowed disabled:bg-muted disabled:opacity-50 aria-invalid:border-destructive aria-invalid:shadow-ring-error",
 			fieldElevation[level.current],

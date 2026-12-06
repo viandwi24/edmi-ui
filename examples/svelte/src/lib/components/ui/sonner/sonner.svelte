@@ -48,7 +48,7 @@
 	{...restProps}
 >
 	{#snippet loadingIcon()}
-		<SpinnerIcon class="size-4 animate-spin" />
+		<SpinnerIcon class="size-4 animate-spin motion-reduce:animate-none" />
 	{/snippet}
 	{#snippet successIcon()}
 		<CheckCircleIcon class="size-4 text-success-text" />

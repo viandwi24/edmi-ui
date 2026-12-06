@@ -24,6 +24,6 @@ const forwardedProps = useForwardProps(delegatedProps)
     :class="cn(navigationMenuTriggerStyle(), 'group', props.class)"
   >
     <slot />
-    <PhCaretDown class="relative top-px ml-1 size-3 transition duration-300 group-data-[state=open]:rotate-180" aria-hidden="true" />
+    <PhCaretDown class="relative top-px ms-1 size-3 transition duration-300 group-data-[state=open]:rotate-180 motion-reduce:transition-none" aria-hidden="true" />
   </NavigationMenuTrigger>
 </template>

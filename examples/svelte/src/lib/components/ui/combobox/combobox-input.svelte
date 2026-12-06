@@ -58,6 +58,7 @@
 						size="icon-xs"
 						variant="ghost"
 						data-slot="combobox-trigger"
+						aria-label="Toggle options"
 						class="group-has-data-[slot=combobox-clear]/input-group:hidden data-[state=open]:bg-transparent"
 						{disabled}
 					>

@@ -35,7 +35,7 @@ withDefaults(
 <template>
 	<DropdownMenu>
 		<DropdownMenuTrigger as-child>
-			<Button variant="outline" size="sm" :elevation="elevation" class="ml-auto">
+			<Button variant="outline" size="sm" :elevation="elevation" class="ms-auto">
 				<PhSidebarSimple />
 				Columns
 				<PhCaretDown />

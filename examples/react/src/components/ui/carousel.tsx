@@ -1,3 +1,5 @@
+"use client";
+
 import { cn } from "cn";
 import useEmblaCarousel, {
 	type UseEmblaCarouselType,
@@ -266,7 +268,7 @@ function CarouselDots({ className, ...props }: React.ComponentProps<"div">) {
 					aria-current={i === selected}
 					onClick={() => api?.scrollTo(i)}
 					className={cn(
-						"h-1.5 rounded-full outline-none transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+						"h-1.5 rounded-full outline-none transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none",
 						i === selected ? "w-6 bg-foreground" : "w-1.5 bg-input",
 					)}
 				/>

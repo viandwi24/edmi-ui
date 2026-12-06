@@ -92,7 +92,10 @@
 			answers
 				.filter((answer) => answer.type === "choice")
 				.slice(0, keys.length)
-				.flatMap((answer, index) => (keys[index] ? [[answer.id, keys[index]!] as const] : []))
+				.flatMap((answer, index) => {
+					const key = keys[index];
+					return key ? [[answer.id, key] as const] : [];
+				})
 		);
 	});
 

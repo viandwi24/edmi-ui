@@ -23,7 +23,10 @@
 
 
 	let {
+		ref = $bindable(null),
 		value = $bindable(),
+		defaultValue,
+		onValueChange,
 		placeholder = "Pick a date range",
 		locale = "en-US",
 		disabled = false,
@@ -31,7 +34,10 @@
 		elevation = "auto",
 		class: className,
 	}: {
+		ref?: HTMLButtonElement | null;
 		value?: DateRange;
+		defaultValue?: DateRange;
+		onValueChange?: (value: DateRange | undefined) => void;
 		placeholder?: string;
 		locale?: string;
 		disabled?: boolean;
@@ -41,6 +47,10 @@
 		elevation?: Elevation;
 		class?: string;
 	} = $props();
+
+	// uncontrolled start value (`bind:value` still wins once it is set)
+	// svelte-ignore state_referenced_locally
+	if (value === undefined && defaultValue !== undefined) value = defaultValue;
 
 	const tz = getLocalTimeZone();
 	const defaultPresets: DateRangePickerPreset[] = [
@@ -73,15 +83,17 @@
 	<Popover.Trigger>
 		{#snippet child({ props })}
 			<Button
+				bind:ref
 				variant="outline"
 				{elevation}
 				{disabled}
 				data-empty={!value?.start}
 				class={cn(
-					"w-[260px] justify-start text-left font-normal data-[empty=true]:text-muted-foreground",
+					"w-[260px] justify-start text-start font-normal data-[empty=true]:text-muted-foreground",
 					className
 				)}
 				{...props}
+				data-slot="date-range-picker"
 			>
 				<CalendarBlankIcon  />
 				{label}
@@ -90,19 +102,29 @@
 	</Popover.Trigger>
 	<Popover.Content class="w-auto flex-row gap-0 p-0" align="start">
 		{#if list.length > 0}
-			<div class="flex w-36 flex-col gap-0.5 border-r border-border p-1.5">
+			<div class="flex w-36 flex-col gap-0.5 border-e border-border p-1.5">
 				{#each list as preset (preset.label)}
 					<Button
 						variant="ghost"
 						size="sm"
 						class="justify-start font-normal"
-						onclick={() => (value = preset.range())}
+						onclick={() => {
+							value = preset.range();
+							onValueChange?.(value);
+						}}
 					>
 						{preset.label}
 					</Button>
 				{/each}
 			</div>
 		{/if}
-		<RangeCalendar bind:value numberOfMonths={1} captionLayout="dropdown" {locale} {elevation} />
+		<RangeCalendar
+			bind:value
+			numberOfMonths={1}
+			captionLayout="dropdown"
+			{locale}
+			{elevation}
+			onValueChange={(next) => onValueChange?.(next as DateRange)}
+		/>
 	</Popover.Content>
 </Popover.Root>

@@ -1,6 +1,6 @@
 "use client";
 
-import { Command as CommandPrimitive } from "cmdk";
+import { Command as CommandPrimitive, useCommandState } from "cmdk";
 import { cn } from "cn";
 import type * as React from "react";
 import {
@@ -128,13 +128,20 @@ function CommandGroup({
 	);
 }
 
+// cmdk's own Separator forces role="separator", which is not allowed inside a listbox. Same behaviour (hidden
+// while searching) with a presentational element.
 function CommandSeparator({
 	className,
+	alwaysRender,
 	...props
 }: React.ComponentProps<typeof CommandPrimitive.Separator>) {
+	const visible = useCommandState((state) => !state.search);
+	if (!alwaysRender && !visible) return null;
 	return (
-		<CommandPrimitive.Separator
+		<div
 			data-slot="command-separator"
+			cmdk-separator=""
+			role="presentation"
 			className={cn("-mx-1.5 my-1 h-px bg-border", className)}
 			{...props}
 		/>
@@ -156,7 +163,7 @@ function CommandItem({
 			{...props}
 		>
 			{children}
-			<CheckIcon className="ml-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100" />
+			<CheckIcon className="ms-auto opacity-0 group-has-data-[slot=command-shortcut]/command-item:hidden group-data-[checked=true]/command-item:opacity-100" />
 		</CommandPrimitive.Item>
 	);
 }
@@ -169,7 +176,7 @@ function CommandShortcut({
 		<span
 			data-slot="command-shortcut"
 			className={cn(
-				"ml-auto font-mono text-[11.5px] tracking-wide text-muted-foreground",
+				"ms-auto font-mono text-[11.5px] tracking-wide text-muted-foreground",
 				className,
 			)}
 			{...props}

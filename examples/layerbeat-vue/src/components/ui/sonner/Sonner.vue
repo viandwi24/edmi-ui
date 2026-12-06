@@ -60,7 +60,7 @@ const toastClasses = computed(() => ({
     </template>
     <template #loading-icon>
       <div>
-        <PhCircleNotch class="size-4 animate-spin" />
+        <PhCircleNotch class="size-4 animate-spin motion-reduce:animate-none" />
       </div>
     </template>
     <template #close-icon>

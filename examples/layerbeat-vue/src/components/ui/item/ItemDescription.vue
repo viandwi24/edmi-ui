@@ -10,7 +10,7 @@ const props = defineProps<{
 <template>
   <p
     data-slot="item-description"
-    :class="cn('line-clamp-2 text-left text-[12.5px] leading-normal font-normal text-muted-foreground group-data-[size=xs]/item:text-xs [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary', props.class)"
+    :class="cn('line-clamp-2 text-start text-[12.5px] leading-normal font-normal text-muted-foreground group-data-[size=xs]/item:text-xs [&>a]:underline [&>a]:underline-offset-4 [&>a:hover]:text-primary', props.class)"
   >
     <slot />
   </p>

@@ -454,4 +454,14 @@
 	pre {
 		@apply font-mono;
 	}
+	[data-elevation="raised"],
+	[data-elevation="floating"] {
+		background-origin: border-box;
+	}
+	code,
+	kbd,
+	samp,
+	pre {
+		@apply font-mono;
+	}
 }

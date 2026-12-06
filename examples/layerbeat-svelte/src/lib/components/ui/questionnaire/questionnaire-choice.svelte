@@ -60,7 +60,7 @@
 	const checked = $derived.by(() => {
 		if (!controlled) return selected;
 		// A skipped item clears every answer, including controlled ones.
-		return item.status === "skipped" ? false : checkedProp!;
+		return item.status === "skipped" ? false : (checkedProp ?? false);
 	});
 	const type = $derived(item.multiple ? "checkbox" : "radio");
 	const shortcut = $derived(
@@ -110,7 +110,7 @@
 
 	$effect(() => {
 		void item.resetVersion;
-		if (controlled) item.syncControlledAnswerSelection(answerId, checkedProp!);
+		if (controlled) item.syncControlledAnswerSelection(answerId, (checkedProp ?? false));
 	});
 
 	$effect(() => {
@@ -121,7 +121,7 @@
 	$effect(() => {
 		if (!inputElement) return;
 		// Keep the native reset target aligned with the questionnaire owned default.
-		inputElement.defaultChecked = controlled ? checkedProp! : defaultChecked;
+		inputElement.defaultChecked = controlled ? (checkedProp ?? false) : defaultChecked;
 		void checked;
 		syncCheckedElement();
 	});

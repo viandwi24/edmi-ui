@@ -299,11 +299,11 @@
 	--border: oklch(0.293 0.05 261.5);
 	--input: oklch(0.36 0.058 261.9);
 	--ring: oklch(0.648 0.189 258.5);
-	--chart-1: oklch(0.648 0.189 258.5);
-	--chart-2: oklch(0.766 0.131 216.1);
-	--chart-3: oklch(0.812 0.144 77.2);
-	--chart-4: oklch(0.69 0.174 288.9);
-	--chart-5: oklch(0.669 0.182 15.1);
+	--chart-1: oklch(0.661 0.16 261.9);
+	--chart-2: oklch(0.66 0.13 195);
+	--chart-3: oklch(0.66 0.13 75);
+	--chart-4: oklch(0.659 0.15 292);
+	--chart-5: oklch(0.659 0.17 17.8);
 	--sidebar: oklch(0.202 0.041 262.3);
 	--sidebar-foreground: oklch(0.944 0.015 257.2);
 	--sidebar-primary: oklch(0.648 0.189 258.5);
@@ -398,6 +398,10 @@
 		background-color: var(--background);
 		color: var(--foreground);
 		-webkit-font-smoothing: antialiased;
+	}
+	[data-elevation="raised"],
+	[data-elevation="floating"] {
+		background-origin: border-box;
 	}
 	[data-elevation="raised"],
 	[data-elevation="floating"] {

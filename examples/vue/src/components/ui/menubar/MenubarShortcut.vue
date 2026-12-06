@@ -11,7 +11,7 @@ const props = defineProps<{
   <span
     data-slot="menubar-shortcut"
     :class="cn(
-      `ml-auto font-mono text-[11.5px] tracking-wide text-muted-foreground`, props.class)"
+      `ms-auto font-mono text-[11.5px] tracking-wide text-muted-foreground`, props.class)"
   >
     <slot />
   </span>

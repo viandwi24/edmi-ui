@@ -94,13 +94,13 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
           data-slot="calendar-prev-button"
           :class="cn(buttonVariants({ variant: 'outline' }), calendarNavButtonClass)"
         >
-          <slot name="calendar-prev-icon"><PhCaretLeft class="size-4" /></slot>
+          <slot name="calendar-prev-icon"><PhCaretLeft class="size-4 rtl:rotate-180" /></slot>
         </RangeCalendarPrev>
         <RangeCalendarNext
           data-slot="calendar-next-button"
           :class="cn(buttonVariants({ variant: 'outline' }), calendarNavButtonClass)"
         >
-          <slot name="calendar-next-icon"><PhCaretRight class="size-4" /></slot>
+          <slot name="calendar-next-icon"><PhCaretRight class="size-4 rtl:rotate-180" /></slot>
         </RangeCalendarNext>
       </nav>
     </RangeCalendarHeader>

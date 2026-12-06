@@ -13,6 +13,7 @@ function Slider({
 	min = 0,
 	max = 100,
 	elevation,
+	"aria-label": ariaLabel,
 	...props
 }: SliderPrimitive.Root.Props & {
 	/** ✦ depth: raised +1 / floating +2 make the thumbs rise (never the track). */
@@ -55,6 +56,13 @@ function Slider({
 						// biome-ignore lint/suspicious/noArrayIndexKey: thumbs are positional
 						key={index}
 						index={index}
+						aria-label={
+							ariaLabel
+								? _values.length > 1
+									? `${ariaLabel} ${index + 1}`
+									: ariaLabel
+								: undefined
+						}
 						data-slot="slider-thumb"
 						className={cn(
 							"relative block size-[18px] shrink-0 rounded-full border border-brand-edge bg-white transition-shadow outline-none select-none after:absolute after:-inset-2 focus-visible:shadow-[0_0_0_4px_var(--ring-soft)] data-[dragging]:shadow-[0_0_0_4px_var(--ring-soft)]",

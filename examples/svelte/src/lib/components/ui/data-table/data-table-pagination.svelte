@@ -42,7 +42,7 @@
 				value={`${pagination.pageSize}`}
 				onValueChange={(value) => table.setPageSize(Number(value))}
 			>
-				<Select.Trigger size="sm" {elevation} class="w-[72px]">
+				<Select.Trigger size="sm" {elevation} class="w-[72px]" aria-label="Rows per page">
 					{pagination.pageSize}
 				</Select.Trigger>
 				<Select.Content side="top">
@@ -65,7 +65,7 @@
 				disabled={!table.getCanPreviousPage()}
 			>
 				<span class="sr-only">Go to first page</span>
-				<CaretDoubleLeftIcon  />
+				<CaretDoubleLeftIcon class="rtl:rotate-180" />
 			</Button>
 			<Button
 				variant="outline"
@@ -75,7 +75,7 @@
 				disabled={!table.getCanPreviousPage()}
 			>
 				<span class="sr-only">Go to previous page</span>
-				<CaretLeftIcon  />
+				<CaretLeftIcon class="rtl:rotate-180" />
 			</Button>
 			<Button
 				variant="outline"
@@ -85,7 +85,7 @@
 				disabled={!table.getCanNextPage()}
 			>
 				<span class="sr-only">Go to next page</span>
-				<CaretRightIcon  />
+				<CaretRightIcon class="rtl:rotate-180" />
 			</Button>
 			<Button
 				variant="outline"
@@ -96,7 +96,7 @@
 				disabled={!table.getCanNextPage()}
 			>
 				<span class="sr-only">Go to last page</span>
-				<CaretDoubleRightIcon  />
+				<CaretDoubleRightIcon class="rtl:rotate-180" />
 			</Button>
 		</div>
 	</div>

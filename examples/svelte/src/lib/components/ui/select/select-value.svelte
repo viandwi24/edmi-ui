@@ -12,6 +12,6 @@
 <SelectPrimitive.Value
 	bind:ref
 	data-slot="select-value"
-	class={cn("flex flex-1 text-left", className)}
+	class={cn("flex flex-1 text-start", className)}
 	{...restProps}
 />

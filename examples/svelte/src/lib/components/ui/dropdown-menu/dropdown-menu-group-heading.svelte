@@ -18,6 +18,6 @@
 	data-slot="dropdown-menu-group-heading"
 	data-inset={inset}
 	class={cn(
-		"px-2 pt-1.5 pb-1 text-xs font-semibold text-muted-foreground data-[inset]:pl-8", className)}
+		"px-2 pt-1.5 pb-1 text-xs font-semibold text-muted-foreground data-[inset]:ps-8", className)}
 	{...restProps}
 />

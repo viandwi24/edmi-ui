@@ -26,7 +26,7 @@
 		"absolute touch-manipulation rounded-full",
 		emblaCtx.orientation === "horizontal"
 			? "inset-y-0 -start-12 my-auto"
-			: "start-1/2 -top-12 -translate-x-1/2 rotate-90",
+			: "left-1/2 -top-12 -translate-x-1/2 rotate-90",
 		className
 	)}
 	onclick={emblaCtx.scrollPrev}

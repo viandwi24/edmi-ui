@@ -5,8 +5,7 @@
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
 
-	// eslint-disable-next-line @typescript-eslint/no-explicit-any
-	function defaultFormatter(value: any, _payload: TooltipPayload[]) {
+	function defaultFormatter(value: unknown, _payload: TooltipPayload[]) {
 		return `${value}`;
 	}
 
@@ -32,8 +31,8 @@
 		labelKey?: string;
 		hideIndicator?: boolean;
 		labelClassName?: string;
-		labelFormatter?: // eslint-disable-next-line @typescript-eslint/no-explicit-any
-			((value: any, payload: TooltipPayload[]) => string | number | Snippet) | null;
+		labelFormatter?:
+			((value: unknown, payload: TooltipPayload[]) => string | number | Snippet) | null;
 		formatter?: Snippet<
 			[
 				{
@@ -137,14 +136,14 @@
 						})}
 					{:else}
 						{#if itemConfig?.icon}
-							<itemConfig.icon />
+							<itemConfig.icon aria-hidden="true" />
 						{:else if showIndicator}
 							<div
 								style="--color-bg: {indicatorColor};"
 								class={cn("shrink-0", {
 									"size-2 rounded-[2px] bg-(--color-bg)": indicator === "dot",
 									"min-h-3.5 w-1 self-stretch rounded-[2px] bg-(--color-bg)": indicator === "line",
-									"min-h-3.5 w-0 self-stretch border-l-2 border-dashed border-(--color-bg)": indicator === "dashed",
+									"min-h-3.5 w-0 self-stretch border-s-2 border-dashed border-(--color-bg)": indicator === "dashed",
 								})}
 							></div>
 						{/if}
@@ -152,7 +151,7 @@
 							{itemConfig?.label || item.label}
 						</span>
 						{#if item.value !== undefined}
-							<span class="ml-3 font-semibold whitespace-nowrap text-foreground tabular-nums">
+							<span class="ms-3 font-semibold whitespace-nowrap text-foreground tabular-nums">
 								{item.value.toLocaleString()}
 							</span>
 						{/if}

@@ -28,7 +28,7 @@
 <DropdownMenu.Root>
 	<DropdownMenu.Trigger>
 		{#snippet child({ props })}
-			<Button {...props} variant="outline" size="sm" {elevation} class="ml-auto">
+			<Button {...props} variant="outline" size="sm" {elevation} class="ms-auto">
 				<ColumnsIcon  />
 				Columns
 				<CaretDownIcon  />

@@ -59,7 +59,7 @@ const uncontrolledItem = ref<string | null>(
   getInitialItemName(collection.value, props.defaultItem),
 )
 const controlled = computed(() => props.item !== undefined)
-const activeItemName = computed(() => (controlled.value ? props.item! : uncontrolledItem.value))
+const activeItemName = computed(() => (controlled.value ? (props.item ?? "") : uncontrolledItem.value))
 const shortcuts = computed(() => props.shortcuts ?? null)
 const nativeValidation = computed(() => props.noValidate === false)
 

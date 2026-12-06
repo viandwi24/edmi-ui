@@ -48,6 +48,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
             size="icon-xs"
             variant="ghost"
             data-slot="combobox-trigger"
+            aria-label="Toggle options"
             class="group-has-data-[slot=combobox-clear]/input-group:hidden data-[state=open]:bg-transparent"
           >
             <PhCaretDown class="pointer-events-none size-4 text-muted-foreground" />
@@ -58,6 +59,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emits)
             size="icon-xs"
             variant="ghost"
             data-slot="combobox-clear"
+            aria-label="Clear"
           >
             <PhX class="pointer-events-none" />
           </InputGroupButton>

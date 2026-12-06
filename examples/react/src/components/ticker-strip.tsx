@@ -42,7 +42,7 @@ function TickerCell({ item }: { item: TickerItem }) {
 		</>
 	);
 	const cls =
-		"block min-w-[150px] flex-1 px-[18px] py-3.5 not-first:border-l not-first:border-border";
+		"block min-w-[150px] flex-1 px-[18px] py-3.5 not-first:border-s not-first:border-border";
 	return item.href ? (
 		<a
 			href={item.href}
@@ -73,7 +73,11 @@ function TickerStrip({
 		<Card
 			data-slot="ticker-strip"
 			elevation={elevation}
-			className={cn("flex-row gap-0 overflow-x-auto p-0", className)}
+			tabIndex={0}
+			className={cn(
+				"flex-row gap-0 overflow-x-auto p-0 outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+				className,
+			)}
 			{...props}
 		>
 			{items.map((item) => (

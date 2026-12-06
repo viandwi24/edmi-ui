@@ -62,13 +62,13 @@
 					data-slot="calendar-prev-button"
 					class={cn(buttonVariants({ variant: "outline" }), calendarNavButtonClass)}
 				>
-					<CaretLeftIcon class="size-4" />
+					<CaretLeftIcon class="size-4 rtl:rotate-180" />
 				</RangeCalendarPrimitive.PrevButton>
 				<RangeCalendarPrimitive.NextButton
 					data-slot="calendar-next-button"
 					class={cn(buttonVariants({ variant: "outline" }), calendarNavButtonClass)}
 				>
-					<CaretRightIcon class="size-4" />
+					<CaretRightIcon class="size-4 rtl:rotate-180" />
 				</RangeCalendarPrimitive.NextButton>
 			</nav>
 			{#each months as month, monthIndex (month)}

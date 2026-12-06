@@ -14,7 +14,7 @@
 	bind:this={ref}
 	data-slot="menubar-shortcut"
 	class={cn(
-		"ml-auto font-mono text-[11.5px] tracking-wide text-muted-foreground", className)}
+		"ms-auto font-mono text-[11.5px] tracking-wide text-muted-foreground", className)}
 	{...restProps}
 >
 	{@render children?.()}

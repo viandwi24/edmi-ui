@@ -14,7 +14,7 @@ const delegatedProps = reactiveOmit(props, "class")
   <SelectValue
     data-slot="select-value"
     v-bind="delegatedProps"
-    :class="cn('flex flex-1 text-left', props.class)"
+    :class="cn('flex flex-1 text-start', props.class)"
   >
     <slot />
   </SelectValue>

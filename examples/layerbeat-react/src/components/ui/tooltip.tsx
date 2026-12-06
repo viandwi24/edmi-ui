@@ -48,7 +48,7 @@ function TooltipContent({
 					data-slot="tooltip-content"
 					className={cn(
 						// recipes.tooltip: solid primary, 7px radius.
-						"z-50 inline-flex w-fit max-w-xs origin-(--transform-origin) items-center gap-1.5 rounded-[7px] bg-primary px-2.5 py-1.5 text-[12.5px] text-primary-foreground transition-[opacity,scale] duration-100 has-data-[slot=kbd]:pr-1.5 data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0 **:data-[slot=kbd]:rounded-sm",
+						"z-50 inline-flex w-fit max-w-xs origin-(--transform-origin) items-center gap-1.5 rounded-[7px] bg-primary px-2.5 py-1.5 text-[12.5px] text-primary-foreground transition-[opacity,scale] duration-100 has-data-[slot=kbd]:pe-1.5 data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0 **:data-[slot=kbd]:rounded-sm motion-reduce:transition-none",
 						className,
 					)}
 					{...props}

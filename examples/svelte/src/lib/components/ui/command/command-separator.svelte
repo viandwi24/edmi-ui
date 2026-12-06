@@ -12,6 +12,7 @@
 <CommandPrimitive.Separator
 	bind:ref
 	data-slot="command-separator"
+	role="presentation"
 	class={cn(
 		"-mx-1.5 my-1 h-px bg-border", className)}
 	{...restProps}
