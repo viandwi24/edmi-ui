@@ -1,7 +1,7 @@
 {
 	"name": "@edmi-ui/registry-svelte",
 	"version": "0.6.0",
-	"description": "Edmi UI svelte registry (built shadcn registry JSON, served via CDN)",
+	"description": "Edmi UI registry for Svelte: restyled shadcn-svelte components on Bits UI plus 56 AI components, installable with the shadcn-svelte CLI",
 	"license": "MIT",
 	"files": [
 		"r"
@@ -14,5 +14,19 @@
 		"url": "git+https://github.com/viandwi24/edmi-ui.git",
 		"directory": "packages/registry-svelte"
 	},
-	"homepage": "https://github.com/viandwi24/edmi-ui#readme"
+	"homepage": "https://viandwi24.github.io/edmi-ui/",
+	"keywords": [
+		"shadcn",
+		"registry",
+		"design-system",
+		"tailwind",
+		"ui",
+		"components",
+		"ai",
+		"svelte"
+	],
+	"bugs": {
+		"url": "https://github.com/viandwi24/edmi-ui/issues"
+	},
+	"author": "viandwi24"
 }

@@ -1,0 +1,36 @@
+name: Component request
+description: Suggest a new component, pattern or variant.
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What do you need to build?
+      description: Describe the use case, not only the component.
+    validations:
+      required: true
+  - type: input
+    id: stock
+    attributes:
+      label: Stock counterpart
+      description: Link to the shadcn, shadcn-vue or shadcn-svelte component, if one exists.
+  - type: textarea
+    id: references
+    attributes:
+      label: References
+      description: Links or screenshots of similar components you have seen.
+  - type: dropdown
+    id: frameworks
+    attributes:
+      label: Frameworks you need
+      multiple: true
+      options:
+        - React
+        - Vue
+        - Svelte
+    validations:
+      required: true
+  - type: markdown
+    attributes:
+      value: |
+        New components follow the project's design rules and arrive in all three ports. The maintainers implement accepted designs.

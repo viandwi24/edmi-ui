@@ -1,6 +1,36 @@
 Edmi UI
 Copyright (c) 2026 viandwi24. Licensed under the MIT License (see LICENSE).
 
+Edmi UI is an independent project, not affiliated with shadcn/ui, shadcn-vue or shadcn-svelte.
+
+Restyled UI components
+----------------------
+The restyled `registry:ui` items (button, card, dialog, ... in the React, Vue and Svelte registries)
+keep the anatomy, props and exports of the stock components and replace their classes with Edmi UI
+tokens and recipes. They derive from:
+
+A. shadcn/ui (React)
+   Copyright (c) 2023 shadcn
+   https://github.com/shadcn-ui/ui
+   License: MIT (full text: licenses/shadcn-ui-MIT.txt)
+
+B. shadcn-vue (Vue)
+   Copyright (c) 2023 unovue
+   https://github.com/unovue/shadcn-vue
+   License: MIT (full text: licenses/shadcn-vue-MIT.txt)
+
+C. shadcn-svelte (Svelte)
+   Copyright (c) 2023 Hunter Johnston, CokaKoala, shadcn
+   https://github.com/huntabyte/shadcn-svelte
+   License: MIT (full text: licenses/shadcn-svelte-MIT.txt)
+
+Runtime dependencies and assets (not redistributed in this repository)
+----------------------------------------------------------------------
+- Phosphor Icons, MIT, https://phosphoricons.com (default icon set, resolved through the consumer's iconLibrary).
+- Base UI (React), Reka UI (Vue) and Bits UI (Svelte), MIT: the headless primitives the components are built on.
+- Fonts, SIL Open Font License 1.1: Instrument Sans, JetBrains Mono and Sora, loaded from Google Fonts or
+  the @fontsource packages.
+
 This repository's "Edmi AI" pack (registry items named `ai-*`, sources under `components/ai/`) is
 derived from the following third-party works. Every derived source file was modified for Edmi UI
 (restyled with Edmi tokens and recipes, ported to Base UI / Reka UI / Bits UI, icons via

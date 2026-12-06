@@ -1,7 +1,7 @@
 {
 	"name": "@edmi-ui/registry-vue",
 	"version": "0.6.0",
-	"description": "Edmi UI vue registry (built shadcn registry JSON, served via CDN)",
+	"description": "Edmi UI registry for Vue: restyled shadcn-vue components on Reka UI plus 56 AI components, installable with the shadcn-vue CLI",
 	"license": "MIT",
 	"files": [
 		"r"
@@ -14,5 +14,19 @@
 		"url": "git+https://github.com/viandwi24/edmi-ui.git",
 		"directory": "packages/registry-vue"
 	},
-	"homepage": "https://github.com/viandwi24/edmi-ui#readme"
+	"homepage": "https://viandwi24.github.io/edmi-ui/",
+	"keywords": [
+		"shadcn",
+		"registry",
+		"design-system",
+		"tailwind",
+		"ui",
+		"components",
+		"ai",
+		"vue"
+	],
+	"bugs": {
+		"url": "https://github.com/viandwi24/edmi-ui/issues"
+	},
+	"author": "viandwi24"
 }

@@ -17,9 +17,32 @@
 
 # Edmi UI
 
+<p align="center">
+  <a href="https://github.com/viandwi24/edmi-ui/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/viandwi24/edmi-ui/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://www.npmjs.com/package/@edmi-ui/registry-react"><img alt="npm version" src="https://img.shields.io/npm/v/@edmi-ui/registry-react?label=npm"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-blue"></a>
+  <a href="https://viandwi24.github.io/edmi-ui/"><img alt="Docs" src="https://img.shields.io/badge/docs-viandwi24.github.io%2Fedmi--ui-black"></a>
+  <a href="https://stackblitz.com/github/viandwi24/edmi-ui/tree/main/examples/react"><img alt="Open in StackBlitz" src="https://developer.stackblitz.com/img/open_in_stackblitz_small.svg"></a>
+</p>
+
+> **Status: 0.x.** Minor releases may include breaking changes; read the
+> [Upgrading](https://viandwi24.github.io/edmi-ui/getting-started/upgrading/) guide before updating.
+
 **Quiet, editorial interfaces for React, Vue and Svelte.** A minimalist design system built on shadcn/ui:
 warm neutrals, mono numbers and role-based depth, inspired by calm, editorial product design. **AI-ready out of the box**:
 chat, agent, code, voice and workflow components ship next to the UI kit, in the same style, for all three frameworks.
+
+Edmi UI is an independent project, not affiliated with shadcn/ui, shadcn-vue or shadcn-svelte.
+
+### Who it is for
+
+- Teams on shadcn/ui, shadcn-vue or shadcn-svelte who want a calmer, editorial look without changing component APIs.
+- Products that need AI chat, agent, code, voice or workflow UI in the same style as the rest of the kit.
+- Anyone who wants the same design in React, Vue and Svelte.
+
+Stay on stock shadcn if you want its default look, the widest ecosystem of third-party blocks, or no extra layer
+to track: Edmi is copied into your project like any shadcn registry, but follows its own release cadence and is
+pre-1.0.
 
 ## Features
 

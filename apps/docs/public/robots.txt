@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://viandwi24.github.io/edmi-ui/sitemap-index.xml

@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/viandwi24/edmi-ui/discussions
+    about: Ask usage questions or float an idea in Discussions before opening an issue.
+  - name: Documentation
+    url: https://viandwi24.github.io/edmi-ui/
+    about: Installation guides, component docs, theming and elevation.

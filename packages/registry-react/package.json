@@ -1,7 +1,7 @@
 {
 	"name": "@edmi-ui/registry-react",
 	"version": "0.6.0",
-	"description": "Edmi UI react registry (built shadcn registry JSON, served via CDN)",
+	"description": "Edmi UI registry for React: restyled shadcn/ui components on Base UI plus 56 AI components, installable with the shadcn CLI",
 	"license": "MIT",
 	"files": [
 		"r"
@@ -14,5 +14,19 @@
 		"url": "git+https://github.com/viandwi24/edmi-ui.git",
 		"directory": "packages/registry-react"
 	},
-	"homepage": "https://github.com/viandwi24/edmi-ui#readme"
+	"homepage": "https://viandwi24.github.io/edmi-ui/",
+	"keywords": [
+		"shadcn",
+		"registry",
+		"design-system",
+		"tailwind",
+		"ui",
+		"components",
+		"ai",
+		"react"
+	],
+	"bugs": {
+		"url": "https://github.com/viandwi24/edmi-ui/issues"
+	},
+	"author": "viandwi24"
 }

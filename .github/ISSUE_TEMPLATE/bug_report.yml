@@ -1,0 +1,54 @@
+name: Bug report
+description: Something in a component, theme, registry item or the docs is broken.
+labels: ["bug"]
+body:
+  - type: dropdown
+    id: framework
+    attributes:
+      label: Framework
+      options:
+        - React
+        - Vue
+        - Svelte
+        - Tokens / docs only
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Package version
+      description: Version of @edmi-ui/registry-* or @edmi-ui/tokens you installed from, or "latest" if you used the Pages URL.
+      placeholder: "0.6.0"
+    validations:
+      required: true
+  - type: input
+    id: item
+    attributes:
+      label: Item name
+      description: The registry item or component, for example `button` or `ai-prompt-input`.
+    validations:
+      required: true
+  - type: input
+    id: repro
+    attributes:
+      label: Reproduction link
+      description: A StackBlitz, repository or docs page where the problem shows.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior
+    validations:
+      required: true
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Drag images here. Include light and dark mode if the problem is visual.

@@ -1,7 +1,7 @@
 {
 	"name": "@edmi-ui/tokens",
 	"version": "0.6.0",
-	"description": "Edmi UI design tokens, Tailwind v4 theme and class recipes",
+	"description": "Edmi UI design tokens, Tailwind v4 theme and class recipes for editorial, minimalist interfaces",
 	"license": "MIT",
 	"type": "module",
 	"files": [
@@ -31,12 +31,25 @@
 		"url": "git+https://github.com/viandwi24/edmi-ui.git",
 		"directory": "packages/tokens"
 	},
-	"homepage": "https://github.com/viandwi24/edmi-ui#readme",
+	"homepage": "https://viandwi24.github.io/edmi-ui/",
 	"scripts": {
 		"typecheck": "tsc --noEmit",
 		"test": "bun test"
 	},
 	"dependencies": {
 		"class-variance-authority": "^0.7.1"
-	}
+	},
+	"keywords": [
+		"shadcn",
+		"registry",
+		"design-system",
+		"tailwind",
+		"ui",
+		"components",
+		"ai"
+	],
+	"bugs": {
+		"url": "https://github.com/viandwi24/edmi-ui/issues"
+	},
+	"author": "viandwi24"
 }

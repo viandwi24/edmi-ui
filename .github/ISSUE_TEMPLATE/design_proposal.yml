@@ -1,0 +1,36 @@
+name: Design proposal
+description: Propose a change to how components look or behave visually.
+labels: ["design"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Design changes are decided by the maintainers and implemented by them once accepted. Please do not open a pull request that restyles components; open this proposal first. Read the Rules, Elevation and Theming pages in the docs before proposing.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is wrong or missing today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: Describe the change. Attach screenshots or mockups in both light and dark mode.
+    validations:
+      required: true
+  - type: textarea
+    id: impact
+    attributes:
+      label: Impact on React, Vue and Svelte
+      description: Which items change, and is there anything that cannot be done identically in all three ports?
+    validations:
+      required: true
+  - type: checkboxes
+    id: ack
+    attributes:
+      label: Acknowledgements
+      options:
+        - label: I understand that maintainers decide and implement accepted designs.
+          required: true
