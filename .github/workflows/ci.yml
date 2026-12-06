@@ -17,21 +17,98 @@ env:
   EDMI_URL: https://viandwi24.github.io/edmi-ui
 
 jobs:
-  ci:
+  checks:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
       - run: bun install --frozen-lockfile
       # Fail mode: every dependency must resolve and every manifest file must exist.
       - run: bun run gen:strict
-      - run: bun run typecheck
       - run: bun run lint
+      - run: bun run typecheck
       - run: bun run test
+
+  registry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+      - run: bun install --frozen-lockfile
+      - run: bun run gen:strict
       - run: bun run build:registry
+      - run: bun run verify:matrix
+      # The docs build reads the registry JSON produced above.
       - name: Build docs
         run: bun run --filter @edmi-ui/docs build
-      # Each smoke script installs the built registry into a fresh project and typechecks/builds it.
-      - name: Smoke tests (react, vue, svelte, examples)
-        run: bash scripts/smoke/all.sh
+
+  # Each smoke script installs the built registry into a fresh project and typechecks/builds it.
+  smoke:
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        script:
+          - react
+          - vue
+          - svelte
+          - theme
+          - example-react
+          - example-vue
+          - example-svelte
+          - example-layerbeat-react
+          - example-layerbeat-vue
+          - example-layerbeat-svelte
+    name: smoke (${{ matrix.script }})
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+      - run: bun install --frozen-lockfile
+      - run: bash scripts/smoke/${{ matrix.script }}.sh
+
+  # Playwright against the built docs: console errors + axe (wcag2a/aa) on every component page, example render routes.
+  e2e:
+    needs: checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+      - uses: oven-sh/setup-bun@v2
+      - uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: bun-${{ runner.os }}-
+      - run: bun install --frozen-lockfile
+      - run: bun run gen:strict
+      - run: bun run build:registry
+        env:
+          EDMI_URL: https://viandwi24.github.io/edmi-ui
+      - run: bun run --filter @edmi-ui/docs build
+      - run: bunx playwright install --with-deps chromium
+      - run: bun run test:e2e
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: playwright-report
+          path: tests/e2e/.report
+          retention-days: 7

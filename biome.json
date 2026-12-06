@@ -11,6 +11,13 @@
 			"**/*.json",
 			"**/*.jsonc",
 			"**/*.css",
+			"packages/vue/registry/**/*.vue",
+			"packages/svelte/src/lib/registry/**/*.svelte",
+			"packages/svelte/src/lib/registry/**/*.svelte.ts",
+			"apps/docs/src/demos/**/*.vue",
+			"apps/docs/src/demos/**/*.svelte",
+			"apps/docs/src/examples/**/*.vue",
+			"apps/docs/src/examples/**/*.svelte",
 			"!refs",
 			"!**/registry.json",
 			"!apps/docs/public/r",
@@ -53,6 +60,11 @@
 		]
 	},
 	"formatter": { "enabled": true, "indentStyle": "tab" },
+	"html": {
+		"parser": { "vue": true },
+		"linter": { "enabled": true },
+		"formatter": { "enabled": false }
+	},
 	"linter": {
 		"enabled": true,
 		"rules": {
@@ -62,13 +74,41 @@
 	},
 	"overrides": [
 		{
-			"includes": ["apps/docs/src/styles/global.css"],
+			"includes": ["**/*.vue", "**/*.svelte"],
+			"formatter": { "enabled": false },
+			"assist": { "enabled": false },
+			"linter": {
+				"rules": {
+					"correctness": {
+						"noUnusedImports": "off",
+						"noUnusedVariables": "off",
+						"noUnusedFunctionParameters": "off",
+						"useHookAtTopLevel": "off"
+					},
+					"style": {
+						"useImportType": "off",
+						"useVueMultiWordComponentNames": "off",
+						"useShorthandFunctionType": "off"
+					}
+				}
+			}
+		},
+		{
+			"includes": [
+				"apps/docs/src/styles/global.css",
+				"apps/docs/src/styles/global/*.css",
+				"apps/docs/src/components/example-viewer/viewer.css"
+			],
 			"linter": {
 				"rules": {
 					"complexity": { "noImportantStyles": "off" },
 					"style": { "noDescendingSpecificity": "off" }
 				}
 			}
+		},
+		{
+			"includes": ["apps/docs/src/components/example-viewer/viewer.ts"],
+			"linter": { "rules": { "style": { "noNonNullAssertion": "off" } } }
 		}
 	],
 	"css": { "parser": { "tailwindDirectives": true } },

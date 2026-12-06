@@ -24,3 +24,10 @@ apps/docs/public/r/
 refs
 plans
 .ai-src/
+
+.vscode/
+.turbo/
+
+# Playwright
+tests/e2e/.report/
+tests/e2e/.results/

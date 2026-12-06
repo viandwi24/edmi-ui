@@ -20,11 +20,14 @@
 		"test": "bun test",
 		"dev": "bun run --filter @edmi-ui/docs dev",
 		"release:notes": "bun run scripts/release-notes.ts",
-		"release": "bun run gen:strict && bun run build:registry && bun run pack:registries && bunx changeset publish"
+		"release": "bun run gen:strict && bun run build:registry && bun run pack:registries && bunx changeset publish",
+		"test:e2e": "playwright test -c tests/e2e/playwright.config.ts"
 	},
 	"devDependencies": {
+		"@axe-core/playwright": "^4.14.1",
 		"@biomejs/biome": "2.5.15",
 		"@changesets/cli": "^3.0.3",
+		"@playwright/test": "^1.65.2",
 		"@types/bun": "latest",
 		"typescript": "^7"
 	}
