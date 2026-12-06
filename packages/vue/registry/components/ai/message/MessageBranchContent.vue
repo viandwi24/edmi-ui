@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { HTMLAttributes } from "vue"
+import type { HTMLAttributes, VNode } from "vue"
 import { computed, Fragment, isVNode, onMounted, useSlots, watch } from "vue"
 import { cn } from "@/registry/edmi/lib/utils"
 import { useMessageBranchContext } from "./context"
@@ -27,9 +27,9 @@ watch(() => branchVNodes.value.length, sync)
 </script>
 
 <template>
-  <template v-for="(node, index) in branchVNodes" :key="(node as any).key ?? index">
+  <template v-for="(node, index) in branchVNodes" :key="(node as VNode).key ?? index">
     <div :class="cn('grid gap-1.5 overflow-hidden [&>div]:pb-0', index === currentBranch ? 'block' : 'hidden', props.class)">
-      <component :is="node as any" />
+      <component :is="node as VNode" />
     </div>
   </template>
 </template>

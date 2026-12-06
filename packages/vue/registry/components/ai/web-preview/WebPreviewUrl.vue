@@ -32,11 +32,11 @@ function handleKeydown() {
 
 <template>
   <div class="relative mx-1.5 flex-1">
-    <LockIcon class="pointer-events-none absolute top-1/2 left-2.5 size-3 -translate-y-1/2 text-muted-foreground" />
+    <LockIcon class="pointer-events-none absolute top-1/2 start-2.5 size-3 -translate-y-1/2 text-muted-foreground" />
     <Input
       v-model="inputValue"
       data-slot="ai-web-preview-url"
-      :class="cn('h-[30px] pl-7 font-mono text-xs', props.class)"
+      :class="cn('h-[30px] ps-7 font-mono text-xs', props.class)"
       :placeholder="props.placeholder"
       @keydown.enter="handleKeydown"
     />

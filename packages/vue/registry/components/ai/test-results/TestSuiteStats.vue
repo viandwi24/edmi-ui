@@ -15,7 +15,7 @@ const props = withDefaults(defineProps<{
 </script>
 
 <template>
-  <div :class="cn('ml-auto flex items-center gap-2 text-xs', props.class)">
+  <div :class="cn('ms-auto flex items-center gap-2 text-xs', props.class)">
     <slot>
       <span v-if="props.passed > 0" class="text-success-text">{{ props.passed }} passed</span>
       <span v-if="props.failed > 0" class="text-destructive-text">{{ props.failed }} failed</span>

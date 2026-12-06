@@ -45,7 +45,7 @@ function DialogOverlay({
 			data-slot="dialog-overlay"
 			className={cn(
 				// `--overlay` scrim, no backdrop blur.
-				"fixed inset-0 isolate z-50 bg-overlay transition-opacity duration-150 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0",
+				"fixed inset-0 isolate z-50 bg-overlay transition-opacity duration-150 data-[ending-style]:opacity-0 data-[starting-style]:opacity-0 motion-reduce:transition-none",
 				className,
 			)}
 			{...props}
@@ -72,7 +72,7 @@ function DialogContent({
 				data-slot="dialog-content"
 				className={cn(
 					// recipes.surface.dialog: flat — 2xl radius, 22px padding. `elevation` adds the bevel / drop.
-					"fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-2xl border border-border bg-popover p-[22px] text-sm text-popover-foreground outline-none transition-[opacity,scale] duration-150 data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0 sm:max-w-md",
+					"fixed top-1/2 left-1/2 z-50 grid w-full max-w-[calc(100%-2rem)] -translate-x-1/2 -translate-y-1/2 gap-4 rounded-2xl border border-border bg-popover p-[22px] text-sm text-popover-foreground outline-none transition-[opacity,scale] duration-150 data-[ending-style]:scale-95 data-[ending-style]:opacity-0 data-[starting-style]:scale-95 data-[starting-style]:opacity-0 sm:max-w-md motion-reduce:transition-none",
 					overlayElevation[level],
 					className,
 				)}
@@ -85,7 +85,7 @@ function DialogContent({
 						render={
 							<Button
 								variant="ghost"
-								className="absolute top-3.5 right-3.5"
+								className="absolute top-3.5 end-3.5"
 								size="icon-xs"
 							/>
 						}

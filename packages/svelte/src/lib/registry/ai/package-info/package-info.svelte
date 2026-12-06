@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn } from "$lib/utils.js";
+	import { cn, type WithElementRef } from "$lib/utils.js";
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
 	import PackageInfoChangeType from "./package-info-change-type.svelte";
@@ -9,6 +9,7 @@
 	import { type PackageChangeType, setPackageInfoContext } from "./use-package-info.svelte.js";
 
 	let {
+		ref = $bindable(null),
 		name,
 		currentVersion,
 		newVersion,
@@ -16,13 +17,13 @@
 		class: className,
 		children,
 		...restProps
-	}: HTMLAttributes<HTMLDivElement> & {
+	}: WithElementRef<HTMLAttributes<HTMLDivElement> & {
 		name: string;
 		currentVersion?: string;
 		newVersion?: string;
 		changeType?: PackageChangeType;
 		children?: Snippet;
-	} = $props();
+	}, HTMLDivElement> = $props();
 
 	setPackageInfoContext({
 		get name() {
@@ -41,6 +42,7 @@
 </script>
 
 <div
+	bind:this={ref}
 	data-slot="ai-package-info"
 	class={cn("rounded-xl border border-border bg-card px-4 py-3.5 text-card-foreground", className)}
 	{...restProps}

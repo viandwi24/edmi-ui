@@ -10,6 +10,9 @@ defineOptions({ inheritAttrs: false })
 
 const props = withDefaults(defineProps<FlowProps>(), {
   deleteKeyCode: () => ["Backspace", "Delete"],
+  disableKeyboardA11y: false,
+  edgesFocusable: true,
+  nodesFocusable: true,
   fitViewOnInit: true,
   panOnDrag: false,
   panOnScroll: true,
@@ -22,7 +25,7 @@ const slots = useSlots()
 // Every slot except the default one is handed to Vue Flow as is (#node-<type>, #edge-<type>, ...).
 const forwardedSlotNames = computed(() => Object.keys(slots).filter((n) => n !== "default"))
 // The FlowProps type is deep enough to hit TS2589 in the generic helper: widen it.
-const forwarded = useForwardPropsEmits(props as Record<string, unknown>, emits as any)
+const forwarded = useForwardPropsEmits(props as Record<string, unknown>, emits as (name: string, ...args: unknown[]) => void)
 // Vue Flow numbers its stores with a module counter, which differs between server and client (hydration
 // mismatch on the generated ids): a stable per-instance id keeps both sides equal.
 const flowId = useId()
@@ -35,7 +38,7 @@ const flowId = useId()
   -->
   <VueFlow
     data-slot="ai-canvas"
-    v-bind="{ ...$attrs, ...forwarded, id: props.id ?? flowId }"
+    v-bind="{ role: 'application', 'aria-label': 'Workflow canvas', ...$attrs, ...forwarded, id: props.id ?? flowId }"
     class="bg-background"
   >
     <Background :gap="18" :size="1" pattern-color="var(--input)" bg-color="var(--background)" />

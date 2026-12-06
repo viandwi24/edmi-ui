@@ -54,13 +54,13 @@ const methodStyles: Record<HttpMethod, string> = {
 };
 
 const sectionTrigger =
-	"group/ai-schema-trigger flex w-full items-center gap-2 px-4 py-2 text-left text-[13.5px] text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring";
+	"group/ai-schema-trigger flex w-full items-center gap-2 px-4 py-2 text-start text-[13.5px] text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring";
 
 const sectionChevron =
-	"size-3.5 shrink-0 transition-transform group-data-[panel-open]/ai-schema-trigger:rotate-180";
+	"size-3.5 shrink-0 transition-transform group-data-[panel-open]/ai-schema-trigger:rotate-180 motion-reduce:transition-none";
 
 const panel =
-	"h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-200 ease-out data-[ending-style]:h-0 data-[starting-style]:h-0";
+	"h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-200 ease-out data-[ending-style]:h-0 data-[starting-style]:h-0 motion-reduce:transition-none";
 
 const RequiredBadge = () => (
 	<Badge className="h-[18px] text-[10.5px]" variant="warning">
@@ -221,7 +221,7 @@ export const SchemaDisplayParameter = ({
 		)}
 		{required && <RequiredBadge />}
 		{description && (
-			<span className="ml-auto text-right text-xs text-muted-foreground">
+			<span className="ms-auto text-end text-xs text-muted-foreground">
 				{description}
 			</span>
 		)}
@@ -284,7 +284,7 @@ export const SchemaDisplayProperty = ({
 			<Collapsible defaultOpen={depth < 2}>
 				<CollapsibleTrigger
 					className={cn(
-						"group/ai-schema-property flex w-full items-center gap-2 py-1.5 text-left text-[12.5px] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+						"group/ai-schema-property flex w-full items-center gap-2 py-1.5 text-start text-[12.5px] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
 						className,
 					)}
 					style={{ paddingLeft }}
@@ -295,13 +295,13 @@ export const SchemaDisplayProperty = ({
 						hugeicons="ArrowDown01Icon"
 						phosphor="CaretDownIcon"
 						remixicon="RiArrowDownSLine"
-						className="size-3.5 shrink-0 -rotate-90 text-muted-foreground transition-transform group-data-[panel-open]/ai-schema-property:rotate-0"
+						className="size-3.5 shrink-0 -rotate-90 text-muted-foreground transition-transform group-data-[panel-open]/ai-schema-property:rotate-0 motion-reduce:transition-none"
 					/>
 					<span className="font-mono font-medium">{name}</span>
 					<span className="font-mono text-muted-foreground">{type}</span>
 					{required && <RequiredBadge />}
 					{description && (
-						<span className="ml-auto text-right text-xs text-muted-foreground">
+						<span className="ms-auto text-end text-xs text-muted-foreground">
 							{description}
 						</span>
 					)}
@@ -339,7 +339,7 @@ export const SchemaDisplayProperty = ({
 			<span className="font-mono text-muted-foreground">{type}</span>
 			{required && <RequiredBadge />}
 			{description && (
-				<span className="ml-auto text-right text-xs text-muted-foreground">
+				<span className="ms-auto text-end text-xs text-muted-foreground">
 					{description}
 				</span>
 			)}

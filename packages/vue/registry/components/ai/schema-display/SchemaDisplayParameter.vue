@@ -26,6 +26,6 @@ const props = defineProps<{
     <Badge v-if="props.required" class="h-[18px] text-[10.5px]" variant="warning">
       required
     </Badge>
-    <span v-if="props.description" class="ml-auto text-right text-xs text-muted-foreground">{{ props.description }}</span>
+    <span v-if="props.description" class="ms-auto text-end text-xs text-muted-foreground">{{ props.description }}</span>
   </div>
 </template>

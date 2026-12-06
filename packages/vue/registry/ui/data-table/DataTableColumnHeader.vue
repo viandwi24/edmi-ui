@@ -30,7 +30,7 @@ const props = defineProps<{
 <template>
 	<div
 		v-if="!column.getCanSort()"
-		:class="cn(numeric && 'text-right', props.class)"
+		:class="cn(numeric && 'text-end', props.class)"
 	>
 		{{ title }}
 	</div>
@@ -44,8 +44,8 @@ const props = defineProps<{
 					variant="ghost"
 					size="xs"
 					:class="cn(
-						'-ml-2 text-[12.5px] font-medium text-muted-foreground data-[state=open]:bg-accent',
-						numeric && '-mr-2 ml-0',
+						'-ms-2 text-[12.5px] font-medium text-muted-foreground data-[state=open]:bg-accent',
+						numeric && '-me-2 ms-0',
 						column.getIsSorted() && 'text-foreground',
 					)"
 				>

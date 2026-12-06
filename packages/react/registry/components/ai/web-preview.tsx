@@ -195,11 +195,11 @@ export const WebPreviewUrl = ({
 				hugeicons="SquareLock02Icon"
 				phosphor="LockKeyIcon"
 				remixicon="RiLockLine"
-				className="pointer-events-none absolute top-1/2 left-2.5 size-3 -translate-y-1/2 text-muted-foreground"
+				className="pointer-events-none absolute top-1/2 start-2.5 size-3 -translate-y-1/2 text-muted-foreground"
 			/>
 			<Input
 				data-slot="ai-web-preview-url"
-				className={cn("h-[30px] pl-7 font-mono text-xs", className)}
+				className={cn("h-[30px] ps-7 font-mono text-xs", className)}
 				onChange={onChange ?? handleChange}
 				onKeyDown={handleKeyDown}
 				placeholder="Enter URL..."
@@ -266,7 +266,7 @@ export const WebPreviewConsole = ({
 			open={consoleOpen}
 			{...props}
 		>
-			<CollapsibleTrigger className="group/ai-console flex w-full items-center justify-between px-3 pt-2 pb-1 text-left font-mono text-[11px] font-medium tracking-[0.8px] text-muted-foreground uppercase outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">
+			<CollapsibleTrigger className="group/ai-console flex w-full items-center justify-between px-3 pt-2 pb-1 text-start font-mono text-[11px] font-medium tracking-[0.8px] text-muted-foreground uppercase outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">
 				Console
 				<IconPlaceholder
 					lucide="ChevronDownIcon"
@@ -274,10 +274,10 @@ export const WebPreviewConsole = ({
 					hugeicons="ArrowDown01Icon"
 					phosphor="CaretDownIcon"
 					remixicon="RiArrowDownSLine"
-					className="size-3.5 transition-transform duration-200 group-data-[panel-open]/ai-console:rotate-180"
+					className="size-3.5 transition-transform duration-200 group-data-[panel-open]/ai-console:rotate-180 motion-reduce:transition-none"
 				/>
 			</CollapsibleTrigger>
-			<CollapsibleContent className="h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-200 ease-out data-[ending-style]:h-0 data-[starting-style]:h-0">
+			<CollapsibleContent className="h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-200 ease-out data-[ending-style]:h-0 data-[starting-style]:h-0 motion-reduce:transition-none">
 				<div className="max-h-48 overflow-y-auto px-3 pb-2">
 					{logs.length === 0 ? (
 						<p className="text-muted-foreground">No console output</p>

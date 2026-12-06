@@ -36,7 +36,7 @@ export const Node = ({
 		data-selected={selected ? "" : undefined}
 		className={cn(
 			"relative size-full h-auto w-60 gap-0 overflow-visible rounded-[calc(var(--radius)*1.2)] py-0",
-			"data-[selected]:border-ring data-[selected]:shadow-ring [.selected_&]:border-ring [.selected_&]:shadow-ring",
+			"data-[selected]:border-ring data-[selected]:shadow-ring [.selected_&]:border-ring [.selected_&]:shadow-ring [.react-flow__node:focus-visible_&]:border-ring [.react-flow__node:focus-visible_&]:shadow-ring",
 			className,
 		)}
 		{...props}

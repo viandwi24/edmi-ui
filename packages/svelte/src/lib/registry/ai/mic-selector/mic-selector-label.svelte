@@ -24,6 +24,6 @@
 <span class={cn("flex min-w-0 flex-1 items-center gap-2", className)} {...restProps}>
 	<span class="truncate">{parsed.name}</span>
 	{#if parsed.deviceId && showId}
-		<span class="ml-auto shrink-0 font-mono text-[11.5px] text-muted-foreground">{parsed.deviceId}</span>
+		<span class="ms-auto shrink-0 font-mono text-[11.5px] text-muted-foreground">{parsed.deviceId}</span>
 	{/if}
 </span>

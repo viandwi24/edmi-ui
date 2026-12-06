@@ -34,7 +34,7 @@ function handleDownload() {
   <Button
     data-slot="ai-conversation-download"
     aria-label="Download conversation"
-    :class="cn('absolute top-4 right-4 rounded-full', props.class)"
+    :class="cn('absolute top-4 end-4 rounded-full', props.class)"
     size="icon"
     type="button"
     variant="outline"

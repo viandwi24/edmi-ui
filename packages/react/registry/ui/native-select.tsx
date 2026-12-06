@@ -42,7 +42,7 @@ function NativeSelect({
 				data-slot="native-select"
 				data-size={size}
 				className={cn(
-					"h-9 w-full min-w-0 appearance-none rounded-md border border-input bg-card pr-8 pl-3 text-sm text-foreground outline-none select-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:shadow-ring disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-muted aria-invalid:border-destructive aria-invalid:shadow-ring-error data-[size=sm]:h-8 data-[size=sm]:rounded-[7px]",
+					"h-9 w-full min-w-0 appearance-none rounded-md border border-input bg-card pe-8 ps-3 text-sm text-foreground outline-none select-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:shadow-ring disabled:pointer-events-none disabled:cursor-not-allowed disabled:bg-muted aria-invalid:border-destructive aria-invalid:shadow-ring-error data-[size=sm]:h-8 data-[size=sm]:rounded-[7px]",
 					fieldElevation[level],
 				)}
 				{...props}
@@ -53,7 +53,7 @@ function NativeSelect({
 				hugeicons="ArrowDown01Icon"
 				phosphor="CaretDownIcon"
 				remixicon="RiArrowDownSLine"
-				className="pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2 text-muted-foreground select-none"
+				className="pointer-events-none absolute top-1/2 end-2.5 size-4 -translate-y-1/2 text-muted-foreground select-none"
 				aria-hidden="true"
 				data-slot="native-select-icon"
 			/>

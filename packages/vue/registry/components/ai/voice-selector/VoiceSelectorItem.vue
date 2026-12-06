@@ -44,6 +44,6 @@ function handleSelect() {
     @select="handleSelect"
   >
     <slot />
-    <Check class="ml-auto opacity-0 group-data-[checked=true]/command-item:opacity-100" />
+    <Check class="ms-auto opacity-0 group-data-[checked=true]/command-item:opacity-100" />
   </CommandItem>
 </template>

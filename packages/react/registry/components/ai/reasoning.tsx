@@ -142,8 +142,20 @@ export const Reasoning = memo(
 					className={cn("not-prose", className)}
 					onOpenChange={handleOpenChange}
 					open={isOpen}
+					aria-busy={isStreaming}
 					{...props}
 				>
+					<span
+						data-slot="ai-reasoning-status"
+						className="sr-only"
+						role="status"
+					>
+						{isStreaming || duration === 0
+							? "Thinking…"
+							: duration === undefined
+								? "Thought for a few seconds"
+								: `Thought for ${duration} seconds`}
+					</span>
 					{children}
 				</Collapsible>
 			</ReasoningContext.Provider>
@@ -160,7 +172,7 @@ export type ReasoningTriggerProps = ComponentProps<
 const defaultGetThinkingMessage = (isStreaming: boolean, duration?: number) => {
 	if (isStreaming || duration === 0) {
 		return (
-			<Shimmer as="span" duration={1}>
+			<Shimmer as="span" duration={1} live={false}>
 				Thinking…
 			</Shimmer>
 		);
@@ -207,7 +219,7 @@ export const ReasoningTrigger = memo(
 							phosphor="CaretDownIcon"
 							remixicon="RiArrowDownSLine"
 							className={cn(
-								"ml-auto size-4 transition-transform",
+								"ms-auto size-4 transition-transform motion-reduce:transition-none",
 								isOpen ? "rotate-180" : "rotate-0",
 							)}
 						/>
@@ -232,12 +244,12 @@ export const ReasoningContent = memo(
 		<CollapsibleContent
 			data-slot="ai-reasoning-content"
 			className={cn(
-				"h-(--collapsible-panel-height) overflow-hidden outline-none transition-[height] duration-200 ease-out data-[ending-style]:h-0 data-[starting-style]:h-0",
+				"h-(--collapsible-panel-height) overflow-hidden outline-none transition-[height] duration-200 ease-out data-[ending-style]:h-0 data-[starting-style]:h-0 motion-reduce:transition-none",
 				className,
 			)}
 			{...props}
 		>
-			<div className="mt-2.5 ml-[7px] border-l-2 border-border pl-[23px] text-[13.5px] leading-[1.6] text-muted-foreground">
+			<div className="mt-2.5 ms-[7px] border-s-2 border-border ps-[23px] text-[13.5px] leading-[1.6] text-muted-foreground">
 				<Streamdown
 					className="[&_p]:my-0 [&_p+*]:mt-2 [&>*:first-child]:mt-0 [&>*:last-child]:mb-0"
 					plugins={streamdownPlugins}

@@ -47,7 +47,7 @@
 			class="size-4"
 		/>
 		{#if shimmering}
-			<Shimmer as="span" duration={1}>{label}</Shimmer>
+			<Shimmer as="span" duration={1} live={false}>{label}</Shimmer>
 		{:else}
 			<span>{label}</span>
 		{/if}
@@ -57,7 +57,7 @@
 			hugeicons="ArrowDown01Icon"
 			phosphor="CaretDownIcon"
 			remixicon="RiArrowDownSLine"
-			class={cn("ml-auto size-4 transition-transform", reasoning.isOpen ? "rotate-180" : "rotate-0")}
+			class={cn("ms-auto size-4 transition-transform motion-reduce:transition-none", reasoning.isOpen ? "rotate-180" : "rotate-0")}
 		/>
 	{/if}
 </CollapsibleTrigger>

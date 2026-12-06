@@ -17,7 +17,7 @@ const { isOpen } = useStackTraceContext("StackTraceExpandButton")
     :class="cn('flex size-6 items-center justify-center', props.class)"
   >
     <ChevronDownIcon
-      :class="cn('size-3.5 text-muted-foreground transition-transform', isOpen ? 'rotate-180' : 'rotate-0')"
+      :class="cn('size-3.5 text-muted-foreground transition-transform motion-reduce:transition-none', isOpen ? 'rotate-180' : 'rotate-0')"
     />
   </div>
 </template>

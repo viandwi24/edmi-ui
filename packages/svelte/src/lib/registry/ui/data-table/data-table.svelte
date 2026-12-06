@@ -5,7 +5,7 @@
 	export type DataTableColumnDef<TData extends RowData> = ColumnDef<
 		DataTableFeatures,
 		TData,
-		// eslint-disable-next-line @typescript-eslint/no-explicit-any
+		// biome-ignore lint/suspicious/noExplicitAny: matches the stock TanStack column def generic
 		any
 	>;
 </script>
@@ -30,6 +30,7 @@
 		facetedFilters,
 		pageSize = 10,
 		elevation = "auto",
+		ref = $bindable(null),
 		class: className,
 	}: {
 		columns: DataTableColumnDef<TData>[];
@@ -46,6 +47,7 @@
 		pageSize?: number;
 		/** ✦ depth of the toolbar and pagination controls (the table container stays flat). */
 		elevation?: Elevation;
+		ref?: HTMLDivElement | null;
 		class?: string;
 	} = $props();
 
@@ -64,7 +66,7 @@
 	const filterInput = $derived(filterColumn ? table.getColumn(filterColumn) : undefined);
 </script>
 
-<div data-slot="data-table" class={cn("w-full space-y-3", className)}>
+<div bind:this={ref} data-slot="data-table" class={cn("w-full space-y-3", className)}>
 	<div class="flex flex-wrap items-center gap-2">
 		{#if filterInput}
 			<div class="relative w-full max-w-[260px]">
@@ -74,14 +76,14 @@
 					hugeicons="SearchIcon"
 					phosphor="MagnifyingGlassIcon"
 					remixicon="RiSearchLine"
-					class="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground"
+					class="pointer-events-none absolute top-1/2 start-3 size-3.5 -translate-y-1/2 text-muted-foreground"
 				/>
 				<Input
 					placeholder={filterPlaceholder}
 					value={(filterInput.getFilterValue() as string) ?? ""}
 					oninput={(event) => filterInput.setFilterValue(event.currentTarget.value)}
 					{elevation}
-					class="h-[34px] pl-8"
+					class="ps-8"
 				/>
 			</div>
 		{/if}

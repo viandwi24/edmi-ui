@@ -149,7 +149,7 @@ export const SpeechInput = ({
 				i += 1
 			) {
 				const result = speechEvent.results[i];
-				if (result.isFinal) {
+				if (result?.isFinal) {
 					finalTranscript += result[0]?.transcript ?? "";
 				}
 			}
@@ -304,7 +304,7 @@ export const SpeechInput = ({
 				[0, 1].map((index) => (
 					<span
 						aria-hidden="true"
-						className="pointer-events-none absolute inset-0 animate-ping rounded-md border-2 border-brand"
+						className="pointer-events-none absolute inset-0 animate-ping rounded-md border-2 border-brand motion-reduce:animate-none"
 						key={index}
 						style={{
 							animationDelay: `${index * 0.5}s`,

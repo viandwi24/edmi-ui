@@ -61,7 +61,7 @@ const statusIcon = {
 			hugeicons="Loading03Icon"
 			phosphor="SpinnerIcon"
 			remixicon="RiLoaderLine"
-			className="animate-spin text-info-text"
+			className="animate-spin text-info-text motion-reduce:animate-none"
 		/>
 	),
 	completed: (
@@ -177,7 +177,7 @@ export const TaskTrigger = ({
 					hugeicons="ArrowDown01Icon"
 					phosphor="CaretDownIcon"
 					remixicon="RiArrowDownSLine"
-					className="ml-auto size-4 transition-transform group-data-[panel-open]/task-trigger:rotate-180"
+					className="ms-auto size-4 transition-transform group-data-[panel-open]/task-trigger:rotate-180 motion-reduce:transition-none"
 				/>
 			</>
 		)}
@@ -194,11 +194,17 @@ export const TaskContent = ({
 	<CollapsibleContent
 		data-slot="ai-task-content"
 		className={cn(
-			"h-(--collapsible-panel-height) overflow-hidden outline-none transition-[height] duration-200 ease-out data-[ending-style]:h-0 data-[starting-style]:h-0",
+			"h-(--collapsible-panel-height) overflow-hidden outline-none transition-[height] duration-200 ease-out data-[ending-style]:h-0 data-[starting-style]:h-0 motion-reduce:transition-none",
 			className,
 		)}
 		{...props}
 	>
-		<div className="space-y-2 pt-2.5 pl-[23px]">{children}</div>
+		<div
+			aria-live="polite"
+			aria-relevant="additions text"
+			className="space-y-2 pt-2.5 ps-[23px]"
+		>
+			{children}
+		</div>
 	</CollapsibleContent>
 );

@@ -28,7 +28,7 @@ const emit = defineEmits<{
     data-slot="ai-prompt-input-agent-mentions"
     role="listbox"
     :aria-label="label"
-    :class="cn('absolute bottom-full left-0 z-50 mb-2 w-70 rounded-xl border border-border bg-popover p-1.5 text-popover-foreground', props.class)"
+    :class="cn('absolute bottom-full start-0 z-50 mb-2 w-70 rounded-xl border border-border bg-popover p-1.5 text-popover-foreground', props.class)"
   >
     <div class="px-2 pt-1.5 pb-1 text-xs font-semibold text-muted-foreground">
       {{ label }}
@@ -48,7 +48,7 @@ const emit = defineEmits<{
     >
       <AgentAvatar :seed="agent.id" :color="agent.color" :size="19" :tile="false" />
       <span>{{ agent.name }}</span>
-      <span v-if="agent.scope" class="ml-auto font-mono text-[11.5px] tracking-wide text-muted-foreground">
+      <span v-if="agent.scope" class="ms-auto font-mono text-[11.5px] tracking-wide text-muted-foreground">
         {{ agent.scope }}
       </span>
     </div>

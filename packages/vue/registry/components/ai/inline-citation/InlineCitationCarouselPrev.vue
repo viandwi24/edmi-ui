@@ -20,6 +20,6 @@ const { scrollPrev } = useCarousel()
     :class="props.class"
     @click="scrollPrev"
   >
-    <slot><ChevronLeftIcon /></slot>
+    <slot><ChevronLeftIcon class="rtl:rotate-180" /></slot>
   </Button>
 </template>

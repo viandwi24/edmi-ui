@@ -60,7 +60,7 @@ const toastClasses = computed(() => ({
     </template>
     <template #loading-icon>
       <div>
-        <Loader2Icon class="size-4 animate-spin" />
+        <Loader2Icon class="size-4 animate-spin motion-reduce:animate-none" />
       </div>
     </template>
     <template #close-icon>

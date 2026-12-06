@@ -45,7 +45,7 @@ const sizes = computed(() => {
 					:model-value="`${table.atoms.pagination.get().pageSize}`"
 					@update:model-value="(value) => table.setPageSize(Number(value))"
 				>
-					<SelectTrigger size="sm" :elevation="elevation" class="w-[72px]">
+					<SelectTrigger size="sm" :elevation="elevation" class="w-[72px]" aria-label="Rows per page">
 						<SelectValue />
 					</SelectTrigger>
 					<SelectContent side="top">
@@ -69,7 +69,7 @@ const sizes = computed(() => {
 					@click="table.setPageIndex(0)"
 				>
 					<span class="sr-only">Go to first page</span>
-					<ChevronsLeft />
+					<ChevronsLeft class="rtl:rotate-180" />
 				</Button>
 				<Button
 					variant="outline"
@@ -79,7 +79,7 @@ const sizes = computed(() => {
 					@click="table.previousPage()"
 				>
 					<span class="sr-only">Go to previous page</span>
-					<ChevronLeft />
+					<ChevronLeft class="rtl:rotate-180" />
 				</Button>
 				<Button
 					variant="outline"
@@ -89,7 +89,7 @@ const sizes = computed(() => {
 					@click="table.nextPage()"
 				>
 					<span class="sr-only">Go to next page</span>
-					<ChevronRight />
+					<ChevronRight class="rtl:rotate-180" />
 				</Button>
 				<Button
 					variant="outline"
@@ -100,7 +100,7 @@ const sizes = computed(() => {
 					@click="table.setPageIndex(table.getPageCount() - 1)"
 				>
 					<span class="sr-only">Go to last page</span>
-					<ChevronsRight />
+					<ChevronsRight class="rtl:rotate-180" />
 				</Button>
 			</div>
 		</div>

@@ -15,7 +15,7 @@ export const calendarCellClass =
 	"relative flex-1 p-0 text-center focus-within:relative focus-within:z-20";
 
 export const calendarRangeCellClass =
-	"relative flex-1 p-0 text-center focus-within:relative focus-within:z-20 [&:has([data-selected])]:bg-accent [&:has([data-selection-start])]:rounded-l-(--cell-radius) [&:has([data-selection-end])]:rounded-r-(--cell-radius)";
+	"relative flex-1 p-0 text-center focus-within:relative focus-within:z-20 [&:has([data-selected])]:bg-accent [&:has([data-selection-start])]:rounded-s-(--cell-radius) [&:has([data-selection-end])]:rounded-e-(--cell-radius)";
 
 export const calendarDayClass =
 	"relative isolate z-10 flex aspect-square size-auto w-full min-w-(--cell-size) flex-col items-center justify-center gap-1 rounded-(--cell-radius) border-0 text-[13px] leading-none font-normal whitespace-nowrap cursor-default select-none focus-visible:z-10 focus-visible:shadow-ring [&>span]:text-xs [&>span]:opacity-70 [&[data-today]:not([data-selected])]:bg-accent [&[data-today]:not([data-selected])]:font-semibold data-[disabled]:pointer-events-none data-[disabled]:text-muted-foreground data-[disabled]:opacity-50 data-[outside-month]:text-muted-foreground data-[outside-month]:opacity-50 data-[unavailable]:text-muted-foreground data-[unavailable]:line-through";

@@ -25,7 +25,7 @@
 	<Collapsible.Root open={depth < 2}>
 		<Collapsible.Trigger
 			class={cn(
-				"group/ai-schema-property flex w-full items-center gap-2 py-1.5 text-left text-[12.5px] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+				"group/ai-schema-property flex w-full items-center gap-2 py-1.5 text-start text-[12.5px] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
 				className
 			)}
 			style={`padding-left: ${paddingLeft}px`}
@@ -36,7 +36,7 @@
 				hugeicons="ArrowDown01Icon"
 				phosphor="CaretDownIcon"
 				remixicon="RiArrowDownSLine"
-				class="size-3.5 shrink-0 -rotate-90 text-muted-foreground transition-transform group-data-[state=open]/ai-schema-property:rotate-0"
+				class="size-3.5 shrink-0 -rotate-90 text-muted-foreground transition-transform group-data-[state=open]/ai-schema-property:rotate-0 motion-reduce:transition-none"
 			/>
 			<span class="font-mono font-medium">{name}</span>
 			<span class="font-mono text-muted-foreground">{type}</span>
@@ -44,7 +44,7 @@
 				<Badge class="h-[18px] text-[10.5px]" variant="warning">required</Badge>
 			{/if}
 			{#if description}
-				<span class="ml-auto text-right text-xs text-muted-foreground">{description}</span>
+				<span class="ms-auto text-end text-xs text-muted-foreground">{description}</span>
 			{/if}
 		</Collapsible.Trigger>
 		<Collapsible.Content class="overflow-hidden">
@@ -70,7 +70,7 @@
 			<Badge class="h-[18px] text-[10.5px]" variant="warning">required</Badge>
 		{/if}
 		{#if description}
-			<span class="ml-auto text-right text-xs text-muted-foreground">{description}</span>
+			<span class="ms-auto text-end text-xs text-muted-foreground">{description}</span>
 		{/if}
 	</div>
 {/if}

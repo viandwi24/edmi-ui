@@ -63,7 +63,7 @@ export type SnippetTextProps = ComponentProps<typeof InputGroupText>;
 
 export const SnippetText = ({ className, ...props }: SnippetTextProps) => (
 	<InputGroupText
-		className={cn("pl-2 font-mono text-xs font-normal", className)}
+		className={cn("ps-2 font-mono text-xs font-normal", className)}
 		{...props}
 	/>
 );
@@ -78,6 +78,7 @@ export const SnippetInput = ({ className, ...props }: SnippetInputProps) => {
 
 	return (
 		<InputGroupInput
+			aria-label="Code snippet"
 			className={cn(
 				"font-mono text-xs text-ellipsis text-foreground",
 				className,
@@ -138,7 +139,7 @@ export const SnippetCopyButton = ({
 	return (
 		<InputGroupButton
 			aria-label="Copy"
-			className={cn("mr-1", className)}
+			className={cn("me-1", className)}
 			onClick={copyToClipboard}
 			size="icon-xs"
 			title="Copy"

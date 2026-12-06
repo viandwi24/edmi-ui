@@ -4,6 +4,7 @@
 	import type { ComponentProps } from "svelte";
 
 	let {
+		ref = $bindable(null),
 		class: className,
 		open = $bindable(false),
 		children,
@@ -11,6 +12,6 @@
 	}: ComponentProps<typeof Collapsible> = $props();
 </script>
 
-<Collapsible bind:open data-slot="ai-sources" class={cn("not-prose text-[13.5px]", className)} {...restProps}>
+<Collapsible bind:open data-slot="ai-sources" bind:ref class={cn("not-prose text-[13.5px]", className)} {...restProps}>
 	{@render children?.()}
 </Collapsible>

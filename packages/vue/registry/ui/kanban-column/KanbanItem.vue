@@ -25,8 +25,10 @@ const column = inject(KANBAN_COLUMN_KEY, null)
   <Card
     :elevation="props.elevation ?? column?.elevation"
     data-slot="kanban-item"
+    role="listitem"
+    tabindex="0"
     :data-disabled="disabled ? '' : undefined"
-    :class="cn('flex-row items-center gap-2.5 px-3 py-2.5 data-[disabled]:opacity-60', props.class)"
+    :class="cn('flex-row items-center gap-2.5 px-3 py-2.5 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-[disabled]:opacity-60', props.class)"
   >
     <span
       v-if="$slots.icon"

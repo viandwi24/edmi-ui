@@ -5,7 +5,7 @@ export const items: Item[] = [
 		name: "tabs",
 		title: "Tabs",
 		description:
-			"Tabs in a flat, sunken track (variant default) or underlined (variant line). Horizontal and vertical.",
+			"Tabs in a flat sunken track (default), standalone pills, or underlined (line). Horizontal and vertical.",
 		type: "registry:ui",
 		categories: ["Navigation"],
 		registryDependencies: ["elevation"],
@@ -21,7 +21,7 @@ export const items: Item[] = [
 		name: "breadcrumb",
 		title: "Breadcrumb",
 		description:
-			"Hierarchy trail: list, items, links, current page, separator and ellipsis.",
+			"Hierarchy trail: list, items, links, current page, separator and ellipsis. The last item is the current page and is not a link.",
 		type: "registry:ui",
 		categories: ["Navigation"],
 		docs: "Replaces the stock breadcrumb: `shadcn add @edmi-ui/breadcrumb --overwrite`.",
@@ -36,7 +36,7 @@ export const items: Item[] = [
 		name: "pagination",
 		title: "Pagination",
 		description:
-			"Page navigation built from Edmi buttons: active page outline, previous/next and ellipsis.",
+			"Page navigation built from Edmi buttons: active page outline, previous and next, and an ellipsis for long ranges.",
 		type: "registry:ui",
 		categories: ["Navigation"],
 		registryDependencies: ["button", "elevation"],
@@ -52,7 +52,7 @@ export const items: Item[] = [
 		name: "dropdown-menu",
 		title: "Dropdown Menu",
 		description:
-			"Menu opened by a button: items (default, destructive), checkbox and radio items, labels, shortcuts and sub-menus.",
+			"Menu of actions opened by a button: items (default, destructive), checkbox and radio items, labels, shortcuts and sub-menus.",
 		type: "registry:ui",
 		categories: ["Navigation"],
 		registryDependencies: ["elevation"],
@@ -68,7 +68,7 @@ export const items: Item[] = [
 		name: "context-menu",
 		title: "Context Menu",
 		description:
-			"Right-click menu with the same anatomy and recipe as the dropdown menu.",
+			"Right-click or long-press menu with the same anatomy and recipe as the dropdown menu.",
 		type: "registry:ui",
 		categories: ["Navigation"],
 		registryDependencies: ["elevation"],
@@ -83,7 +83,8 @@ export const items: Item[] = [
 	{
 		name: "menubar",
 		title: "Menubar",
-		description: "Persistent row of menus; items have a destructive variant.",
+		description:
+			"A persistent row of menus, like a desktop app menu bar; items have a destructive variant.",
 		type: "registry:ui",
 		categories: ["Navigation"],
 		registryDependencies: ["dropdown-menu", "elevation"],
@@ -99,7 +100,7 @@ export const items: Item[] = [
 		name: "navigation-menu",
 		title: "Navigation Menu",
 		description:
-			"Top-level links with rich dropdown panels for the navbar layout.",
+			"Top-level site links with rich dropdown panels, for the navbar layout and landing page.",
 		type: "registry:ui",
 		categories: ["Navigation"],
 		docs: "Replaces the stock navigation-menu: `shadcn add @edmi-ui/navigation-menu --overwrite`.",
@@ -114,7 +115,7 @@ export const items: Item[] = [
 		name: "command",
 		title: "Command",
 		description:
-			"Command palette (cmdk): input row, groups, items with mono shortcuts, empty state and a dialog form for ⌘K.",
+			"Filterable command palette (cmdk) with groups, items with mono shortcuts and an empty state; opens as a dialog for the command-K shortcut.",
 		type: "registry:ui",
 		categories: ["Navigation"],
 		registryDependencies: ["dialog"],
@@ -145,7 +146,7 @@ export const items: Item[] = [
 		name: "sidebar",
 		title: "Sidebar",
 		description:
-			"App frame sidebar: variants sidebar, floating, inset; collapsible offcanvas, icon or none; either side. Groups, menus, sub-menus, badges, rail and trigger.",
+			"App frame sidebar for the dashboard layout: variants sidebar, floating, inset; collapsible offcanvas, icon or none; either side. Groups, menus, sub-menus, badges, rail and trigger.",
 		type: "registry:ui",
 		categories: ["Navigation"],
 		registryDependencies: [

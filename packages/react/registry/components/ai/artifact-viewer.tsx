@@ -41,7 +41,7 @@ export const ArtifactViewerHeader = ({
 	<div
 		data-slot="ai-artifact-viewer-header"
 		className={cn(
-			"flex h-[46px] shrink-0 items-center gap-1 border-b border-border pr-2 pl-4",
+			"flex h-[46px] shrink-0 items-center gap-1 border-b border-border pe-2 ps-4",
 			className,
 		)}
 		{...props}

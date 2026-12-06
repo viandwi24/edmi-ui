@@ -55,6 +55,10 @@
 <div
 	bind:this={container}
 	data-slot="ai-terminal-content"
+	role="log"
+	aria-label="Terminal output"
+	aria-live={terminal.isStreaming ? "polite" : "off"}
+	aria-busy={terminal.isStreaming}
 	class={cn(
 		"max-h-96 overflow-auto px-3.5 py-2.5 font-mono text-[12.5px] leading-[1.7]",
 		ansiColors,
@@ -67,7 +71,8 @@
 		<pre class="font-[inherit] break-words whitespace-pre-wrap">{#each chunks as chunk, index (index)}<span
 					class={chunkClass(chunk)}>{chunk.content}</span
 				>{/each}{#if terminal.isStreaming}<span
-					class="ml-0.5 inline-block h-3.5 w-[7px] animate-pulse bg-current align-[-2px]"
+					aria-hidden="true"
+					class="ms-0.5 inline-block h-3.5 w-[7px] animate-pulse bg-current align-[-2px] motion-reduce:animate-none"
 				></span>{/if}</pre>
 	{/if}
 </div>

@@ -32,7 +32,7 @@ const { status } = useTestContext()
       <svg
         v-else-if="status === 'running'"
         aria-hidden="true"
-        class="size-3.5 animate-spin"
+        class="size-3.5 animate-spin motion-reduce:animate-none"
         fill="none"
         viewBox="0 0 24 24"
       >

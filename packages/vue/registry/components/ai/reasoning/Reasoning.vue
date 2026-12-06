@@ -73,6 +73,14 @@ watch([() => props.isStreaming, isOpen, hasAutoClosed], () => {
 }, { immediate: true })
 onBeforeUnmount(() => clearTimeout(timer))
 
+const statusText = computed(() => {
+  if (props.isStreaming || internalDuration.value === 0)
+    return "Thinking…"
+  if (internalDuration.value === undefined)
+    return "Thought for a few seconds"
+  return `Thought for ${internalDuration.value} seconds`
+})
+
 provide(ReasoningKey, {
   isStreaming: computed(() => props.isStreaming),
   isOpen,
@@ -88,7 +96,9 @@ provide(ReasoningKey, {
     v-model:open="isOpen"
     data-slot="ai-reasoning"
     :class="cn('not-prose', props.class)"
+    :aria-busy="isStreaming"
   >
+    <span data-slot="ai-reasoning-status" class="sr-only" role="status">{{ statusText }}</span>
     <slot />
   </Collapsible>
 </template>

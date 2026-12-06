@@ -56,7 +56,7 @@ export const SourcesTrigger = ({
 					hugeicons="ArrowDown01Icon"
 					phosphor="CaretDownIcon"
 					remixicon="RiArrowDownSLine"
-					className="ml-auto size-4 transition-transform group-data-[panel-open]/sources-trigger:rotate-180"
+					className="ms-auto size-4 transition-transform group-data-[panel-open]/sources-trigger:rotate-180 motion-reduce:transition-none"
 				/>
 			</>
 		)}
@@ -73,12 +73,12 @@ export const SourcesContent = ({
 	<CollapsibleContent
 		data-slot="ai-sources-content"
 		className={cn(
-			"h-(--collapsible-panel-height) overflow-hidden outline-none transition-[height] duration-200 ease-out data-[ending-style]:h-0 data-[starting-style]:h-0",
+			"h-(--collapsible-panel-height) overflow-hidden outline-none transition-[height] duration-200 ease-out data-[ending-style]:h-0 data-[starting-style]:h-0 motion-reduce:transition-none",
 			className,
 		)}
 		{...props}
 	>
-		<div className="flex flex-col gap-1.5 pt-2 pl-[23px]">{children}</div>
+		<div className="flex flex-col gap-1.5 pt-2 ps-[23px]">{children}</div>
 	</CollapsibleContent>
 );
 

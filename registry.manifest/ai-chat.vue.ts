@@ -142,3 +142,24 @@ export const entries: Record<string, FrameworkEntry> = {
 	),
 	"ai-shimmer": aiVue("shimmer", ["Shimmer.vue"], ["motion-v"]),
 };
+
+// PromptInputSubmit / PromptInputButton import the ui `button` directly.
+entries["ai-prompt-input"] = {
+	...entries["ai-prompt-input"],
+	registryDependencies: [
+		"button",
+		"command",
+		"dropdown-menu",
+		"hover-card",
+		"input-group",
+		"select",
+		"spinner",
+		"tooltip",
+		"elevation",
+	],
+};
+
+entries["ai-suggestion"] = {
+	...entries["ai-suggestion"],
+	registryDependencies: ["button", "scroll-area", "elevation"],
+};

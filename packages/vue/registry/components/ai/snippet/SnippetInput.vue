@@ -13,6 +13,7 @@ const { code } = useSnippetContext("SnippetInput")
 
 <template>
   <InputGroupInput
+    aria-label="Code snippet"
     :class="cn('font-mono text-xs text-ellipsis text-foreground', props.class)"
     readonly
     :model-value="code"

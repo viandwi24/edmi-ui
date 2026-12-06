@@ -8,7 +8,7 @@ const props = defineProps<{ class?: HTMLAttributes["class"] }>()
 <template>
   <div
     role="group"
-    :class="cn('ml-auto flex items-center gap-1', props.class)"
+    :class="cn('ms-auto flex items-center gap-1', props.class)"
     @click.stop
     @keydown.stop
   >

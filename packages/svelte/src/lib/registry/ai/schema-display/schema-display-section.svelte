@@ -21,7 +21,7 @@
 
 <Collapsible.Root bind:open class={className} {...restProps}>
 	<Collapsible.Trigger
-		class="group/ai-schema-trigger flex w-full items-center gap-2 px-4 py-2 text-left text-[13.5px] text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+		class="group/ai-schema-trigger flex w-full items-center gap-2 px-4 py-2 text-start text-[13.5px] text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
 	>
 		<IconPlaceholder
 			lucide="ChevronDownIcon"
@@ -29,7 +29,7 @@
 			hugeicons="ArrowDown01Icon"
 			phosphor="CaretDownIcon"
 			remixicon="RiArrowDownSLine"
-			class="size-3.5 shrink-0 transition-transform group-data-[state=open]/ai-schema-trigger:rotate-180"
+			class="size-3.5 shrink-0 transition-transform group-data-[state=open]/ai-schema-trigger:rotate-180 motion-reduce:transition-none"
 		/>
 		<span>{title}</span>
 	</Collapsible.Trigger>

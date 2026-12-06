@@ -31,7 +31,7 @@
 			remixicon="RiBrainLine"
 			class="size-4"
 		/>
-		<span class="flex-1 text-left">
+		<span class="flex-1 text-start">
 			{#if children}{@render children()}{:else}Chain of thought{/if}
 		</span>
 		<IconPlaceholder
@@ -40,7 +40,7 @@
 			hugeicons="ArrowDown01Icon"
 			phosphor="CaretDownIcon"
 			remixicon="RiArrowDownSLine"
-			class={cn("size-4 transition-transform", cot.isOpen ? "rotate-180" : "rotate-0")}
+			class={cn("size-4 transition-transform motion-reduce:transition-none", cot.isOpen ? "rotate-180" : "rotate-0")}
 		/>
 	</CollapsibleTrigger>
 </Collapsible>

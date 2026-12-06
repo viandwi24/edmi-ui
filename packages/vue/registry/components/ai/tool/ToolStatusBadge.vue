@@ -54,8 +54,8 @@ const icon = computed(() => icons[props.state])
 </script>
 
 <template>
-  <Badge data-slot="ai-tool-status" shape="pill" class="gap-1" :variant="variants[state]">
-    <component :is="icon" :class="state === 'input-available' && 'animate-pulse'" />
+  <Badge data-slot="ai-tool-status" role="status" shape="pill" class="gap-1" :variant="variants[state]">
+    <component :is="icon" :class="state === 'input-available' && 'animate-pulse motion-reduce:animate-none'" />
     {{ labels[state] }}
   </Badge>
 </template>

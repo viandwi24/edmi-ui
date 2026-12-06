@@ -23,7 +23,7 @@ export const items: Item[] = listBases().flatMap((base) =>
 		const label = `${cap(base)} · ${cap(theme)}`;
 		return {
 			name: themeItemName(base, theme),
-			title: `Edmi theme ${label}`,
+			title: `Edmi Theme ${label}`,
 			description: `Edmi color tokens for base ${base} with the ${theme} accent (light + dark). Replaces the :root and .dark variables.`,
 			type: "registry:theme",
 			categories: ["Themes"],

@@ -111,7 +111,7 @@ export const PackageInfoVersion = ({
 	return (
 		<div
 			className={cn(
-				"ml-auto font-mono text-[12.5px] text-foreground",
+				"ms-auto font-mono text-[12.5px] text-foreground",
 				className,
 			)}
 			{...props}

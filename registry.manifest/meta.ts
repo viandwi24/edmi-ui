@@ -83,7 +83,7 @@ const CAT = ["Meta"];
 export const items: Item[] = [
 	{
 		name: "theme",
-		title: "Edmi theme",
+		title: "Edmi Theme",
 		description:
 			"Edmi design tokens: light and dark CSS variables, Tailwind v4 theme map, raised-control base rule.",
 		type: "registry:theme",
@@ -186,7 +186,7 @@ export const items: Item[] = [
 	},
 	{
 		name: "all",
-		title: "All Edmi components",
+		title: "All Edmi Components",
 		description:
 			"Every Edmi component in one install, for replacing a whole shadcn project (use --overwrite).",
 		type: "registry:block",
@@ -201,7 +201,7 @@ export const items: Item[] = [
 	},
 	{
 		name: "patterns",
-		title: "All Edmi patterns",
+		title: "All Edmi Patterns",
 		description:
 			"Every Edmi ✦ pattern block (headers, stat tiles, tickers, feeds, pricing, kanban and more) in one install. Add it next to `all` for everything.",
 		type: "registry:block",
@@ -216,7 +216,7 @@ export const items: Item[] = [
 	},
 	{
 		name: "ai-all",
-		title: "All Edmi AI components",
+		title: "All Edmi AI Components",
 		description:
 			"Every Edmi AI component (chat, agent output, code, runtime, voice, workflow and the ✦ patterns) in one install. Pair it with `all` and `theme`.",
 		type: "registry:block",

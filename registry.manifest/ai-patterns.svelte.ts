@@ -61,11 +61,15 @@ export const entries: Record<string, FrameworkEntry> = {
 		"types.ts",
 		"use-agent-mention.svelte.ts",
 	]),
-	"ai-chat-composer": aiSvelte("chat-composer", [
-		"chat-composer.svelte",
-		"index.ts",
-		"types.ts",
-	]),
+	"ai-chat-composer": {
+		...aiSvelte("chat-composer", [
+			"chat-composer.svelte",
+			"index.ts",
+			"types.ts",
+		]),
+		// The Svelte composer forwards `elevation` to Button/Dropdown only; it imports nothing from the elevation item.
+		registryDependencies: ["ai-prompt-input", "button", "dropdown-menu"],
+	},
 	"ai-chat-header": aiSvelte("chat-header", [
 		"chat-header-actions.svelte",
 		"chat-header-menu.svelte",

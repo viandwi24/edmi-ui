@@ -19,7 +19,7 @@ const props = withDefaults(defineProps<{
 
 const emit = defineEmits<{
   (e: "load"): void
-  (e: "loadError", error: unknown): void
+  (e: "load-error", error: unknown): void
   (e: "ready"): void
   (e: "pause", event: Parameters<EventCallback>[0]): void
   (e: "play", event: Parameters<EventCallback>[0]): void
@@ -103,7 +103,7 @@ async function start() {
       applyState()
       emit("ready")
     },
-    onLoadError: (err) => emit("loadError", err),
+    onLoadError: (err) => emit("load-error", err),
     onPlay: (event) => emit("play", event),
     onPause: (event) => emit("pause", event),
     onStop: (event) => emit("stop", event),

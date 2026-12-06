@@ -73,3 +73,8 @@ export const entries: Record<string, FrameworkEntry> = {
 		["@lucide/vue", "@vueuse/core", "reka-ui"],
 	),
 };
+
+entries["ai-node"] = {
+	...entries["ai-node"],
+	registryDependencies: ["card", "elevation"],
+};

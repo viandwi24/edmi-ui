@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from "vue"
-import { ChevronDownIcon, SparklesIcon } from "@lucide/vue"
+import { ChevronDownIcon, BrainIcon } from "@lucide/vue"
 import { cn } from "@/registry/edmi/lib/utils"
 import { Collapsible, CollapsibleTrigger } from "@/registry/edmi/ui/collapsible"
 import { useChainOfThoughtContext } from "./context"
@@ -21,10 +21,10 @@ const { isOpen, setIsOpen } = useChainOfThoughtContext()
         props.class,
       )"
     >
-      <SparklesIcon class="size-4" />
-      <span class="flex-1 text-left"><slot>Chain of thought</slot></span>
+      <BrainIcon class="size-4" />
+      <span class="flex-1 text-start"><slot>Chain of thought</slot></span>
       <ChevronDownIcon
-        :class="cn('size-4 transition-transform', isOpen ? 'rotate-180' : 'rotate-0')"
+        :class="cn('size-4 transition-transform motion-reduce:transition-none', isOpen ? 'rotate-180' : 'rotate-0')"
       />
     </CollapsibleTrigger>
   </Collapsible>

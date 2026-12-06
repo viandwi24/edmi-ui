@@ -39,6 +39,6 @@
 		/>
 	{/if}
 	{#if status === "connected"}
-		<span class="absolute -top-px -right-0.5 size-1.5 rounded-full bg-success"></span>
+		<span class="absolute -top-px -end-0.5 size-1.5 rounded-full bg-success"></span>
 	{/if}
 </span>

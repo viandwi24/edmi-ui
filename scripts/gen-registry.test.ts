@@ -116,6 +116,51 @@ describe("skip handling", () => {
 			item(buildFramework(list, "svelte", opts()), "all").registryDependencies,
 		).toEqual([`${URL_}/r/svelte/a.json`]);
 	});
+	test("aggregate `all` has the same membership in every port", () => {
+		const names = (fw: "react" | "vue" | "svelte") =>
+			(
+				item(buildFramework(realManifest, fw, opts()), "all")
+					.registryDependencies as string[]
+			).map((d) =>
+				d
+					.replace(/^@edmi-ui\//, "")
+					.replace(/^.*\/r\/svelte\//, "")
+					.replace(/\.json$/, ""),
+			);
+		const react = new Set(names("react"));
+		const vue = new Set(names("vue"));
+		const svelte = new Set(names("svelte"));
+		// Differences may only come from per-port `skip` (use-mobile is skipped in Vue).
+		for (const n of react) if (!vue.has(n)) expect(n).toBe("use-mobile");
+		for (const n of vue) expect(react.has(n)).toBe(true);
+		expect([...svelte].sort()).toEqual([...react].sort());
+		for (const set of [react, vue, svelte]) {
+			expect(set.has("data-table")).toBe(true);
+			expect(set.has("date-picker")).toBe(true);
+			expect(set.has("footer")).toBe(false);
+			expect(set.has("site-footer")).toBe(false);
+			expect(set.has("stat-tile")).toBe(false);
+			expect([...set].some((n) => n.startsWith("ai-"))).toBe(false);
+		}
+	});
+	test("aggregate `all` ignores item type; excludes Patterns, Meta and deprecated", () => {
+		const all = mk("all", {
+			type: "registry:block",
+			categories: ["Meta"],
+			aggregate: "ui",
+		});
+		const list = [
+			mk("a"),
+			mk("blk", { type: "registry:block", categories: ["Data"] }),
+			mk("pat", { type: "registry:ui", categories: ["Patterns"] }),
+			mk("old", { type: "registry:block", categories: [], deprecated: true }),
+			mk("themey", { categories: ["Meta"] }),
+			all,
+		];
+		expect(
+			item(buildFramework(list, "svelte", opts()), "all").registryDependencies,
+		).toEqual([`${URL_}/r/svelte/a.json`, `${URL_}/r/svelte/blk.json`]);
+	});
 	test("aggregate `patterns` collects the Patterns category only", () => {
 		const pats = mk("patterns", {
 			type: "registry:block",

@@ -32,7 +32,7 @@ const FileTreeContext = createContext<FileTreeContextType>({
 
 // One row: 28px, 13px sans, selected = --accent fill + weight 500 (board AI 05).
 const ROW =
-	"flex h-7 w-full items-center gap-[7px] rounded-md px-2 text-left text-[13px] whitespace-nowrap transition-colors hover:bg-muted data-[selected]:bg-accent data-[selected]:font-medium";
+	"flex h-7 w-full items-center gap-[7px] rounded-md px-2 text-start text-[13px] whitespace-nowrap transition-colors hover:bg-muted data-[selected]:bg-accent data-[selected]:font-medium";
 
 export type FileTreeProps = Omit<HTMLAttributes<HTMLDivElement>, "onSelect"> & {
 	expanded?: Set<string>;
@@ -164,7 +164,11 @@ export const FileTreeFolder = ({
 
 	return (
 		<FileTreeFolderContext.Provider value={folderContextValue}>
-			<Collapsible onOpenChange={handleOpenChange} open={isExpanded}>
+			<Collapsible
+				onOpenChange={handleOpenChange}
+				open={isExpanded}
+				role="none"
+			>
 				<div
 					aria-expanded={isExpanded}
 					className={className}
@@ -184,13 +188,13 @@ export const FileTreeFolder = ({
 								phosphor="CaretRightIcon"
 								remixicon="RiArrowRightSLine"
 								className={cn(
-									"size-3.5 transition-transform",
-									isExpanded && "rotate-90",
+									"size-3.5 transition-transform motion-reduce:transition-none",
+									isExpanded ? "rotate-90" : "rtl:rotate-180",
 								)}
 							/>
 						</CollapsibleTrigger>
 						<button
-							className="flex min-w-0 flex-1 cursor-pointer items-center gap-[7px] border-none bg-transparent p-0 text-left"
+							className="flex min-w-0 flex-1 cursor-pointer items-center gap-[7px] border-none bg-transparent p-0 text-start"
 							onClick={handleSelect}
 							type="button"
 						>
@@ -218,8 +222,8 @@ export const FileTreeFolder = ({
 							<FileTreeName>{name}</FileTreeName>
 						</button>
 					</div>
-					<CollapsibleContent>
-						<div className="pl-4">{children}</div>
+					<CollapsibleContent className="ps-4" role="group">
+						{children}
 					</CollapsibleContent>
 				</div>
 			</Collapsible>
@@ -316,7 +320,7 @@ export const FileTreeActions = ({
 }: FileTreeActionsProps) => (
 	// biome-ignore lint/a11y/useSemanticElements: a plain group that only stops propagation
 	<div
-		className={cn("ml-auto flex items-center gap-1", className)}
+		className={cn("ms-auto flex items-center gap-1", className)}
 		onClick={stopPropagation}
 		onKeyDown={stopPropagation}
 		role="group"

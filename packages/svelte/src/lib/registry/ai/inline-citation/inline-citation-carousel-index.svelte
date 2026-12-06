@@ -9,7 +9,7 @@
 </script>
 
 <div
-	class={cn("ml-auto font-mono text-xs text-muted-foreground tabular-nums", className)}
+	class={cn("ms-auto font-mono text-xs text-muted-foreground tabular-nums", className)}
 	{...restProps}
 >
 	{#if children}

@@ -20,8 +20,7 @@ const props = withDefaults(defineProps<{
 
 const emit = defineEmits<{
   (e: "update:modelValue", value: boolean): void
-  (e: "openChange", value: boolean): void
-  (e: "filePathClick", filePath: string, line?: number, column?: number): void
+  (e: "file-path-click", filePath: string, line?: number, column?: number): void
 }>()
 
 const isOpen = useVModel(props, "modelValue", emit, {
@@ -32,12 +31,11 @@ const isOpen = useVModel(props, "modelValue", emit, {
 const parsedTrace = computed<ParsedStackTrace>(() => parseStackTrace(props.trace))
 
 function onFilePathClick(filePath: string, line?: number, column?: number) {
-  emit("filePathClick", filePath, line, column)
+  emit("file-path-click", filePath, line, column)
 }
 
 function setIsOpen(value: boolean) {
   isOpen.value = value
-  emit("openChange", value)
 }
 
 provide(StackTraceKey, {

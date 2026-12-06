@@ -27,17 +27,17 @@ function onLabelClick() {
 </script>
 
 <template>
-  <Collapsible :open="isExpanded" @update:open="togglePath(props.path)">
+  <Collapsible role="none" :open="isExpanded" @update:open="togglePath(props.path)">
     <div role="treeitem" :aria-expanded="isExpanded" tabindex="-1" :class="props.class">
       <div :class="FILE_TREE_ROW" :data-selected="isSelected ? '' : undefined">
         <CollapsibleTrigger
           :aria-label="isExpanded ? `Collapse ${props.name}` : `Expand ${props.name}`"
           class="flex shrink-0 cursor-pointer items-center border-none bg-transparent p-0 text-muted-foreground"
         >
-          <ChevronRightIcon :class="cn('size-3.5 transition-transform', isExpanded && 'rotate-90')" />
+          <ChevronRightIcon :class="cn('size-3.5 transition-transform motion-reduce:transition-none', isExpanded ? 'rotate-90' : 'rtl:rotate-180')" />
         </CollapsibleTrigger>
         <button
-          class="flex min-w-0 flex-1 cursor-pointer items-center gap-[7px] border-none bg-transparent p-0 text-left"
+          class="flex min-w-0 flex-1 cursor-pointer items-center gap-[7px] border-none bg-transparent p-0 text-start"
           type="button"
           @click="onLabelClick"
         >
@@ -48,8 +48,8 @@ function onLabelClick() {
           <FileTreeName>{{ props.name }}</FileTreeName>
         </button>
       </div>
-      <CollapsibleContent>
-        <div class="pl-4">
+      <CollapsibleContent role="group">
+        <div class="ps-4" role="none">
           <slot />
         </div>
       </CollapsibleContent>

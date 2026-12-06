@@ -33,9 +33,14 @@ export const Canvas = ({
 }: CanvasProps) => (
 	<ReactFlow
 		data-slot="ai-canvas"
+		aria-label="Workflow canvas"
+		role="application"
 		className={cn("bg-background", className)}
 		deleteKeyCode={deleteKeyCode}
+		disableKeyboardA11y={false}
+		edgesFocusable
 		fitView
+		nodesFocusable
 		panOnDrag={false}
 		panOnScroll
 		selectionOnDrag={true}

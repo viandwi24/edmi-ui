@@ -10,12 +10,12 @@ import { type Elevation, useElevation } from "@/registry/edmi/ui/elevation";
 // ✦ depth (v4): fields sink (-1) in layered mode; focus swaps the edge for the ring
 const fieldElevation = {
 	sunken:
-		"rounded-none border-0 border-l border-border bg-transparent shadow-none first:border-l-0 data-[active=true]:rounded-md data-[active=true]:border-transparent data-[active=true]:shadow-[0_0_0_3px_var(--ring-soft),inset_0_0_0_1px_var(--ring)]",
+		"rounded-none border-0 border-s border-border bg-transparent shadow-none first:border-s-0 data-[active=true]:rounded-md data-[active=true]:border-transparent data-[active=true]:shadow-[0_0_0_3px_var(--ring-soft),inset_0_0_0_1px_var(--ring)]",
 	flat: "",
 	raised:
-		"rounded-none border-0 border-l border-border bg-transparent shadow-none first:border-l-0 data-[active=true]:rounded-md data-[active=true]:border-transparent data-[active=true]:shadow-[0_0_0_3px_var(--ring-soft),inset_0_0_0_1px_var(--ring)]",
+		"rounded-none border-0 border-s border-border bg-transparent shadow-none first:border-s-0 data-[active=true]:rounded-md data-[active=true]:border-transparent data-[active=true]:shadow-[0_0_0_3px_var(--ring-soft),inset_0_0_0_1px_var(--ring)]",
 	floating:
-		"rounded-none border-0 border-l border-border bg-transparent shadow-none first:border-l-0 data-[active=true]:rounded-md data-[active=true]:border-transparent data-[active=true]:shadow-[0_0_0_3px_var(--ring-soft),inset_0_0_0_1px_var(--ring)]",
+		"rounded-none border-0 border-s border-border bg-transparent shadow-none first:border-s-0 data-[active=true]:rounded-md data-[active=true]:border-transparent data-[active=true]:shadow-[0_0_0_3px_var(--ring-soft),inset_0_0_0_1px_var(--ring)]",
 };
 
 const InputOTPElevationContext = React.createContext<Elevation | undefined>(
@@ -104,7 +104,7 @@ function InputOTPSlot({
 			{char}
 			{hasFakeCaret && (
 				<div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-					<div className="h-4 w-px animate-pulse bg-foreground duration-1000" />
+					<div className="h-4 w-px animate-pulse bg-foreground duration-1000 motion-reduce:animate-none" />
 				</div>
 			)}
 		</div>

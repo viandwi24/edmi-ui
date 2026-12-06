@@ -39,6 +39,7 @@ const down = computed(() =>
     </div>
     <StatMeter
       v-if="meter"
+      :aria-label="label"
       v-bind="meter"
       :class="cn('mt-2.5', meter.class)"
     />

@@ -36,7 +36,7 @@
 			<path d="m9 9 6 6M15 9l-6 6" />
 		</svg>
 	{:else if test.status === "running"}
-		<svg aria-hidden="true" class="size-3.5 animate-spin" fill="none" viewBox="0 0 24 24">
+		<svg aria-hidden="true" class="size-3.5 animate-spin motion-reduce:animate-none" fill="none" viewBox="0 0 24 24">
 			<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-opacity=".22" stroke-width="2" />
 			<path d="M21 12a9 9 0 0 0-9-9" stroke="currentColor" stroke-linecap="round" stroke-width="2" />
 		</svg>

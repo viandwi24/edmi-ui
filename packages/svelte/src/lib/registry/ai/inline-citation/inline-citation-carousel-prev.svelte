@@ -25,6 +25,7 @@
 			hugeicons="ArrowLeft01Icon"
 			phosphor="CaretLeftIcon"
 			remixicon="RiArrowLeftSLine"
+		class="rtl:rotate-180"
 		/>
 	{/if}
 </Button>

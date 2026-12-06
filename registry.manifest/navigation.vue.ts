@@ -100,7 +100,7 @@ export const entries: Record<string, FrameworkEntry> = {
 			{ path: "registry/ui/menubar/index.ts" },
 		],
 		dependencies: ["reka-ui", "@vueuse/core"],
-		registryDependencies: [],
+		registryDependencies: ["elevation"],
 	},
 	"navigation-menu": {
 		files: [

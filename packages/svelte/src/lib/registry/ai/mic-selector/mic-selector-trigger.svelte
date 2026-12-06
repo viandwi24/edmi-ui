@@ -43,7 +43,7 @@
 				hugeicons="UnfoldMoreIcon"
 				phosphor="CaretUpDownIcon"
 				remixicon="RiArrowUpDownLine"
-				class="ml-auto size-3.5 shrink-0 text-muted-foreground"
+				class="ms-auto size-3.5 shrink-0 text-muted-foreground"
 			/>
 		</Button>
 	{/snippet}

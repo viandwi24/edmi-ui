@@ -130,7 +130,7 @@ export const QueueItemDescription = ({
 	<div
 		data-slot="ai-queue-item-description"
 		className={cn(
-			"ml-[22px] text-xs",
+			"ms-[22px] text-xs",
 			completed
 				? "text-muted-foreground-2 line-through"
 				: "text-muted-foreground",
@@ -165,7 +165,7 @@ export const QueueItemAction = ({
 	<Button
 		data-slot="ai-queue-item-action"
 		className={cn(
-			"text-muted-foreground opacity-0 transition-opacity group-focus-within/queue-item:opacity-100 group-hover/queue-item:opacity-100 hover:text-foreground focus-visible:opacity-100",
+			"text-muted-foreground opacity-0 transition-opacity group-focus-within/queue-item:opacity-100 group-hover/queue-item:opacity-100 hover:text-foreground focus-visible:opacity-100 motion-reduce:transition-none",
 			className,
 		)}
 		size="icon-xs"
@@ -183,7 +183,7 @@ export const QueueItemAttachment = ({
 }: QueueItemAttachmentProps) => (
 	<div
 		data-slot="ai-queue-item-attachment"
-		className={cn("mt-1 ml-[22px] flex flex-wrap gap-2", className)}
+		className={cn("mt-1 ms-[22px] flex flex-wrap gap-2", className)}
 		{...props}
 	/>
 );
@@ -196,6 +196,7 @@ export const QueueItemImage = ({
 	...props
 }: QueueItemImageProps) => (
 	<img
+		data-slot="ai-queue-item-image"
 		alt={alt}
 		className={cn(
 			"size-8 rounded-md border border-border object-cover",
@@ -284,7 +285,7 @@ export const QueueSectionTrigger = ({
 	<CollapsibleTrigger
 		data-slot="ai-queue-section-trigger"
 		className={cn(
-			"group/queue-trigger flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-left text-[13px] font-semibold text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+			"group/queue-trigger flex w-full items-center gap-2 rounded-md px-2 py-1.5 text-start text-[13px] font-semibold text-foreground focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
 			className,
 		)}
 		{...props}
@@ -322,7 +323,7 @@ export const QueueSectionLabel = ({
 				hugeicons="ArrowDown01Icon"
 				phosphor="CaretDownIcon"
 				remixicon="RiArrowDownSLine"
-				className="size-4 text-muted-foreground transition-transform group-data-[panel-open]/queue-trigger:rotate-180"
+				className="size-4 text-muted-foreground transition-transform group-data-[panel-open]/queue-trigger:rotate-180 motion-reduce:transition-none"
 			/>
 		)}
 		{icon}
@@ -346,8 +347,10 @@ export const QueueSectionContent = ({
 }: QueueSectionContentProps) => (
 	<CollapsibleContent
 		data-slot="ai-queue-section-content"
+		aria-live="polite"
+		aria-relevant="additions"
 		className={cn(
-			"h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-200 ease-out data-[ending-style]:h-0 data-[starting-style]:h-0",
+			"h-(--collapsible-panel-height) overflow-hidden transition-[height] duration-200 ease-out data-[ending-style]:h-0 data-[starting-style]:h-0 motion-reduce:transition-none",
 			className,
 		)}
 		{...props}

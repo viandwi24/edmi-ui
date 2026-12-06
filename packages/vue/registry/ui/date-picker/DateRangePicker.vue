@@ -59,18 +59,19 @@ const label = computed(() => {
   <Popover>
     <PopoverTrigger as-child>
       <Button
+        data-slot="date-range-picker"
         variant="outline"
         :elevation="elevation"
         :disabled="disabled"
         :data-empty="!range?.start"
-        :class="cn('w-[260px] justify-start text-left font-normal data-[empty=true]:text-muted-foreground', props.class)"
+        :class="cn('w-[260px] justify-start text-start font-normal data-[empty=true]:text-muted-foreground', props.class)"
       >
         <CalendarIcon />
         {{ label }}
       </Button>
     </PopoverTrigger>
     <PopoverContent class="w-auto flex-row gap-0 p-0" align="start">
-      <div v-if="list.length > 0" class="flex w-36 flex-col gap-0.5 border-r border-border p-1.5">
+      <div v-if="list.length > 0" class="flex w-36 flex-col gap-0.5 border-e border-border p-1.5">
         <Button
           v-for="preset in list"
           :key="preset.label"

@@ -23,7 +23,7 @@ export const items: Item[] = [
 		name: "message",
 		title: "Message",
 		description:
-			"A chat row: avatar, header, content and footer, top-aligned and mirrored with `align`.",
+			"A chat row: avatar, header, content and footer, top-aligned and mirrored with align.",
 		type: "registry:ui",
 		categories: ["Conversation"],
 		registryDependencies: [],

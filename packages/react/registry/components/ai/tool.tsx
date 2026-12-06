@@ -110,7 +110,7 @@ const statusIcons: Record<ToolPart["state"], ReactNode> = {
 			hugeicons="Clock01Icon"
 			phosphor="ClockIcon"
 			remixicon="RiTimeLine"
-			className="animate-pulse"
+			className="animate-pulse motion-reduce:animate-none"
 		/>
 	),
 	"input-streaming": (
@@ -155,6 +155,7 @@ export const getStatusBadge = (status: ToolPart["state"]) => (
 	<Badge
 		className="gap-1"
 		data-slot="ai-tool-status"
+		role="status"
 		shape="pill"
 		variant={statusVariants[status]}
 	>
@@ -178,7 +179,7 @@ export const ToolHeader = ({
 		<CollapsibleTrigger
 			data-slot="ai-tool-header"
 			className={cn(
-				"group/tool-trigger flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left text-[13.5px] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+				"group/tool-trigger flex w-full items-center gap-2.5 px-3.5 py-2.5 text-start text-[13.5px] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
 				className,
 			)}
 			{...props}
@@ -199,7 +200,7 @@ export const ToolHeader = ({
 				hugeicons="ArrowDown01Icon"
 				phosphor="CaretDownIcon"
 				remixicon="RiArrowDownSLine"
-				className="ml-auto size-3.5 shrink-0 text-muted-foreground transition-transform group-data-[panel-open]/tool-trigger:rotate-180"
+				className="ms-auto size-3.5 shrink-0 text-muted-foreground transition-transform group-data-[panel-open]/tool-trigger:rotate-180 motion-reduce:transition-none"
 			/>
 		</CollapsibleTrigger>
 	);
@@ -215,7 +216,7 @@ export const ToolContent = ({
 	<CollapsibleContent
 		data-slot="ai-tool-content"
 		className={cn(
-			"h-(--collapsible-panel-height) overflow-hidden outline-none transition-[height] duration-200 ease-out data-[ending-style]:h-0 data-[starting-style]:h-0",
+			"h-(--collapsible-panel-height) overflow-hidden outline-none transition-[height] duration-200 ease-out data-[ending-style]:h-0 data-[starting-style]:h-0 motion-reduce:transition-none",
 			className,
 		)}
 		{...props}

@@ -10,7 +10,7 @@
 </script>
 
 {#if results.summary}
-	<div class={cn("flex items-center gap-2.5", className)}>
+	<div role="status" aria-live="polite" aria-atomic="true" class={cn("flex items-center gap-2.5", className)}>
 		{#if children}
 			{@render children()}
 		{:else}

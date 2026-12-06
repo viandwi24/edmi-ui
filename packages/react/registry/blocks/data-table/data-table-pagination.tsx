@@ -42,7 +42,12 @@ export function DataTablePagination<TData extends RowData>({
 						value={`${pageSize}`}
 						onValueChange={(value) => table.setPageSize(Number(value))}
 					>
-						<SelectTrigger size="sm" elevation={elevation} className="w-[72px]">
+						<SelectTrigger
+							size="sm"
+							elevation={elevation}
+							className="w-[72px]"
+							aria-label="Rows per page"
+						>
 							<SelectValue />
 						</SelectTrigger>
 						<SelectContent side="top">
@@ -73,6 +78,7 @@ export function DataTablePagination<TData extends RowData>({
 							hugeicons="ArrowLeftDoubleIcon"
 							phosphor="CaretDoubleLeftIcon"
 							remixicon="RiSkipLeftLine"
+							className="rtl:rotate-180"
 						/>
 					</Button>
 					<Button
@@ -89,6 +95,7 @@ export function DataTablePagination<TData extends RowData>({
 							hugeicons="ArrowLeft01Icon"
 							phosphor="CaretLeftIcon"
 							remixicon="RiArrowLeftSLine"
+							className="rtl:rotate-180"
 						/>
 					</Button>
 					<Button
@@ -105,6 +112,7 @@ export function DataTablePagination<TData extends RowData>({
 							hugeicons="ArrowRight01Icon"
 							phosphor="CaretRightIcon"
 							remixicon="RiArrowRightSLine"
+							className="rtl:rotate-180"
 						/>
 					</Button>
 					<Button
@@ -122,6 +130,7 @@ export function DataTablePagination<TData extends RowData>({
 							hugeicons="ArrowRightDoubleIcon"
 							phosphor="CaretDoubleRightIcon"
 							remixicon="RiSkipRightLine"
+							className="rtl:rotate-180"
 						/>
 					</Button>
 				</div>

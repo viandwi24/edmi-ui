@@ -14,11 +14,11 @@
 	<MicSelectorLabel
 		device={current}
 		showId={false}
-		class={cn("flex-1 truncate text-left", className)}
+		class={cn("flex-1 truncate text-start", className)}
 		{...restProps}
 	/>
 {:else}
-	<span class={cn("flex-1 truncate text-left text-muted-foreground", className)} {...restProps}>
+	<span class={cn("flex-1 truncate text-start text-muted-foreground", className)} {...restProps}>
 		Select microphone...
 	</span>
 {/if}

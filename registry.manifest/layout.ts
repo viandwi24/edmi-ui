@@ -99,7 +99,7 @@ export const items: Item[] = [
 		name: "elevation",
 		title: "Elevation",
 		description:
-			"ElevationProvider and useElevation: the v4 elevation plumbing (sunken, flat, raised, floating) with a layered mode.",
+			"ElevationProvider and useElevation: the depth plumbing (sunken, flat, raised, floating) with a layered mode.",
 		type: "registry:ui",
 		categories: ["Layout"],
 		registryDependencies: [],

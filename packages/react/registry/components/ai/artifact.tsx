@@ -51,7 +51,7 @@ export const ArtifactClose = ({
 }: ArtifactCloseProps) => (
 	<Button
 		className={cn(
-			"relative ml-2 text-muted-foreground before:absolute before:top-1/2 before:-left-1.5 before:h-[18px] before:w-px before:-translate-y-1/2 before:bg-border hover:text-foreground",
+			"relative ms-2 text-muted-foreground before:absolute before:top-1/2 before:-start-1.5 before:h-[18px] before:w-px before:-translate-y-1/2 before:bg-border hover:text-foreground",
 			className,
 		)}
 		size={size}

@@ -35,7 +35,7 @@
 <Button
 	data-slot="ai-conversation-download"
 	aria-label="Download conversation"
-	class={cn("absolute top-4 right-4 rounded-full", className)}
+	class={cn("absolute top-4 end-4 rounded-full", className)}
 	onclick={handleDownload}
 	size="icon"
 	type="button"

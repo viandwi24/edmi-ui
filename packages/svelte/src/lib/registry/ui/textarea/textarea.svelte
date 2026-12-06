@@ -8,7 +8,6 @@
 		value = $bindable(),
 		class: className,
 		elevation = "auto",
-		"data-slot": dataSlot = "textarea",
 		...restProps
 	}: WithoutChildren<WithElementRef<HTMLTextareaAttributes>> & {
 		/** ✦ depth: sunken -1, flat 0, raised +1, floating +2. */
@@ -27,7 +26,7 @@
 
 <textarea
 	bind:this={ref}
-	data-slot={dataSlot}
+	data-slot="textarea"
 	class={cn(
 		"flex field-sizing-content min-h-24 w-full min-w-0 rounded-md border border-input bg-card px-3 py-2.5 text-sm leading-relaxed text-foreground outline-none placeholder:text-muted-foreground focus-visible:border-ring focus-visible:shadow-ring disabled:cursor-not-allowed disabled:bg-muted disabled:opacity-50 aria-invalid:border-destructive aria-invalid:shadow-ring-error",
 		fieldElevation[level.current],

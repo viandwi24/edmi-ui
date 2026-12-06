@@ -27,9 +27,7 @@ export function DataTableColumnHeader<TData extends RowData, TValue>({
 	className,
 }: DataTableColumnHeaderProps<TData, TValue>) {
 	if (!column.getCanSort()) {
-		return (
-			<div className={cn(numeric && "text-right", className)}>{title}</div>
-		);
+		return <div className={cn(numeric && "text-end", className)}>{title}</div>;
 	}
 
 	const sorted = column.getIsSorted();
@@ -49,8 +47,8 @@ export function DataTableColumnHeader<TData extends RowData, TValue>({
 							variant="ghost"
 							size="xs"
 							className={cn(
-								"-ml-2 text-[12.5px] font-medium text-muted-foreground data-[popup-open]:bg-accent",
-								numeric && "-mr-2 ml-0",
+								"-ms-2 text-[12.5px] font-medium text-muted-foreground data-[popup-open]:bg-accent",
+								numeric && "-me-2 ms-0",
 								sorted && "text-foreground",
 							)}
 						/>

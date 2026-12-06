@@ -41,11 +41,12 @@ const formatter = computed(() => new DateFormatter(props.locale, { dateStyle: "l
   <Popover v-model:open="open">
     <PopoverTrigger as-child>
       <Button
+        data-slot="date-picker"
         variant="outline"
         :elevation="elevation"
         :disabled="disabled"
         :data-empty="!date"
-        :class="cn('w-[240px] justify-start text-left font-normal data-[empty=true]:text-muted-foreground', props.class)"
+        :class="cn('w-[240px] justify-start text-start font-normal data-[empty=true]:text-muted-foreground', props.class)"
       >
         <CalendarIcon />
         {{ date ? formatter.format(date.toDate(getLocalTimeZone())) : placeholder }}

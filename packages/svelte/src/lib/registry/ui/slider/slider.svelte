@@ -10,6 +10,7 @@
 		orientation = "horizontal",
 		class: className,
 		elevation = "auto",
+		"aria-label": ariaLabel,
 		...restProps
 	}: WithoutChildrenOrChild<SliderPrimitive.RootProps> & {
 		/** ✦ depth: raised +1 / floating +2 make the thumbs rise (never the track). */
@@ -50,6 +51,7 @@ get along, so we shut typescript up by casting `value` to `never`.
 			<SliderPrimitive.Thumb
 				data-slot="slider-thumb"
 				index={thumb.index}
+				aria-label={ariaLabel ? (thumbItems.length > 1 ? `${ariaLabel} ${thumb.index + 1}` : ariaLabel) : undefined}
 				class={cn(
 					"relative block size-[18px] shrink-0 rounded-full border border-brand-edge bg-white transition-shadow outline-none select-none after:absolute after:-inset-2 focus-visible:shadow-[0_0_0_4px_var(--ring-soft)] data-[active]:shadow-[0_0_0_4px_var(--ring-soft)] disabled:pointer-events-none",
 					raised &&

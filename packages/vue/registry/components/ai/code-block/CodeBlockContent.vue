@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import type { BundledLanguage } from "shiki"
 import type { TokenizedCode } from "./utils"
-import { computed, ref, watch } from "vue"
+import { computed, onMounted, ref, watch } from "vue"
 import { cn } from "@/registry/edmi/lib/utils"
 import { createRawTokens, highlightCode, isBold, isItalic, isUnderline } from "./utils"
 
@@ -17,19 +17,19 @@ const props = withDefaults(
 )
 
 const rawTokens = computed(() => createRawTokens(props.code))
-// Cached result when there is one, raw tokens until highlighting finishes.
-const tokenized = ref<TokenizedCode>(highlightCode(props.code, props.language) ?? rawTokens.value)
+// Raw tokens for the first render (identical on the server and during hydration); the highlighted result is
+// applied after mount, from the cache when there is one, otherwise when Shiki finishes.
+const tokenized = ref<TokenizedCode>(rawTokens.value)
 
-watch(
-  () => [props.code, props.language],
-  () => {
-    tokenized.value = highlightCode(props.code, props.language) ?? rawTokens.value
-    highlightCode(props.code, props.language, (result) => {
-      tokenized.value = result
-    })
-  },
-  { immediate: true },
-)
+function update() {
+  tokenized.value = highlightCode(props.code, props.language) ?? rawTokens.value
+  highlightCode(props.code, props.language, (result) => {
+    tokenized.value = result
+  })
+}
+
+onMounted(update)
+watch(() => [props.code, props.language], update)
 
 const keyedLines = computed(() =>
   tokenized.value.tokens.map((line, lineIdx) => ({
@@ -44,7 +44,7 @@ const keyedLines = computed(() =>
 // Line numbers use CSS counters: 38px gutter, number right-aligned 14px from the code (board AI 05).
 const lineNumberClasses = cn(
   "block",
-  "before:inline-block before:w-[38px] before:pr-3.5 before:text-right",
+  "before:inline-block before:w-[38px] before:pe-3.5 before:text-end",
   "before:content-[counter(line)] before:[counter-increment:line]",
   "before:font-mono before:text-muted-foreground-2 before:select-none",
 )
@@ -53,7 +53,7 @@ const lineNumberClasses = cn(
 <template>
   <div class="relative overflow-auto">
     <pre
-      :class="cn('m-0 py-2.5 font-mono text-[12.5px] leading-[1.7]', showLineNumbers ? 'pr-4' : 'px-4')"
+      :class="cn('m-0 py-2.5 font-mono text-[12.5px] leading-[1.7]', showLineNumbers ? 'pe-4' : 'px-4')"
     ><code
         :class="cn(
           'font-mono',

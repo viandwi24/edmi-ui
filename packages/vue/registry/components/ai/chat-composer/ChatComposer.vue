@@ -86,7 +86,7 @@ const ready = computed(() => props.status === undefined || props.status === "rea
       @submit="(m: PromptInputMessage) => emit('submit', m)"
     >
       <PromptInputBody>
-        <div class="flex w-full items-center pr-2">
+        <div class="flex w-full items-center pe-2">
           <PromptInputTextarea
             :placeholder="placeholder"
             rows="1"

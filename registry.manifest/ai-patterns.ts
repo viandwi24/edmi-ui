@@ -27,7 +27,7 @@ export const items: Item[] = [
 		title: "Artifact Stack",
 		description: "A group of artifact cards with a Download all action.",
 		category: C.patterns,
-		deps: ["button", "ai-artifact-card"],
+		deps: ["button"],
 		react: aiReact("artifact-stack", ["cn"]),
 	}),
 	aiItem({

@@ -70,7 +70,7 @@ get along, so we shut typescript up by casting `value` to `never`.
 						hugeicons="ArrowLeft01Icon"
 						phosphor="CaretLeftIcon"
 						remixicon="RiArrowLeftSLine"
-						class="size-4"
+						class="size-4 rtl:rotate-180"
 					/>
 				</CalendarPrimitive.PrevButton>
 				<CalendarPrimitive.NextButton
@@ -83,7 +83,7 @@ get along, so we shut typescript up by casting `value` to `never`.
 						hugeicons="ArrowRight01Icon"
 						phosphor="CaretRightIcon"
 						remixicon="RiArrowRightSLine"
-						class="size-4"
+						class="size-4 rtl:rotate-180"
 					/>
 				</CalendarPrimitive.NextButton>
 			</nav>

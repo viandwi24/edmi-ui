@@ -14,7 +14,7 @@ const props = withDefaults(defineProps<{
   <div
     data-slot="ai-queue-item-description"
     :class="cn(
-      'ml-[22px] text-xs',
+      'ms-[22px] text-xs',
       props.completed ? 'text-muted-foreground-2 line-through' : 'text-muted-foreground',
       props.class,
     )"

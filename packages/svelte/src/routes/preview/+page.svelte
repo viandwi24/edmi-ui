@@ -18,7 +18,7 @@
 	const groupOf = new Map<string, string>();
 	for (const path of Object.keys(pages)) {
 		const [, group, file] = path.match(/components\/([^/]+)\/([^/]+)\.mdx$/) ?? [];
-		if (group) groupOf.set(file, group);
+		if (group && file) groupOf.set(file, group);
 	}
 	const byGroup: Record<string, typeof demos> = {};
 	for (const d of demos) {
@@ -31,12 +31,13 @@
 				g = groupOf.get(parts.join("-"));
 			}
 		}
-		(byGroup[g ?? "other"] ??= []).push(d);
+		const key = g ?? "other";
+		(byGroup[key] ??= []).push(d);
 	}
 	const groups = Object.keys(byGroup).sort();
 	let active = $state(
 		(typeof location !== "undefined" && new URLSearchParams(location.search).get("group")) ||
-			groups[0]
+			(groups[0] ?? "")
 	);
 	let loaded = $state<{ name: string; Demo: Component }[]>([]);
 	$effect(() => {
@@ -65,7 +66,7 @@
 		{#each groups as g (g)}
 			<button
 				class="rounded-md border px-2.5 py-1 text-sm {active === g ? 'bg-accent' : ''}"
-				onclick={() => select(g)}>{g} ({byGroup[g].length})</button
+				onclick={() => select(g)}>{g} ({byGroup[g]?.length ?? 0})</button
 			>
 		{/each}
 	</header>

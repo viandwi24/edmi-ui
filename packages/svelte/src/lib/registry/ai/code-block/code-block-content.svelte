@@ -19,7 +19,7 @@
 	// Line numbers use CSS counters: 38px gutter, number right-aligned 14px from the code (board AI 05).
 	const LINE_NUMBER_CLASSES = cn(
 		"block",
-		"before:inline-block before:w-[38px] before:pr-3.5 before:text-right",
+		"before:inline-block before:w-[38px] before:pe-3.5 before:text-end",
 		"before:content-[counter(line)] before:[counter-increment:line]",
 		"before:font-mono before:text-muted-foreground-2 before:select-none"
 	);
@@ -43,7 +43,7 @@
 </script>
 
 <div class="relative overflow-auto">
-	<pre class={cn("m-0 py-2.5 font-mono text-[12.5px] leading-[1.7]", showLineNumbers ? "pr-4" : "px-4")}><code
+	<pre class={cn("m-0 py-2.5 font-mono text-[12.5px] leading-[1.7]", showLineNumbers ? "pe-4" : "px-4")}><code
 			class={cn("font-mono", showLineNumbers && "[counter-increment:line_0] [counter-reset:line]")}
 			>{#each tokenized.tokens as line, i (i)}<span class={showLineNumbers ? LINE_NUMBER_CLASSES : "block"}
 					>{#if line.length === 0}{"\n"}{:else}{#each line as token, j (j)}<span

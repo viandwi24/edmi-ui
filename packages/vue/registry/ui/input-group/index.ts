@@ -14,9 +14,9 @@ export const inputGroupAddonVariants = cva(
 		variants: {
 			align: {
 				"inline-start":
-					"order-first pl-3 has-[>[data-slot=input-group-text]]:border-r has-[>[data-slot=input-group-text]]:border-input has-[>button]:ml-[-0.3rem] has-[>kbd]:ml-[-0.15rem]",
+					"order-first ps-3 has-[>[data-slot=input-group-text]]:border-e has-[>[data-slot=input-group-text]]:border-input has-[>button]:ms-[-0.3rem] has-[>kbd]:ms-[-0.15rem]",
 				"inline-end":
-					"order-last pr-2.5 has-[>[data-slot=input-group-text]]:border-l has-[>[data-slot=input-group-text]]:border-input has-[>button]:mr-[-0.3rem] has-[>kbd]:mr-[-0.15rem]",
+					"order-last pe-2.5 has-[>[data-slot=input-group-text]]:border-s has-[>[data-slot=input-group-text]]:border-input has-[>button]:me-[-0.3rem] has-[>kbd]:me-[-0.15rem]",
 				"block-start":
 					"order-first w-full justify-start px-3 pt-2.5 group-has-[>input]/input-group:pt-2.5 [.border-b]:pb-2.5",
 				"block-end":

@@ -73,7 +73,7 @@ export const TerminalHeader = ({
 	<div
 		data-slot="ai-terminal-header"
 		className={cn(
-			"flex h-9 items-center justify-between gap-2 border-b pr-1.5 pl-3 text-[12.5px]",
+			"flex h-9 items-center justify-between gap-2 border-b pe-1.5 ps-3 text-[12.5px]",
 			TERM_BORDER,
 			TERM_MUTED,
 			className,
@@ -124,7 +124,8 @@ export const TerminalStatus = ({
 	return (
 		<div
 			data-slot="ai-terminal-status"
-			className={cn("ml-1.5 flex items-center gap-1.5", className)}
+			role="status"
+			className={cn("ms-1.5 flex items-center gap-1.5", className)}
 			{...props}
 		>
 			{children ?? (
@@ -289,13 +290,20 @@ export const TerminalContent = ({
 				className,
 			)}
 			ref={containerRef}
+			role="log"
+			aria-label="Terminal output"
+			aria-live={isStreaming ? "polite" : "off"}
+			aria-busy={isStreaming}
 			{...props}
 		>
 			{children ?? (
 				<pre className="font-[inherit] break-words whitespace-pre-wrap">
 					<Ansi useClasses>{output}</Ansi>
 					{isStreaming && (
-						<span className="ml-0.5 inline-block h-3.5 w-[7px] animate-pulse bg-current align-[-2px]" />
+						<span
+							aria-hidden="true"
+							className="ms-0.5 inline-block h-3.5 w-[7px] animate-pulse bg-current align-[-2px] motion-reduce:animate-none"
+						/>
 					)}
 				</pre>
 			)}

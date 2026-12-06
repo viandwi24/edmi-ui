@@ -8,7 +8,7 @@ const props = defineProps<{
 </script>
 
 <template>
-  <span :class="cn('flex-1 truncate text-left', props.class)">
+  <span :class="cn('flex-1 truncate text-start', props.class)">
     <slot />
   </span>
 </template>

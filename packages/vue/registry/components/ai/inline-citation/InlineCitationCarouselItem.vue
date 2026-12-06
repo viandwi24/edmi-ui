@@ -9,8 +9,8 @@ const props = defineProps<{
 </script>
 
 <template>
-  <!-- CarouselContent has a -ml-4 gutter, so the left padding is gutter (16) + content inset (14). -->
-  <CarouselItem :class="cn('w-full space-y-1 py-3 pr-3.5 pl-[30px]', props.class)">
+  <!-- CarouselContent has a -ms-4 gutter, so the left padding is gutter (16) + content inset (14). -->
+  <CarouselItem :class="cn('w-full space-y-1 py-3 pe-3.5 ps-[30px]', props.class)">
     <slot />
   </CarouselItem>
 </template>

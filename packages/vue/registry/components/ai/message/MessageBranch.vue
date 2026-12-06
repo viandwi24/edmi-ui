@@ -13,7 +13,7 @@ const props = withDefaults(defineProps<{
 })
 
 const emits = defineEmits<{
-  (e: "branchChange", branchIndex: number): void
+  (e: "branch-change", branchIndex: number): void
 }>()
 
 const currentBranch = ref<number>(props.defaultBranch)
@@ -21,7 +21,7 @@ const totalBranches = ref<number>(0)
 
 function handleBranchChange(index: number) {
   currentBranch.value = index
-  emits("branchChange", index)
+  emits("branch-change", index)
 }
 
 function goToPrevious() {

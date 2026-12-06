@@ -77,7 +77,7 @@ const parseStackFrame = (line: string): StackFrame => {
 			columnNumber: colNum ? Number.parseInt(colNum, 10) : null,
 			filePath: filePath ?? null,
 			functionName: functionName ?? null,
-			isInternal: isInternalPath(filePath),
+			isInternal: isInternalPath(filePath ?? ""),
 			lineNumber: lineNum ? Number.parseInt(lineNum, 10) : null,
 			raw: trimmed,
 		};
@@ -120,7 +120,7 @@ const parseStackTrace = (trace: string): ParsedStackTrace => {
 		};
 	}
 
-	const firstLine = lines[0].trim();
+	const firstLine = (lines[0] ?? "").trim();
 	let errorType: string | null = null;
 	let errorMessage = firstLine;
 
@@ -128,7 +128,7 @@ const parseStackTrace = (trace: string): ParsedStackTrace => {
 	const errorMatch = firstLine.match(ERROR_TYPE_REGEX);
 	if (errorMatch) {
 		const [, type, msg] = errorMatch;
-		errorType = type;
+		errorType = type ?? null;
 		errorMessage = msg || "";
 	}
 
@@ -213,7 +213,7 @@ export const StackTraceHeader = memo(
 		<CollapsibleTrigger
 			data-slot="ai-stack-trace-header"
 			className={cn(
-				"flex w-full cursor-pointer items-start gap-2.5 px-3.5 py-2.5 text-left outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+				"flex w-full cursor-pointer items-start gap-2.5 px-3.5 py-2.5 text-start outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
 				className,
 			)}
 			nativeButton={false}
@@ -418,7 +418,7 @@ export const StackTraceExpandButton = memo(
 					phosphor="CaretDownIcon"
 					remixicon="RiArrowDownSLine"
 					className={cn(
-						"size-3.5 text-muted-foreground transition-transform",
+						"size-3.5 text-muted-foreground transition-transform motion-reduce:transition-none",
 						isOpen ? "rotate-180" : "rotate-0",
 					)}
 				/>

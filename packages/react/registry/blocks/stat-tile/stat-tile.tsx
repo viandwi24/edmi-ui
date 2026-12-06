@@ -96,7 +96,11 @@ function StatTile({
 				{value}
 			</div>
 			{meter ? (
-				<StatMeter {...meter} className={cn("mt-2.5", meter.className)} />
+				<StatMeter
+					aria-label={typeof label === "string" ? label : undefined}
+					{...meter}
+					className={cn("mt-2.5", meter.className)}
+				/>
 			) : null}
 			{delta ? (
 				<div className="mt-2.5 flex items-center gap-2">
@@ -149,7 +153,7 @@ function StatStripItem({
 		<div
 			data-slot="stat-strip-item"
 			className={cn(
-				"min-w-[140px] flex-1 border-border px-[22px] py-4 not-first:border-l",
+				"min-w-[140px] flex-1 border-border px-[22px] py-4 not-first:border-s",
 				className,
 			)}
 			{...props}

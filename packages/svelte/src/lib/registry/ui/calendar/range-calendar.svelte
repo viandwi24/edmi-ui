@@ -67,7 +67,7 @@
 						hugeicons="ArrowLeft01Icon"
 						phosphor="CaretLeftIcon"
 						remixicon="RiArrowLeftSLine"
-						class="size-4"
+						class="size-4 rtl:rotate-180"
 					/>
 				</RangeCalendarPrimitive.PrevButton>
 				<RangeCalendarPrimitive.NextButton
@@ -80,7 +80,7 @@
 						hugeicons="ArrowRight01Icon"
 						phosphor="CaretRightIcon"
 						remixicon="RiArrowRightSLine"
-						class="size-4"
+						class="size-4 rtl:rotate-180"
 					/>
 				</RangeCalendarPrimitive.NextButton>
 			</nav>

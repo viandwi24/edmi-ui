@@ -255,7 +255,11 @@ export const VoiceSelectorGender = ({
 	children,
 	...props
 }: VoiceSelectorGenderProps) => (
-	<span className={cn("text-xs text-muted-foreground", className)} {...props}>
+	<span
+		data-slot="ai-voice-selector-gender"
+		className={cn("text-xs text-muted-foreground", className)}
+		{...props}
+	>
 		{children ?? value}
 	</span>
 );
@@ -272,7 +276,11 @@ export const VoiceSelectorAccent = ({
 	children,
 	...props
 }: VoiceSelectorAccentProps) => (
-	<span className={cn("text-xs text-muted-foreground", className)} {...props}>
+	<span
+		data-slot="ai-voice-selector-accent"
+		className={cn("text-xs text-muted-foreground", className)}
+		{...props}
+	>
 		{children ?? value}
 	</span>
 );
@@ -284,6 +292,7 @@ export const VoiceSelectorAge = ({
 	...props
 }: VoiceSelectorAgeProps) => (
 	<span
+		data-slot="ai-voice-selector-age"
 		className={cn("text-xs text-muted-foreground tabular-nums", className)}
 		{...props}
 	/>
@@ -296,7 +305,8 @@ export const VoiceSelectorName = ({
 	...props
 }: VoiceSelectorNameProps) => (
 	<span
-		className={cn("truncate text-left font-medium", className)}
+		data-slot="ai-voice-selector-name"
+		className={cn("truncate text-start font-medium", className)}
 		{...props}
 	/>
 );
@@ -308,6 +318,7 @@ export const VoiceSelectorDescription = ({
 	...props
 }: VoiceSelectorDescriptionProps) => (
 	<span
+		data-slot="ai-voice-selector-description"
 		className={cn("text-[12.5px] text-muted-foreground", className)}
 		{...props}
 	/>
@@ -320,7 +331,11 @@ export const VoiceSelectorAttributes = ({
 	children,
 	...props
 }: VoiceSelectorAttributesProps) => (
-	<div className={cn("flex items-center gap-1 text-xs", className)} {...props}>
+	<div
+		data-slot="ai-voice-selector-attributes"
+		className={cn("flex items-center gap-1 text-xs", className)}
+		{...props}
+	>
 		{children}
 	</div>
 );

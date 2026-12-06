@@ -15,7 +15,7 @@ export const ChatHeader = ({ className, ...props }: ChatHeaderProps) => (
 	<header
 		data-slot="ai-chat-header"
 		className={cn(
-			"flex h-[52px] w-full items-center justify-between gap-3 rounded-[calc(var(--radius)*1.2)] border border-border bg-background pr-2.5 pl-4",
+			"flex h-[52px] w-full items-center justify-between gap-3 rounded-[calc(var(--radius)*1.2)] border border-border bg-background pe-2.5 ps-4",
 			className,
 		)}
 		{...props}
@@ -66,7 +66,7 @@ export const ChatHeaderProject = ({
 			/>
 		)}
 		{status === "connected" && (
-			<span className="absolute -top-px -right-0.5 size-1.5 rounded-full bg-success" />
+			<span className="absolute -top-px -end-0.5 size-1.5 rounded-full bg-success" />
 		)}
 	</span>
 );

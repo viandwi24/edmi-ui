@@ -74,11 +74,13 @@ export type Item = {
 	 */
 	optionalRegistryDependencies?: string[];
 	/**
-	 * Add every `registry:ui` item ("ui"), every item categorised "Patterns" ("patterns") or every
+	 * Add every component item ("ui": not AI, not Patterns/Meta/Themes, not deprecated, any item type), every item categorised "Patterns" ("patterns") or every
 	 * Edmi AI item ("ai": category starting with "AI · ") available for the framework to
 	 * registryDependencies. "ui" never includes AI items (they ship through `ai-all`).
 	 */
 	aggregate?: "ui" | "patterns" | "ai";
+	/** Deprecated alias item; never part of the `all` aggregate. */
+	deprecated?: boolean;
 	/** One-line install note. */
 	docs?: string;
 	/** A framework key must be present for the item to be emitted for it. */

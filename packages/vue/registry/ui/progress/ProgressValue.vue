@@ -14,7 +14,7 @@ const percent = inject(progressPercentKey, undefined)
 <template>
   <span
     data-slot="progress-value"
-    :class="cn('ml-auto font-mono text-[13px] text-muted-foreground tabular-nums', props.class)"
+    :class="cn('ms-auto font-mono text-[13px] text-muted-foreground tabular-nums', props.class)"
   >
     <slot>{{ percent == null ? "" : `${percent}%` }}</slot>
   </span>

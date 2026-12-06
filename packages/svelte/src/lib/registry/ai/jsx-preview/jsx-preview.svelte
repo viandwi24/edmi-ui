@@ -1,13 +1,14 @@
 <script lang="ts">
 	// Edmi ✦ port: AI Elements has no Svelte JSX Preview. Markup is parsed by ./parser (no eval),
 	// rendered with the `components` map.
-	import { cn } from "$lib/utils.js";
+	import { cn, type WithElementRef } from "$lib/utils.js";
 	import type { Component, Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
 	import { findUnknownComponent, type JsxNode, parseJsx } from "./parser.js";
 	import { setJSXPreviewContext } from "./use-jsx-preview.svelte.js";
 
 	let {
+		ref = $bindable(null),
 		jsx,
 		isStreaming = false,
 		components,
@@ -16,7 +17,7 @@
 		class: className,
 		children,
 		...restProps
-	}: Omit<HTMLAttributes<HTMLDivElement>, "onerror"> & {
+	}: WithElementRef<Omit<HTMLAttributes<HTMLDivElement>, "onerror"> & {
 		/** Markup to render: JSX-like tags, quoted or `{braced}` attributes, `{binding}` text. */
 		jsx: string;
 		isStreaming?: boolean;
@@ -25,7 +26,7 @@
 		bindings?: Record<string, unknown>;
 		onError?: (error: Error) => void;
 		children?: Snippet;
-	} = $props();
+	}, HTMLDivElement> = $props();
 
 	const parsed = $derived.by(() => {
 		try {
@@ -73,6 +74,6 @@
 	});
 </script>
 
-<div data-slot="ai-jsx-preview" class={cn("relative", className)} {...restProps}>
+<div data-slot="ai-jsx-preview" bind:this={ref} class={cn("relative", className)} {...restProps}>
 	{@render children?.()}
 </div>

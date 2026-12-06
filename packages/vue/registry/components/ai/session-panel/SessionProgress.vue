@@ -35,7 +35,7 @@ const hasClose = !!getCurrentInstance()?.vnode.props?.onClose
         <slot name="title">
           {{ title }}
         </slot>
-        <ChevronRight class="size-3.5 text-muted-foreground transition-transform group-data-[state=open]/trigger:rotate-90" />
+        <ChevronRight class="size-3.5 text-muted-foreground transition-transform rtl:not-group-data-[state=open]/trigger:rotate-180 group-data-[state=open]/trigger:rotate-90 motion-reduce:transition-none" />
       </CollapsibleTrigger>
       <Button v-if="hasClose" aria-label="Close" size="icon-xs" type="button" variant="ghost" @click="emit('close')">
         <X class="size-3.5" />

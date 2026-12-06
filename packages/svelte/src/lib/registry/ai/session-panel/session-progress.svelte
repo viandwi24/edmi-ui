@@ -42,7 +42,7 @@
 				hugeicons="ArrowRight01Icon"
 				phosphor="CaretRightIcon"
 				remixicon="RiArrowRightSLine"
-				class="size-3.5 text-muted-foreground transition-transform group-data-[state=open]/trigger:rotate-90"
+				class="size-3.5 text-muted-foreground transition-transform rtl:not-group-data-[state=open]/trigger:rotate-180 group-data-[state=open]/trigger:rotate-90 motion-reduce:transition-none"
 			/>
 		</Collapsible.Trigger>
 		{#if onClose}

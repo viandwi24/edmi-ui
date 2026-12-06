@@ -11,6 +11,6 @@
 	}: ComponentProps<typeof InputGroup.Text> = $props();
 </script>
 
-<InputGroup.Text bind:ref class={cn("pl-2 font-mono text-xs font-normal", className)} {...restProps}>
+<InputGroup.Text bind:ref class={cn("ps-2 font-mono text-xs font-normal", className)} {...restProps}>
 	{@render children?.()}
 </InputGroup.Text>

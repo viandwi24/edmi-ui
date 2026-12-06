@@ -26,7 +26,7 @@
 	const isSelected = $derived(tree.selectedPath === path);
 </script>
 
-<Collapsible open={isExpanded} onOpenChange={() => tree.togglePath(path)}>
+<Collapsible role="none" open={isExpanded} onOpenChange={() => tree.togglePath(path)}>
 	<div role="treeitem" aria-selected={isSelected} aria-expanded={isExpanded} tabindex="-1" class={className} {...restProps}>
 		<div class={FILE_TREE_ROW} data-selected={isSelected ? "" : undefined}>
 			<CollapsibleTrigger
@@ -39,11 +39,11 @@
 					hugeicons="ArrowRight01Icon"
 					phosphor="CaretRightIcon"
 					remixicon="RiArrowRightSLine"
-					class={cn("size-3.5 transition-transform", isExpanded && "rotate-90")}
+					class={cn("size-3.5 transition-transform motion-reduce:transition-none", isExpanded ? "rotate-90" : "rtl:rotate-180")}
 				/>
 			</CollapsibleTrigger>
 			<button
-				class="flex min-w-0 flex-1 cursor-pointer items-center gap-[7px] border-none bg-transparent p-0 text-left"
+				class="flex min-w-0 flex-1 cursor-pointer items-center gap-[7px] border-none bg-transparent p-0 text-start"
 				type="button"
 				onclick={() => {
 					tree.select(path);
@@ -74,8 +74,8 @@
 				<FileTreeName>{name}</FileTreeName>
 			</button>
 		</div>
-		<CollapsibleContent>
-			<div class="pl-4">
+		<CollapsibleContent role="group">
+			<div class="ps-4" role="none">
 				{@render children?.()}
 			</div>
 		</CollapsibleContent>

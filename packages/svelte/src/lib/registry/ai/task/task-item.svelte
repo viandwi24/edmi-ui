@@ -42,7 +42,7 @@
 				hugeicons="Loading03Icon"
 				phosphor="SpinnerIcon"
 				remixicon="RiLoaderLine"
-				class="animate-spin text-info-text"
+				class="animate-spin text-info-text motion-reduce:animate-none"
 			/>
 		{:else if status === "completed"}
 			<IconPlaceholder

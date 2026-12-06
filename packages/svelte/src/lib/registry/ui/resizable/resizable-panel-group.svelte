@@ -15,7 +15,7 @@
 <ResizablePrimitive.PaneGroup
 	bind:ref
 	bind:this={paneGroup}
-	data-slot="resizable-pane-group"
+	data-slot="resizable-panel-group"
 	class={cn("flex h-full w-full data-[direction=vertical]:flex-col", className)}
 	{...restProps}
 />

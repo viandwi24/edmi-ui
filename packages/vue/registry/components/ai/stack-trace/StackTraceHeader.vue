@@ -19,7 +19,7 @@ const { isOpen, setIsOpen } = useStackTraceContext("StackTraceHeader")
       tabindex="0"
       :aria-expanded="!!isOpen"
       :class="cn(
-        'flex w-full cursor-pointer items-start gap-2.5 px-3.5 py-2.5 text-left outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring',
+        'flex w-full cursor-pointer items-start gap-2.5 px-3.5 py-2.5 text-start outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring',
         props.class,
       )"
       @keydown.enter.self.prevent="setIsOpen(!isOpen)"

@@ -25,7 +25,7 @@ const parsed = computed(() => {
     <span class="truncate">{{ parsed.name }}</span>
     <span
       v-if="parsed.deviceId && showId"
-      class="ml-auto shrink-0 font-mono text-[11.5px] text-muted-foreground"
+      class="ms-auto shrink-0 font-mono text-[11.5px] text-muted-foreground"
     >{{ parsed.deviceId }}</span>
   </span>
 </template>

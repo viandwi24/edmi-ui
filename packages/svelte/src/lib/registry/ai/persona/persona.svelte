@@ -1,11 +1,12 @@
 <script lang="ts">
-	import { cn } from "$lib/utils.js";
+	import { cn, type WithElementRef } from "$lib/utils.js";
 	import type { EventCallback, Rive } from "@rive-app/webgl2";
 	import { onMount } from "svelte";
 	import { personaSources, type PersonaState, type PersonaVariant } from "./sources.js";
 
 	// Rive/WebGL2 artwork; the same files as Vercel AI Elements. The look is the artwork, so it takes no elevation.
 	let {
+		ref = $bindable(null),
 		state: personaState = "idle",
 		variant = "obsidian",
 		class: className,
@@ -15,7 +16,7 @@
 		onPlay,
 		onPause,
 		onStop,
-	}: {
+	}: WithElementRef<{
 		state?: PersonaState;
 		variant?: PersonaVariant;
 		class?: string;
@@ -25,7 +26,7 @@
 		onPlay?: EventCallback;
 		onPause?: EventCallback;
 		onStop?: EventCallback;
-	} = $props();
+	}, HTMLDivElement> = $props();
 
 	const stateMachine = "default";
 	const source = $derived(personaSources[variant]);
@@ -136,6 +137,7 @@
 </script>
 
 <div
+	bind:this={ref}
 	data-slot="ai-persona"
 	data-state={personaState}
 	data-variant={variant}

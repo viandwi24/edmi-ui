@@ -18,7 +18,7 @@
 <div
 	bind:this={ref}
 	data-slot="stat-strip-item"
-	class={cn("min-w-[140px] flex-1 border-border px-[22px] py-4 not-first:border-l", className)}
+	class={cn("min-w-[140px] flex-1 border-border px-[22px] py-4 not-first:border-s", className)}
 	{...restProps}
 >
 	<div class="font-mono text-2xl">

@@ -16,9 +16,7 @@ const props = withDefaults(defineProps<{
 
 const emit = defineEmits<{
   (e: "update:url", value: string): void
-  (e: "urlChange", value: string): void
   (e: "update:consoleOpen", value: boolean): void
-  (e: "consoleOpenChange", value: boolean): void
 }>()
 
 const url = ref(props.defaultUrl)
@@ -27,13 +25,11 @@ const consoleOpen = ref(props.defaultConsoleOpen)
 function setUrl(value: string) {
   url.value = value
   emit("update:url", value)
-  emit("urlChange", value)
 }
 
 function setConsoleOpen(value: boolean) {
   consoleOpen.value = value
   emit("update:consoleOpen", value)
-  emit("consoleOpenChange", value)
 }
 
 provideWebPreviewContext({

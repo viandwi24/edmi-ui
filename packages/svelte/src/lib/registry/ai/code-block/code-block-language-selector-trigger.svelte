@@ -9,6 +9,7 @@
 
 <SelectTrigger
 	size="sm"
+	aria-label="Select language"
 	class={cn(
 		"h-6 gap-1 rounded-md border-transparent bg-transparent px-2 text-xs font-normal text-foreground shadow-none hover:bg-accent data-[size=sm]:h-6 data-[size=sm]:rounded-md",
 		className

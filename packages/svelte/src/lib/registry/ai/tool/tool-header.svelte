@@ -29,7 +29,7 @@
 <CollapsibleTrigger
 	data-slot="ai-tool-header"
 	class={cn(
-		"group/tool-trigger flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left text-[13.5px] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+		"group/tool-trigger flex w-full items-center gap-2.5 px-3.5 py-2.5 text-start text-[13.5px] focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
 		className
 	)}
 	{...restProps}
@@ -50,6 +50,6 @@
 		hugeicons="ArrowDown01Icon"
 		phosphor="CaretDownIcon"
 		remixicon="RiArrowDownSLine"
-		class="ml-auto size-3.5 shrink-0 text-muted-foreground transition-transform group-data-[state=open]/tool-trigger:rotate-180"
+		class="ms-auto size-3.5 shrink-0 text-muted-foreground transition-transform group-data-[state=open]/tool-trigger:rotate-180 motion-reduce:transition-none"
 	/>
 </CollapsibleTrigger>

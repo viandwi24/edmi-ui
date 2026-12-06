@@ -1,6 +1,6 @@
 <script lang="ts">
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
-	import { cn } from "$lib/utils.js";
+	import { cn, type WithElementRef } from "$lib/utils.js";
 	import { Alert } from "$lib/registry/ui/alert/index.js";
 	import type { Elevation } from "$lib/registry/ui/elevation/index.js";
 	import type { ToolUIPart } from "ai";
@@ -9,6 +9,7 @@
 	import { setConfirmationContext, type ToolUIPartApproval } from "./use-confirmation.svelte.js";
 
 	let {
+		ref = $bindable(null),
 		class: className,
 		approval,
 		state,
@@ -16,7 +17,7 @@
 		icon,
 		children,
 		...restProps
-	}: Omit<HTMLAttributes<HTMLDivElement>, "children"> & {
+	}: WithElementRef<Omit<HTMLAttributes<HTMLDivElement>, "children">> & {
 		approval?: ToolUIPartApproval;
 		state: ToolUIPart["state"];
 		/** ✦ depth of the action buttons (they inherit it, each can override). The alert itself stays flat. */
@@ -44,7 +45,7 @@
 {#if !hidden}
 	<!-- Request = warning alert with Approve / Reject; once answered it collapses to a plain status line. -->
 	{#if state === "approval-requested"}
-		<Alert data-slot="ai-confirmation" data-state={state} variant="warning" class={className} {...restProps}>
+		<Alert bind:ref data-slot="ai-confirmation" data-state={state} variant="warning" class={className} {...restProps}>
 			{#if icon}
 				{@render icon()}
 			{:else}
@@ -60,6 +61,7 @@
 		</Alert>
 	{:else}
 		<div
+			bind:this={ref}
 			data-slot="ai-confirmation"
 			data-state={state}
 			class={cn("flex items-center gap-2 text-[13.5px]", className)}

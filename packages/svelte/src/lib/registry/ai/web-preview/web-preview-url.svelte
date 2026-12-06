@@ -30,11 +30,11 @@
 		hugeicons="SquareLock02Icon"
 		phosphor="LockKeyIcon"
 		remixicon="RiLockLine"
-		class="pointer-events-none absolute top-1/2 left-2.5 size-3 -translate-y-1/2 text-muted-foreground"
+		class="pointer-events-none absolute top-1/2 start-2.5 size-3 -translate-y-1/2 text-muted-foreground"
 	/>
 	<Input
 		data-slot="ai-web-preview-url"
-		class={cn("h-[30px] pl-7 font-mono text-xs", className)}
+		class={cn("h-[30px] ps-7 font-mono text-xs", className)}
 		{placeholder}
 		bind:value={inputValue}
 		{onkeydown}

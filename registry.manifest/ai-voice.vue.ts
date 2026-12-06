@@ -84,3 +84,8 @@ export const entries: Record<string, FrameworkEntry> = {
 		["@vueuse/core", "@lucide/vue", "reka-ui"],
 	),
 };
+
+entries["ai-speech-input"] = {
+	...entries["ai-speech-input"],
+	registryDependencies: ["button", "spinner", "elevation"],
+};

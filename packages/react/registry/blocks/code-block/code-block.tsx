@@ -59,7 +59,7 @@ function CodeBlock({
 			{...props}
 		>
 			{title || copyable ? (
-				<div className="flex items-center justify-between border-b border-border bg-muted py-2 pr-2 pl-3.5">
+				<div className="flex items-center justify-between border-b border-border bg-muted py-2 pe-2 ps-3.5">
 					<span className="font-mono text-[11.5px] text-muted-foreground">
 						{title}
 					</span>
@@ -100,7 +100,7 @@ function CodeBlock({
 							data-highlighted={
 								highlightLines?.includes(i + 1) ? "" : undefined
 							}
-							className="block border-l-2 border-transparent px-3.5 data-[highlighted]:border-brand data-[highlighted]:bg-accent"
+							className="block border-s-2 border-transparent px-3.5 data-[highlighted]:border-brand data-[highlighted]:bg-accent"
 						>
 							{line || "​"}
 						</span>

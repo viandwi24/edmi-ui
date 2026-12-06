@@ -3,7 +3,17 @@
 	import type { ComponentProps } from "svelte";
 
 	// Wrap an `Attachment` through the `child` snippet: `{#snippet child({ props })}<Attachment {...props} ... />{/snippet}`.
-	let { ref = $bindable(null), ...restProps }: ComponentProps<typeof HoverCardTrigger> = $props();
+	// Bits adds role="button" to the trigger; an attachment can hold its own remove button, so the role is dropped
+	// (nested interactive controls are invalid) and the hover card stays a pointer/focus enhancement.
+	let {
+		ref = $bindable(null),
+		child,
+		...restProps
+	}: ComponentProps<typeof HoverCardTrigger> = $props();
 </script>
 
-<HoverCardTrigger bind:ref {...restProps} />
+{#snippet wrapped(args: { props: Record<string, unknown> })}
+	{@render child?.({ ...args, props: { ...args.props, role: undefined, "aria-haspopup": undefined, "aria-expanded": undefined } })}
+{/snippet}
+
+<HoverCardTrigger bind:ref {...restProps} child={child ? wrapped : undefined} />

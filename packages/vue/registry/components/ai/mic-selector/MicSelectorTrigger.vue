@@ -33,7 +33,7 @@ useResizeObserver(triggerRef, (entries) => {
       :class="cn('justify-start font-normal', props.class)"
     >
       <slot />
-      <ChevronsUpDown class="ml-auto size-3.5 shrink-0 text-muted-foreground" />
+      <ChevronsUpDown class="ms-auto size-3.5 shrink-0 text-muted-foreground" />
     </Button>
   </PopoverTrigger>
 </template>

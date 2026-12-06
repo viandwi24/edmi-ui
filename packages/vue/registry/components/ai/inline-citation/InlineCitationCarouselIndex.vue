@@ -36,7 +36,7 @@ watch(carouselApi, (api, _, onCleanup) => {
 </script>
 
 <template>
-  <div :class="cn('ml-auto font-mono text-xs text-muted-foreground tabular-nums', props.class)">
+  <div :class="cn('ms-auto font-mono text-xs text-muted-foreground tabular-nums', props.class)">
     <slot>{{ displayText }}</slot>
   </div>
 </template>

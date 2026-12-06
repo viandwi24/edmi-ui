@@ -18,7 +18,7 @@
 	data-orientation={orientation}
 	{orientation}
 	class={cn(
-		"flex touch-none select-none p-[3px] transition-opacity data-[orientation=horizontal]:h-3 data-[orientation=horizontal]:flex-col data-[orientation=vertical]:h-full data-[orientation=vertical]:w-3",
+		"flex touch-none select-none p-[3px] transition-opacity data-[orientation=horizontal]:h-3 data-[orientation=horizontal]:flex-col data-[orientation=vertical]:h-full data-[orientation=vertical]:w-3 motion-reduce:transition-none",
 		className
 	)}
 	{...restProps}

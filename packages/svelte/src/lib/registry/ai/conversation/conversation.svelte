@@ -3,7 +3,7 @@
 		MessageScroller,
 		MessageScrollerProvider,
 	} from "$lib/registry/ui/message-scroller/index.js";
-	import { cn } from "$lib/utils.js";
+	import { cn, type WithElementRef } from "$lib/utils.js";
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
 
@@ -11,11 +11,12 @@
 	// owns the scroll state; this adds the AI Elements anatomy, EmptyState (+ home variant) and Download.
 
 	let {
+		ref = $bindable(null),
 		class: className,
 		autoScroll = true,
 		children,
 		...restProps
-	}: HTMLAttributes<HTMLDivElement> & {
+	}: WithElementRef<HTMLAttributes<HTMLDivElement>> & {
 		/** Follow new content while the user is at the bottom. */
 		autoScroll?: boolean;
 		children?: Snippet;
@@ -24,6 +25,7 @@
 
 <MessageScrollerProvider {autoScroll}>
 	<MessageScroller
+		bind:ref
 		data-slot="ai-conversation"
 		role="log"
 		class={cn("flex-1", className)}

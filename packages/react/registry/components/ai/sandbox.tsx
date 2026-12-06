@@ -149,7 +149,7 @@ export const SandboxHeader = ({
 	<CollapsibleTrigger
 		data-slot="ai-sandbox-header"
 		className={cn(
-			"group/ai-sandbox-trigger flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+			"group/ai-sandbox-trigger flex w-full items-center gap-2.5 px-3.5 py-2.5 text-start outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
 			className,
 		)}
 		{...props}
@@ -170,7 +170,7 @@ export const SandboxHeader = ({
 			hugeicons="ArrowDown01Icon"
 			phosphor="CaretDownIcon"
 			remixicon="RiArrowDownSLine"
-			className="ml-auto size-3.5 shrink-0 text-muted-foreground transition-transform group-data-[panel-open]/ai-sandbox-trigger:rotate-180"
+			className="ms-auto size-3.5 shrink-0 text-muted-foreground transition-transform group-data-[panel-open]/ai-sandbox-trigger:rotate-180 motion-reduce:transition-none"
 		/>
 	</CollapsibleTrigger>
 );
@@ -184,7 +184,7 @@ export const SandboxContent = ({
 	<CollapsibleContent
 		data-slot="ai-sandbox-content"
 		className={cn(
-			"h-(--collapsible-panel-height) overflow-hidden border-t border-border outline-none transition-[height] duration-200 ease-out data-[ending-style]:h-0 data-[starting-style]:h-0",
+			"h-(--collapsible-panel-height) overflow-hidden border-t border-border outline-none transition-[height] duration-200 ease-out data-[ending-style]:h-0 data-[starting-style]:h-0 motion-reduce:transition-none",
 			className,
 		)}
 		{...props}

@@ -11,7 +11,7 @@ const props = defineProps<{
   <div
     data-slot="ai-code-block-header"
     :class="cn(
-      'flex h-[38px] items-center justify-between gap-2 border-b border-border bg-muted pr-1.5 pl-3 text-[12.5px] text-muted-foreground',
+      'flex h-[38px] items-center justify-between gap-2 border-b border-border bg-muted pe-1.5 ps-3 text-[12.5px] text-muted-foreground',
       props.class,
     )"
   >

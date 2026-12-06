@@ -51,7 +51,7 @@ onBeforeUnmount(() => clearTimeout(timer))
     aria-label="Copy"
     title="Copy"
     size="icon-xs"
-    :class="cn('mr-1', props.class)"
+    :class="cn('me-1', props.class)"
     @click="copyToClipboard"
   >
     <slot>

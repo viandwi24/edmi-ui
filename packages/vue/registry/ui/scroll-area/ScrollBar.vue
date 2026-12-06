@@ -19,7 +19,7 @@ const delegatedProps = reactiveOmit(props, 'class')
     v-bind="delegatedProps"
     :class="
       cn(
-        'flex touch-none select-none p-[3px] transition-opacity',
+        'flex touch-none select-none p-[3px] transition-opacity motion-reduce:transition-none',
         orientation === 'vertical' && 'h-full w-3',
         orientation === 'horizontal' && 'h-3 flex-col',
         props.class,

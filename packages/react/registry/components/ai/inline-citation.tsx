@@ -83,7 +83,7 @@ export const InlineCitationCardTrigger = ({
 			<Badge
 				data-slot="ai-inline-citation-trigger"
 				className={cn(
-					"ml-1 h-5 cursor-default px-[7px] align-[1px] text-[11.5px] font-normal text-foreground-2",
+					"ms-1 h-5 cursor-default px-[7px] align-[1px] text-[11.5px] font-normal text-foreground-2",
 					className,
 				)}
 				shape="pill"
@@ -149,13 +149,13 @@ export const InlineCitationCarouselContent = (
 
 export type InlineCitationCarouselItemProps = ComponentProps<"div">;
 
-// CarouselContent has a -ml-4 gutter, so the left padding is gutter (16) + content inset (14).
+// CarouselContent has a -ms-4 gutter, so the left padding is gutter (16) + content inset (14).
 export const InlineCitationCarouselItem = ({
 	className,
 	...props
 }: InlineCitationCarouselItemProps) => (
 	<CarouselItem
-		className={cn("w-full space-y-1 py-3 pr-3.5 pl-[30px]", className)}
+		className={cn("w-full space-y-1 py-3 pe-3.5 ps-[30px]", className)}
 		{...props}
 	/>
 );
@@ -212,7 +212,7 @@ export const InlineCitationCarouselIndex = ({
 	return (
 		<div
 			className={cn(
-				"ml-auto font-mono text-xs text-muted-foreground tabular-nums",
+				"ms-auto font-mono text-xs text-muted-foreground tabular-nums",
 				className,
 			)}
 			{...props}
@@ -254,6 +254,7 @@ export const InlineCitationCarouselPrev = ({
 					hugeicons="ArrowLeft01Icon"
 					phosphor="CaretLeftIcon"
 					remixicon="RiArrowLeftSLine"
+					className="rtl:rotate-180"
 				/>
 			)}
 		</Button>
@@ -292,6 +293,7 @@ export const InlineCitationCarouselNext = ({
 					hugeicons="ArrowRight01Icon"
 					phosphor="CaretRightIcon"
 					remixicon="RiArrowRightSLine"
+					className="rtl:rotate-180"
 				/>
 			)}
 		</Button>
@@ -346,7 +348,7 @@ export const InlineCitationQuote = ({
 	<blockquote
 		data-slot="ai-inline-citation-quote"
 		className={cn(
-			"mt-2.5 border-l-2 border-border pl-2.5 text-[12.5px] text-foreground-2",
+			"mt-2.5 border-s-2 border-border ps-2.5 text-[12.5px] text-foreground-2",
 			className,
 		)}
 		{...props}

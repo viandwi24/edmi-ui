@@ -20,6 +20,7 @@ const forwardedProps = useForwardProps(delegatedProps)
       props.class,
     )"
     size="sm"
+    aria-label="Select language"
   >
     <slot />
   </SelectTrigger>

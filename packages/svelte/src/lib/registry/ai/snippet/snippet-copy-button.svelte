@@ -45,7 +45,7 @@
 	aria-label="Copy"
 	title="Copy"
 	size="icon-xs"
-	class={cn("mr-1", className)}
+	class={cn("me-1", className)}
 	onclick={copy}
 	{...restProps}
 >

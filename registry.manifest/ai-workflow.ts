@@ -17,7 +17,7 @@ export const items: Item[] = [
 		description:
 			"Workflow node card with header, content, footer and source/target handles.",
 		category: C.workflow,
-		deps: ["card", "elevation"],
+		deps: ["card"],
 		react: aiReact("node", ["@xyflow/react", "cn"]),
 	}),
 	aiItem({
@@ -66,7 +66,7 @@ export const items: Item[] = [
 		name: "open-in-chat",
 		title: "Open In Chat",
 		description:
-			"Dropdown that opens a prompt in ChatGPT, Claude, T3, Scira, v0 or Cursor.",
+			"Dropdown that opens a prompt in ChatGPT, Claude, v0 or Cursor; T3, Scira and GitHub items are available too.",
 		category: C.workflow,
 		deps: ["button", "dropdown-menu"],
 		react: aiReact("open-in-chat", ["cn"]),

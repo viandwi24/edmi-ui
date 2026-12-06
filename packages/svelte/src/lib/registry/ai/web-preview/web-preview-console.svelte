@@ -33,7 +33,7 @@
 	class={cn("border-t border-border bg-card font-mono text-[11.5px] leading-[1.8]", className)}
 >
 	<Collapsible.Trigger
-		class="group/ai-console flex w-full items-center justify-between px-3 pt-2 pb-1 text-left font-mono text-[11px] font-medium tracking-[0.8px] text-muted-foreground uppercase outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
+		class="group/ai-console flex w-full items-center justify-between px-3 pt-2 pb-1 text-start font-mono text-[11px] font-medium tracking-[0.8px] text-muted-foreground uppercase outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring"
 	>
 		Console
 		<IconPlaceholder
@@ -42,7 +42,7 @@
 			hugeicons="ArrowDown01Icon"
 			phosphor="CaretDownIcon"
 			remixicon="RiArrowDownSLine"
-			class="size-3.5 transition-transform duration-200 group-data-[state=open]/ai-console:rotate-180"
+			class="size-3.5 transition-transform duration-200 group-data-[state=open]/ai-console:rotate-180 motion-reduce:transition-none"
 		/>
 	</Collapsible.Trigger>
 	<Collapsible.Content class="overflow-hidden">

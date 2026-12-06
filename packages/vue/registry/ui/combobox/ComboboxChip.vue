@@ -18,7 +18,7 @@ const emit = defineEmits<{ (e: 'remove'): void }>()
 <template>
   <div
     data-slot="combobox-chip"
-    :class="cn('flex h-[22px] w-fit items-center justify-center gap-1 rounded-md border border-border bg-secondary px-1.5 text-xs font-medium whitespace-nowrap text-secondary-foreground has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50 has-data-[slot=combobox-chip-remove]:pr-0', props.class)"
+    :class="cn('flex h-[22px] w-fit items-center justify-center gap-1 rounded-md border border-border bg-secondary px-1.5 text-xs font-medium whitespace-nowrap text-secondary-foreground has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50 has-data-[slot=combobox-chip-remove]:pe-0', props.class)"
   >
     <slot />
     <Button
@@ -27,7 +27,7 @@ const emit = defineEmits<{ (e: 'remove'): void }>()
       size="icon-xs"
       type="button"
       data-slot="combobox-chip-remove"
-      class="-ml-1 size-5 opacity-50 hover:opacity-100"
+      class="-ms-1 size-5 opacity-50 hover:opacity-100"
       :disabled="disabled"
       aria-label="Remove"
       @click="emit('remove')"

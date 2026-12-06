@@ -69,7 +69,7 @@ function close() {
     role="dialog"
     aria-label="Choose layout"
     :class="cn(
-      'fixed right-4 bottom-4 z-50 w-[min(92vw,500px)] rounded-xl border border-border bg-popover p-4 text-popover-foreground',
+      'fixed end-4 bottom-4 z-50 w-[min(92vw,500px)] rounded-xl border border-border bg-popover p-4 text-popover-foreground',
       surfaceElevation[level],
       props.class,
     )"

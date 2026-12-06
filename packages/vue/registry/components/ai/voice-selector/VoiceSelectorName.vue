@@ -8,7 +8,7 @@ const props = defineProps<{ class?: HTMLAttributes["class"] }>()
 <template>
   <span
     data-slot="ai-voice-selector-name"
-    :class="cn('truncate text-left font-medium', props.class)"
+    :class="cn('truncate text-start font-medium', props.class)"
   >
     <slot />
   </span>

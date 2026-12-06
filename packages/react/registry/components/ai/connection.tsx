@@ -9,7 +9,7 @@ export const Connection: ConnectionLineComponent = ({
 	toX,
 	toY,
 }) => (
-	<g>
+	<g data-slot="ai-connection">
 		<path
 			className="animated"
 			d={`M${fromX},${fromY} C ${fromX + (toX - fromX) * HALF},${fromY} ${fromX + (toX - fromX) * HALF},${toY} ${toX},${toY}`}

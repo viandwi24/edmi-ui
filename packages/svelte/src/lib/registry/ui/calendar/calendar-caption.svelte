@@ -63,7 +63,7 @@
 		class="relative rounded-md border border-input bg-card has-focus:border-ring has-focus:shadow-ring"
 	>
 		<span
-			class="pointer-events-none flex h-7 items-center gap-1 rounded-md pr-1.5 pl-2 text-[13px] font-medium [&>svg]:size-3.5 [&>svg]:text-muted-foreground"
+			class="pointer-events-none flex h-7 items-center gap-1 rounded-md pe-1.5 ps-2 text-[13px] font-medium [&>svg]:size-3.5 [&>svg]:text-muted-foreground"
 			aria-hidden="true"
 		>
 			{monthFmt.format(month.toDate(tz))}
@@ -87,7 +87,7 @@
 		class="relative rounded-md border border-input bg-card has-focus:border-ring has-focus:shadow-ring"
 	>
 		<span
-			class="pointer-events-none flex h-7 items-center gap-1 rounded-md pr-1.5 pl-2 text-[13px] font-medium [&>svg]:size-3.5 [&>svg]:text-muted-foreground"
+			class="pointer-events-none flex h-7 items-center gap-1 rounded-md pe-1.5 ps-2 text-[13px] font-medium [&>svg]:size-3.5 [&>svg]:text-muted-foreground"
 			aria-hidden="true"
 		>
 			{yearFmt.format(month.toDate(tz))}

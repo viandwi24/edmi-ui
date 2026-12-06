@@ -26,7 +26,7 @@ const down = computed(() => /^[-−–]/.test(props.index.change.trim()))
 <template>
   <!-- One market row: avatar stack, name + ticker + tags, mono numbers, delta, sparkline. Use inside `<TableBody>`. -->
   <TableRow data-slot="index-row" :class="props.class">
-    <TableCell v-if="props.rank !== undefined" class="w-10 pr-0 font-mono text-[13px] text-muted-foreground">
+    <TableCell v-if="props.rank !== undefined" class="w-10 pe-0 font-mono text-[13px] text-muted-foreground">
       {{ props.rank }}
     </TableCell>
     <TableCell>
@@ -56,11 +56,11 @@ const down = computed(() => /^[-−–]/.test(props.index.change.trim()))
     <TableCell class="font-mono text-xs text-muted-foreground">
       {{ index.owner }}
     </TableCell>
-    <TableCell class="text-right font-mono text-[12.5px] font-semibold">
+    <TableCell class="text-end font-mono text-[12.5px] font-semibold">
       {{ index.price }}
     </TableCell>
     <TableCell
-      :class="cn('text-right font-mono text-[12.5px]', props.delta === 'text' && (down ? 'text-destructive-text' : 'text-success-text'))"
+      :class="cn('text-end font-mono text-[12.5px]', props.delta === 'text' && (down ? 'text-destructive-text' : 'text-success-text'))"
     >
       <span
         v-if="props.delta === 'pill'"
@@ -70,13 +70,13 @@ const down = computed(() => /^[-−–]/.test(props.index.change.trim()))
         {{ index.change }}
       </template>
     </TableCell>
-    <TableCell class="text-right font-mono text-[12.5px]">
+    <TableCell class="text-end font-mono text-[12.5px]">
       {{ index.value }}
     </TableCell>
-    <TableCell class="text-right font-mono text-[12.5px]">
+    <TableCell class="text-end font-mono text-[12.5px]">
       {{ index.count }}
     </TableCell>
-    <TableCell class="text-right">
+    <TableCell class="text-end">
       <Sparkline v-if="index.spark" :data="index.spark" :tone="down ? 'down' : 'up'" />
     </TableCell>
   </TableRow>

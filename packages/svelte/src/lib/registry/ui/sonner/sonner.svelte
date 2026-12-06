@@ -50,7 +50,7 @@
 			hugeicons="Loading03Icon"
 			phosphor="SpinnerIcon"
 			remixicon="RiLoaderLine"
-			class="size-4 animate-spin"
+			class="size-4 animate-spin motion-reduce:animate-none"
 		/>
 	{/snippet}
 	{#snippet successIcon()}

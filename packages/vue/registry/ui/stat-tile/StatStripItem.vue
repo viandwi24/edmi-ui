@@ -12,7 +12,7 @@ const props = defineProps<{
 <template>
   <div
     data-slot="stat-strip-item"
-    :class="cn('min-w-[140px] flex-1 border-border px-[22px] py-4 not-first:border-l', props.class)"
+    :class="cn('min-w-[140px] flex-1 border-border px-[22px] py-4 not-first:border-s', props.class)"
   >
     <div class="font-mono text-2xl">
       <slot name="value">{{ value }}</slot>

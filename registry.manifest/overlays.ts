@@ -5,7 +5,7 @@ export const items: Item[] = [
 		name: "popover",
 		title: "Popover",
 		description:
-			"Rich content in a floating panel opened by a button. Optional elevation (raised, floating). PopoverHeader, PopoverTitle, PopoverDescription.",
+			"Rich content in a floating panel opened by a button; unlike Dialog the page behind stays usable. Optional elevation (raised, floating).",
 		type: "registry:ui",
 		categories: ["Overlays"],
 		registryDependencies: ["elevation"],
@@ -21,7 +21,7 @@ export const items: Item[] = [
 		name: "dialog",
 		title: "Dialog",
 		description:
-			"Modal window for a focused task on a --overlay scrim, with optional elevation. showCloseButton on the content.",
+			"Modal window for a focused task on an overlay scrim; content behind is inert, and Esc, the X or a click outside closes it. Optional elevation.",
 		type: "registry:ui",
 		categories: ["Overlays"],
 		registryDependencies: ["button", "elevation"],
@@ -37,7 +37,7 @@ export const items: Item[] = [
 		name: "alert",
 		title: "Alert",
 		description:
-			"Inline message in the page flow. default, destructive plus brand, warning and info soft-fill variants.",
+			"Inline message in the page flow, not dismissed by time. Variants default and destructive plus brand, success, warning and info soft fills.",
 		type: "registry:ui",
 		categories: ["Overlays"],
 		docs: "Replaces the stock alert: `shadcn add @edmi-ui/alert --overwrite`.",
@@ -50,9 +50,9 @@ export const items: Item[] = [
 	},
 	{
 		name: "alert-dialog",
-		title: "Alert dialog",
+		title: "Alert Dialog",
 		description:
-			"Blocking confirm for destructive or irreversible actions. No close icon; clicking outside does nothing.",
+			"A blocking confirm for destructive or irreversible actions. No close icon; clicking outside does nothing.",
 		type: "registry:ui",
 		categories: ["Overlays"],
 		registryDependencies: ["button", "elevation"],
@@ -68,7 +68,7 @@ export const items: Item[] = [
 		name: "sheet",
 		title: "Sheet",
 		description:
-			"Dialog that slides in from an edge (side top, right, bottom, left).",
+			"Dialog that slides in from an edge (side top, right, bottom, left), for filters, details and settings that relate to the page behind.",
 		type: "registry:ui",
 		categories: ["Overlays"],
 		registryDependencies: ["button"],
@@ -84,7 +84,7 @@ export const items: Item[] = [
 		name: "drawer",
 		title: "Drawer",
 		description:
-			"Base UI drawer: swipeDirection, snapPoints, DrawerSwipeHandle.",
+			"Panel that swipes in from an edge, usually the bottom on mobile. Supports a swipe handle, snap points and non-modal use.",
 		type: "registry:ui",
 		categories: ["Overlays"],
 		docs: "Replaces the stock drawer (Base UI based, no vaul): `shadcn add @edmi-ui/drawer --overwrite`.",
@@ -99,7 +99,7 @@ export const items: Item[] = [
 		name: "sonner",
 		title: "Sonner",
 		description:
-			"Toast via Sonner: default, success, info, warning, error, loading, promise. Soft fill and tinted border per type.",
+			"Toast notifications via Sonner: default, success, info, warning, error, loading and promise, with a soft fill and tinted border per type.",
 		type: "registry:ui",
 		categories: ["Overlays"],
 		registryDependencies: ["elevation"],
@@ -115,7 +115,7 @@ export const items: Item[] = [
 		name: "tooltip",
 		title: "Tooltip",
 		description:
-			"Short label on hover or focus. Solid primary chip with a small arrow.",
+			"A short label on hover or focus, shown as a solid primary chip with a small arrow. Only for extra info, never for required content or actions.",
 		type: "registry:ui",
 		categories: ["Overlays"],
 		docs: "Replaces the stock tooltip: `shadcn add @edmi-ui/tooltip --overwrite`.",
@@ -128,9 +128,9 @@ export const items: Item[] = [
 	},
 	{
 		name: "hover-card",
-		title: "Hover card",
+		title: "Hover Card",
 		description:
-			"Preview of what is behind a link, opened on hover after a short delay.",
+			"Preview of what is behind a link, for sighted mouse users; opens on hover after a short delay.",
 		type: "registry:ui",
 		categories: ["Overlays"],
 		docs: "Replaces the stock hover-card: `shadcn add @edmi-ui/hover-card --overwrite`.",

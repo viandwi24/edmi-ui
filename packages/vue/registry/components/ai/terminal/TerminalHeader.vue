@@ -11,7 +11,7 @@ const props = defineProps<{
   <div
     data-slot="ai-terminal-header"
     :class="cn(
-      'flex h-9 items-center justify-between gap-2 border-b border-[oklch(0.27_0.007_286)] pr-1.5 pl-3 text-[12.5px] text-[oklch(0.72_0.01_286)]',
+      'flex h-9 items-center justify-between gap-2 border-b border-[oklch(0.27_0.007_286)] pe-1.5 ps-3 text-[12.5px] text-[oklch(0.72_0.01_286)]',
       props.class,
     )"
   >

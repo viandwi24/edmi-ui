@@ -24,11 +24,11 @@ const variants = {
   <CollapsibleTrigger
     data-slot="ai-test-suite-name"
     :class="cn(
-      'group/ai-test-suite flex w-full items-center gap-2 py-1.5 text-left outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+      'group/ai-test-suite flex w-full items-center gap-2 py-1.5 text-start outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
       props.class,
     )"
   >
-    <ChevronDownIcon class="size-3.5 shrink-0 text-muted-foreground transition-transform group-data-[state=open]/ai-test-suite:rotate-180" />
+    <ChevronDownIcon class="size-3.5 shrink-0 text-muted-foreground transition-transform group-data-[state=open]/ai-test-suite:rotate-180 motion-reduce:transition-none" />
     <span class="font-mono text-[12.5px]"><slot>{{ name }}</slot></span>
     <Badge class="h-[18px] text-[10.5px]" :variant="variants[status]">
       {{ status }}

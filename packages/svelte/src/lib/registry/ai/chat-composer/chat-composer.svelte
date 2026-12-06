@@ -35,7 +35,7 @@
 		defaultMode,
 		onModeChange,
 		...restProps
-	}: Omit<ComponentProps<typeof PromptInput>, "children"> & {
+	}: Omit<ComponentProps<typeof PromptInput>, "children" | "ref"> & {
 		ref?: HTMLDivElement | null;
 		placeholder?: string;
 		status?: ChatStatus;
@@ -77,7 +77,7 @@
 <div bind:this={ref} data-slot="ai-chat-composer" class={cn("flex w-full flex-col", className)}>
 	<PromptInput {...restProps}>
 		<PromptInputBody>
-			<div class="flex w-full items-center pr-2">
+			<div class="flex w-full items-center pe-2">
 				<PromptInputTextarea {placeholder} rows={1} class="min-h-12 px-4 py-3 text-[14.5px]" />
 				<PromptInputSubmit
 					{status}

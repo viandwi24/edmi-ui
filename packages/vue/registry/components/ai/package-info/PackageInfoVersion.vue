@@ -17,7 +17,7 @@ const text = computed(() =>
 <template>
   <div
     v-if="currentVersion || newVersion"
-    :class="cn('ml-auto font-mono text-[12.5px] text-foreground', props.class)"
+    :class="cn('ms-auto font-mono text-[12.5px] text-foreground', props.class)"
   >
     <slot>{{ text }}</slot>
   </div>

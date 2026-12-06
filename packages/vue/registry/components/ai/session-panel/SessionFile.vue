@@ -20,7 +20,7 @@ const props = withDefaults(defineProps<{
   <button
     data-slot="ai-session-file"
     type="button"
-    :class="cn('flex w-full items-center gap-2.5 rounded-md py-[7px] text-left text-sm outline-none hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring', props.class)"
+    :class="cn('flex w-full items-center gap-2.5 rounded-md py-[7px] text-start text-sm outline-none hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring', props.class)"
   >
     <span class="text-muted-foreground">
       <ArtifactKindIcon :kind="kind" class="size-4" />

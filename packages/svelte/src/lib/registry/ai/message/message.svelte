@@ -10,6 +10,7 @@
 	// `MessageContent` (a ghost bubble) so its first line aligns like any message.
 
 	let {
+		ref = $bindable(null),
 		from,
 		class: className,
 		children,
@@ -24,6 +25,7 @@
 </script>
 
 <UiMessage
+	bind:ref
 	data-slot="ai-message"
 	data-from={from}
 	align={from === "user" ? "end" : "start"}

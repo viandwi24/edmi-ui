@@ -28,7 +28,7 @@
 		hugeicons="ArrowDown01Icon"
 		phosphor="CaretDownIcon"
 		remixicon="RiArrowDownSLine"
-		class="size-4 text-muted-foreground transition-transform group-data-[state=open]/queue-trigger:rotate-180"
+		class="size-4 text-muted-foreground transition-transform group-data-[state=open]/queue-trigger:rotate-180 motion-reduce:transition-none"
 	/>
 	{/if}
 	{@render icon?.()}

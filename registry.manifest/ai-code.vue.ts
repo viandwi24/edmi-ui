@@ -142,3 +142,21 @@ export const entries: Record<string, FrameworkEntry> = {
 		["@lucide/vue"],
 	),
 };
+
+// The Vue agent imports the elevation item (React/Svelte forward the prop through Card only).
+entries["ai-agent"] = {
+	...entries["ai-agent"],
+	registryDependencies: [
+		"accordion",
+		"badge",
+		"card",
+		"ai-code-block",
+		"elevation",
+	],
+};
+
+// The Vue artifact imports the elevation item (React/Svelte forward the prop through Card/Button only).
+entries["ai-artifact"] = {
+	...entries["ai-artifact"],
+	registryDependencies: ["button", "card", "tooltip", "elevation"],
+};

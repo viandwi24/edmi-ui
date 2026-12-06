@@ -267,7 +267,7 @@ export const MicSelectorTrigger = ({
 				hugeicons="UnfoldMoreIcon"
 				phosphor="CaretUpDownIcon"
 				remixicon="RiArrowUpDownLine"
-				className="ml-auto size-3.5 shrink-0 text-muted-foreground"
+				className="ms-auto size-3.5 shrink-0 text-muted-foreground"
 			/>
 		</PopoverTrigger>
 	);
@@ -405,7 +405,7 @@ export const MicSelectorLabel = ({
 		>
 			<span className="truncate">{name}</span>
 			{showId && (
-				<span className="ml-auto shrink-0 font-mono text-[11.5px] text-muted-foreground">
+				<span className="ms-auto shrink-0 font-mono text-[11.5px] text-muted-foreground">
 					{deviceId}
 				</span>
 			)}
@@ -426,7 +426,7 @@ export const MicSelectorValue = ({
 		return (
 			<span
 				className={cn(
-					"flex-1 truncate text-left text-muted-foreground",
+					"flex-1 truncate text-start text-muted-foreground",
 					className,
 				)}
 				{...props}
@@ -438,7 +438,7 @@ export const MicSelectorValue = ({
 
 	return (
 		<MicSelectorLabel
-			className={cn("flex-1 truncate text-left", className)}
+			className={cn("flex-1 truncate text-start", className)}
 			device={currentDevice}
 			showId={false}
 			{...props}

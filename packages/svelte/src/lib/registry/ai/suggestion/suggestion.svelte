@@ -6,6 +6,7 @@
 	type ButtonVariant = NonNullable<ButtonProps["variant"]>;
 
 	let {
+		ref = $bindable(null),
 		suggestion,
 		onclick,
 		class: className,
@@ -31,6 +32,7 @@
 </script>
 
 <Button
+	bind:ref
 	data-slot="ai-suggestion"
 	data-variant={isCard ? "card" : "chip"}
 	type="button"
@@ -38,7 +40,7 @@
 	size={isCard ? undefined : size}
 	class={cn(
 		isCard
-			? "h-auto min-w-44 flex-col items-start gap-1 rounded-xl px-4 py-3 text-left whitespace-normal"
+			? "h-auto min-w-44 flex-col items-start gap-1 rounded-xl px-4 py-3 text-start whitespace-normal"
 			: "rounded-full px-4",
 		className
 	)}

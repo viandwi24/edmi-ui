@@ -39,7 +39,7 @@ function Content() {
     )"
   >
     <CircleIcon v-if="status === 'pending'" class="text-muted-foreground-2" />
-    <Loader2Icon v-else-if="status === 'in-progress'" class="animate-spin text-info-text" />
+    <Loader2Icon v-else-if="status === 'in-progress'" class="animate-spin text-info-text motion-reduce:animate-none" />
     <CircleCheckIcon v-else-if="status === 'completed'" class="text-success-text" />
     <AlertCircleIcon v-else class="text-destructive-text" />
     <Content />

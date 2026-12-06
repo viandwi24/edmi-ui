@@ -8,7 +8,7 @@ defineProps<PromptInputCommandItemProps>()
 </script>
 
 <template>
-  <CommandItem v-bind="($attrs as any)">
+  <CommandItem v-bind="($attrs as unknown as Props)">
     <slot />
   </CommandItem>
 </template>

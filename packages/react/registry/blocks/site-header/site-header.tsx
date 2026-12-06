@@ -134,7 +134,7 @@ function SiteHeader({
 						href={l.href}
 						className={cn(
 							"hover:text-muted-foreground",
-							i === 0 ? "ml-7" : "ml-[18px]",
+							i === 0 ? "ms-7" : "ms-[18px]",
 						)}
 					>
 						{l.label}
@@ -142,7 +142,7 @@ function SiteHeader({
 				))}
 			</nav>
 			{action ? (
-				<div className="ml-4 flex shrink-0 items-center">{action}</div>
+				<div className="ms-4 flex shrink-0 items-center">{action}</div>
 			) : null}
 		</header>
 	);

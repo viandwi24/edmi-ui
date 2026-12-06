@@ -122,11 +122,11 @@ function IndexRowHeader({
 			{rank ? <TableHead className="w-10" /> : null}
 			<TableHead>{l.name}</TableHead>
 			<TableHead>{l.owner}</TableHead>
-			<TableHead className="text-right">{l.price}</TableHead>
-			<TableHead className="text-right">{l.change}</TableHead>
-			<TableHead className="text-right">{l.value}</TableHead>
-			<TableHead className="text-right">{l.count}</TableHead>
-			<TableHead className="text-right">{l.trend}</TableHead>
+			<TableHead className="text-end">{l.price}</TableHead>
+			<TableHead className="text-end">{l.change}</TableHead>
+			<TableHead className="text-end">{l.value}</TableHead>
+			<TableHead className="text-end">{l.count}</TableHead>
+			<TableHead className="text-end">{l.trend}</TableHead>
 		</TableRow>
 	);
 }
@@ -149,7 +149,7 @@ function IndexRow({
 	return (
 		<TableRow data-slot="index-row" className={className} {...props}>
 			{rank !== undefined ? (
-				<TableCell className="w-10 pr-0 font-mono text-[13px] text-muted-foreground">
+				<TableCell className="w-10 pe-0 font-mono text-[13px] text-muted-foreground">
 					{rank}
 				</TableCell>
 			) : null}
@@ -197,12 +197,12 @@ function IndexRow({
 			<TableCell className="font-mono text-xs text-muted-foreground">
 				{index.owner}
 			</TableCell>
-			<TableCell className="text-right font-mono text-[12.5px] font-semibold">
+			<TableCell className="text-end font-mono text-[12.5px] font-semibold">
 				{index.price}
 			</TableCell>
 			<TableCell
 				className={cn(
-					"text-right font-mono text-[12.5px]",
+					"text-end font-mono text-[12.5px]",
 					delta === "text" &&
 						(down ? "text-destructive-text" : "text-success-text"),
 				)}
@@ -222,13 +222,13 @@ function IndexRow({
 					index.change
 				)}
 			</TableCell>
-			<TableCell className="text-right font-mono text-[12.5px]">
+			<TableCell className="text-end font-mono text-[12.5px]">
 				{index.value}
 			</TableCell>
-			<TableCell className="text-right font-mono text-[12.5px]">
+			<TableCell className="text-end font-mono text-[12.5px]">
 				{index.count}
 			</TableCell>
-			<TableCell className="text-right">
+			<TableCell className="text-end">
 				{index.spark ? (
 					<Sparkline data={index.spark} tone={down ? "down" : "up"} />
 				) : null}

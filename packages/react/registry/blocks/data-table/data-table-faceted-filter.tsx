@@ -87,7 +87,7 @@ export function DataTableFacetedFilter<TData extends RowData, TValue>({
 							}}
 						>
 							{option.label}
-							<span className="ml-auto font-mono text-xs text-muted-foreground">
+							<span className="ms-auto font-mono text-xs text-muted-foreground">
 								{facets.get(option.value) ?? 0}
 							</span>
 						</DropdownMenuCheckboxItem>

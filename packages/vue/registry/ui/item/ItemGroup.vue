@@ -9,7 +9,7 @@ const props = defineProps<{
 
 <template>
   <div
-    role="list"
+    role="group"
     data-slot="item-group"
     :class="cn('group/item-group flex w-full flex-col gap-3 has-data-[size=sm]:gap-2.5 has-data-[size=xs]:gap-2', props.class)"
   >

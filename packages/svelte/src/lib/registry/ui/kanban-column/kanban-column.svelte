@@ -36,6 +36,8 @@
 		children?: Snippet;
 	} = $props();
 
+	const titleId = $props.id();
+
 	setKanbanColumnCtx({
 		get elevation() {
 			return elevation === "auto" ? undefined : elevation;
@@ -54,8 +56,10 @@
 	{...restProps}
 >
 	<div class="flex items-center justify-between px-1 pt-0.5 pb-1 font-mono text-[11px] text-muted-foreground">
-		<span>{title}</span>
+		<span id={titleId}>{title}</span>
 		{#if meta}<span>{meta}</span>{/if}
 	</div>
-	{@render children?.()}
+	<div role="list" aria-labelledby={titleId} class="flex flex-col gap-2">
+		{@render children?.()}
+	</div>
 </div>

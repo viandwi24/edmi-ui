@@ -28,7 +28,7 @@
 	data-active={isActive}
 	data-index={index}
 	class={cn(
-		"inline rounded px-[3px] py-0.5 text-left transition-colors",
+		"inline rounded px-[3px] py-0.5 text-start transition-colors",
 		isActive && "bg-primary text-primary-foreground",
 		isPast && "text-muted-foreground",
 		!(isActive || isPast) && "text-muted-foreground-2",

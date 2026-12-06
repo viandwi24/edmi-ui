@@ -49,9 +49,9 @@
 	{#if rank}<TableHead class="w-10" />{/if}
 	<TableHead>{@render text(l.name)}</TableHead>
 	<TableHead>{@render text(l.owner)}</TableHead>
-	<TableHead class="text-right">{@render text(l.price)}</TableHead>
-	<TableHead class="text-right">{@render text(l.change)}</TableHead>
-	<TableHead class="text-right">{@render text(l.value)}</TableHead>
-	<TableHead class="text-right">{@render text(l.count)}</TableHead>
-	<TableHead class="text-right">{@render text(l.trend)}</TableHead>
+	<TableHead class="text-end">{@render text(l.price)}</TableHead>
+	<TableHead class="text-end">{@render text(l.change)}</TableHead>
+	<TableHead class="text-end">{@render text(l.value)}</TableHead>
+	<TableHead class="text-end">{@render text(l.count)}</TableHead>
+	<TableHead class="text-end">{@render text(l.trend)}</TableHead>
 </TableRow>

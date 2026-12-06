@@ -13,7 +13,7 @@
 
 <DropdownMenuTrigger>
 	{#snippet child({ props })}
-		<PromptInputButton {...props} class={className} {...restProps}>
+		<PromptInputButton {...props} aria-label="More actions" class={className} {...restProps}>
 			{#if children}
 				{@render children()}
 			{:else}

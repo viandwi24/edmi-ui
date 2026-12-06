@@ -17,7 +17,7 @@
 	bind:this={ref}
 	data-slot="progress-value"
 	class={cn(
-		"ml-auto font-mono text-[13px] text-muted-foreground tabular-nums",
+		"ms-auto font-mono text-[13px] text-muted-foreground tabular-nums",
 		className
 	)}
 	{...restProps}

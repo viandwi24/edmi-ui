@@ -32,6 +32,6 @@
 		<Badge class="h-[18px] text-[10.5px]" variant="warning">required</Badge>
 	{/if}
 	{#if description}
-		<span class="ml-auto text-right text-xs text-muted-foreground">{description}</span>
+		<span class="ms-auto text-end text-xs text-muted-foreground">{description}</span>
 	{/if}
 </div>

@@ -45,11 +45,11 @@
 					<img
 						alt={f.label}
 						src={f.src}
-						class="-ml-[3px] size-4 rounded-[4px] border border-card object-cover"
+						class="-ms-[3px] size-4 rounded-[4px] border border-card object-cover"
 					/>
 				{:else}
 					<span
-						class="-ml-[3px] inline-flex size-4 items-center justify-center rounded-[4px] border border-card bg-muted-foreground text-[8px] font-bold text-white"
+						class="-ms-[3px] inline-flex size-4 items-center justify-center rounded-[4px] border border-card bg-muted-foreground text-[8px] font-bold text-white"
 						style={f.color ? `background: ${f.color}` : undefined}
 					>
 						{f.label.slice(0, 2).toUpperCase()}

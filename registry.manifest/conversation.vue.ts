@@ -43,6 +43,8 @@ export const entries: Record<string, FrameworkEntry> = {
 			{ path: "registry/ui/message-scroller/MessageScrollerProvider.vue" },
 			{ path: "registry/ui/message-scroller/MessageScrollerViewport.vue" },
 			{ path: "registry/ui/message-scroller/useMessageScroller.ts" },
+			{ path: "registry/ui/message-scroller/scroll-math.ts" },
+			{ path: "registry/ui/message-scroller/types.ts" },
 			{ path: "registry/ui/message-scroller/index.ts" },
 		],
 		dependencies: [],

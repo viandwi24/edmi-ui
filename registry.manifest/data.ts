@@ -20,7 +20,7 @@ export const items: Item[] = [
 		name: "chart",
 		title: "Chart",
 		description:
-			"Recharts wrapped in ChartContainer that maps series to --chart-1…5, with the floating Edmi tooltip (dot, line, dashed, none), legend, scoped validated dark palette and ✦ ChartStatWell.",
+			"Charts built on ChartContainer: series map to --chart-1…5, with the floating Edmi tooltip, legend and the ChartStatWell addition. Recharts in React, Unovis in Vue, LayerChart in Svelte.",
 		type: "registry:ui",
 		categories: ["Data"],
 		docs: "Replaces the stock chart: `shadcn add @edmi-ui/chart --overwrite`.",
@@ -43,7 +43,6 @@ export const items: Item[] = [
 			"button",
 			"input",
 			"badge",
-			"checkbox",
 			"select",
 			"dropdown-menu",
 			"elevation",

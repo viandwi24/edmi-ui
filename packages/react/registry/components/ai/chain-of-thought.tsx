@@ -31,7 +31,10 @@ const useChainOfThought = () => {
 	return context;
 };
 
-export type ChainOfThoughtProps = ComponentProps<"div"> & {
+export type ChainOfThoughtProps = Omit<
+	ComponentProps<typeof Collapsible>,
+	"open" | "defaultOpen" | "onOpenChange"
+> & {
 	open?: boolean;
 	defaultOpen?: boolean;
 	onOpenChange?: (open: boolean) => void;
@@ -59,13 +62,15 @@ export const ChainOfThought = memo(
 
 		return (
 			<ChainOfThoughtContext.Provider value={chainOfThoughtContext}>
-				<div
+				<Collapsible
 					data-slot="ai-chain-of-thought"
 					className={cn("not-prose w-full space-y-3", className)}
+					onOpenChange={setIsOpen}
+					open={isOpen}
 					{...props}
 				>
 					{children}
-				</div>
+				</Collapsible>
 			</ChainOfThoughtContext.Provider>
 		);
 	},
@@ -77,42 +82,40 @@ export type ChainOfThoughtHeaderProps = ComponentProps<
 
 export const ChainOfThoughtHeader = memo(
 	({ className, children, ...props }: ChainOfThoughtHeaderProps) => {
-		const { isOpen, setIsOpen } = useChainOfThought();
+		const { isOpen } = useChainOfThought();
 
 		return (
-			<Collapsible onOpenChange={setIsOpen} open={isOpen}>
-				<CollapsibleTrigger
-					data-slot="ai-chain-of-thought-header"
+			<CollapsibleTrigger
+				data-slot="ai-chain-of-thought-header"
+				className={cn(
+					"flex w-full items-center gap-2 text-[13.5px] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+					className,
+				)}
+				{...props}
+			>
+				<IconPlaceholder
+					lucide="BrainIcon"
+					tabler="IconBrain"
+					hugeicons="AiBrainIcon"
+					phosphor="BrainIcon"
+					remixicon="RiBrainLine"
+					className="size-4"
+				/>
+				<span className="flex-1 text-start">
+					{children ?? "Chain of thought"}
+				</span>
+				<IconPlaceholder
+					lucide="ChevronDownIcon"
+					tabler="IconChevronDown"
+					hugeicons="ArrowDown01Icon"
+					phosphor="CaretDownIcon"
+					remixicon="RiArrowDownSLine"
 					className={cn(
-						"flex w-full items-center gap-2 text-[13.5px] text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
-						className,
+						"size-4 transition-transform motion-reduce:transition-none",
+						isOpen ? "rotate-180" : "rotate-0",
 					)}
-					{...props}
-				>
-					<IconPlaceholder
-						lucide="BrainIcon"
-						tabler="IconBrain"
-						hugeicons="AiBrainIcon"
-						phosphor="BrainIcon"
-						remixicon="RiBrainLine"
-						className="size-4"
-					/>
-					<span className="flex-1 text-left">
-						{children ?? "Chain of thought"}
-					</span>
-					<IconPlaceholder
-						lucide="ChevronDownIcon"
-						tabler="IconChevronDown"
-						hugeicons="ArrowDown01Icon"
-						phosphor="CaretDownIcon"
-						remixicon="RiArrowDownSLine"
-						className={cn(
-							"size-4 transition-transform",
-							isOpen ? "rotate-180" : "rotate-0",
-						)}
-					/>
-				</CollapsibleTrigger>
-			</Collapsible>
+				/>
+			</CollapsibleTrigger>
 		);
 	},
 );
@@ -152,6 +155,7 @@ export const ChainOfThoughtStep = memo(
 		<div
 			data-slot="ai-chain-of-thought-step"
 			data-status={status}
+			aria-current={status === "active" ? "step" : undefined}
 			className={cn(
 				"group/step relative grid grid-cols-[22px_1fr] gap-2.5 pb-3.5 text-[13.5px] last:pb-0",
 				className,
@@ -166,7 +170,7 @@ export const ChainOfThoughtStep = memo(
 			>
 				{icon ?? <span className="size-1.5 rounded-full bg-current" />}
 			</span>
-			<span className="absolute top-6 -bottom-2 left-[10.5px] w-px bg-border group-last/step:hidden" />
+			<span className="absolute top-6 -bottom-2 start-[10.5px] w-px bg-border group-last/step:hidden" />
 			<div className="min-w-0 space-y-2">
 				<div className={stepLabelStyles[status]}>{label}</div>
 				{description && (
@@ -217,21 +221,19 @@ export type ChainOfThoughtContentProps = ComponentProps<
 
 export const ChainOfThoughtContent = memo(
 	({ className, children, ...props }: ChainOfThoughtContentProps) => {
-		const { isOpen } = useChainOfThought();
-
 		return (
-			<Collapsible open={isOpen}>
-				<CollapsibleContent
-					data-slot="ai-chain-of-thought-content"
-					className={cn(
-						"h-(--collapsible-panel-height) overflow-hidden outline-none transition-[height] duration-200 ease-out data-[ending-style]:h-0 data-[starting-style]:h-0",
-						className,
-					)}
-					{...props}
-				>
-					<div className="pl-0.5">{children}</div>
-				</CollapsibleContent>
-			</Collapsible>
+			<CollapsibleContent
+				data-slot="ai-chain-of-thought-content"
+				className={cn(
+					"h-(--collapsible-panel-height) overflow-hidden outline-none transition-[height] duration-200 ease-out data-[ending-style]:h-0 data-[starting-style]:h-0 motion-reduce:transition-none",
+					className,
+				)}
+				{...props}
+			>
+				<div aria-live="polite" aria-relevant="additions" className="ps-0.5">
+					{children}
+				</div>
+			</CollapsibleContent>
 		);
 	},
 );

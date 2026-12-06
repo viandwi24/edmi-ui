@@ -9,7 +9,7 @@ export const items: Item[] = [
 		description:
 			"Agent configuration card: model, instructions, tools and output schema.",
 		category: C.code,
-		deps: ["accordion", "badge", "card", "ai-code-block", "elevation"],
+		deps: ["accordion", "badge", "card", "ai-code-block"],
 		react: aiReact("agent", ["cn"]),
 	}),
 	aiItem({
@@ -18,7 +18,7 @@ export const items: Item[] = [
 		description:
 			"Container for generated output with a header, actions and scrollable content.",
 		category: C.code,
-		deps: ["button", "card", "tooltip", "elevation"],
+		deps: ["button", "card", "tooltip"],
 		react: aiReact("artifact", ["cn"]),
 	}),
 	aiItem({

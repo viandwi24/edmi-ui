@@ -100,7 +100,7 @@ export const ChatComposer = ({
 		>
 			<PromptInput elevation={elevation} {...props}>
 				<PromptInputBody>
-					<div className="flex w-full items-center pr-2">
+					<div className="flex w-full items-center pe-2">
 						<PromptInputTextarea
 							placeholder={placeholder}
 							rows={1}

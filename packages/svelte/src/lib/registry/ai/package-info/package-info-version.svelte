@@ -19,7 +19,7 @@
 </script>
 
 {#if info.currentVersion || info.newVersion}
-	<div class={cn("ml-auto font-mono text-[12.5px] text-foreground", className)} {...restProps}>
+	<div class={cn("ms-auto font-mono text-[12.5px] text-foreground", className)} {...restProps}>
 		{#if children}{@render children()}{:else}{text}{/if}
 	</div>
 {/if}

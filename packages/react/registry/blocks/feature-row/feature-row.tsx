@@ -46,8 +46,8 @@ function FeatureRow({
 	const head = (
 		<>
 			<span className="font-mono text-xs text-muted-foreground">{index}</span>
-			<span className="flex-1 text-left text-base font-medium">{title}</span>
-			<span className="text-muted-foreground transition-transform group-data-[panel-open]/feature-row:rotate-45">
+			<span className="flex-1 text-start text-base font-medium">{title}</span>
+			<span className="text-muted-foreground transition-transform group-data-[panel-open]/feature-row:rotate-45 motion-reduce:transition-none">
 				{icon}
 			</span>
 		</>
@@ -75,7 +75,7 @@ function FeatureRow({
 				<CollapsibleTrigger className="group/feature-row flex h-14 w-full cursor-pointer items-center gap-4 px-5 outline-none focus-visible:bg-accent">
 					{head}
 				</CollapsibleTrigger>
-				<CollapsibleContent className="px-5 pb-4 pl-[52px] text-sm text-muted-foreground">
+				<CollapsibleContent className="px-5 pb-4 ps-[52px] text-sm text-muted-foreground">
 					{children}
 				</CollapsibleContent>
 			</Collapsible>

@@ -65,10 +65,10 @@
 			</span>
 		{/each}
 		{#each links as l, i (l.href)}
-			<a href={l.href} class={cn("hover:text-muted-foreground", i === 0 ? "ml-7" : "ml-[18px]")}>{l.label}</a>
+			<a href={l.href} class={cn("hover:text-muted-foreground", i === 0 ? "ms-7" : "ms-[18px]")}>{l.label}</a>
 		{/each}
 	</nav>
 	{#if action}
-		<div class="ml-4 flex shrink-0 items-center">{@render action({ elevation: control })}</div>
+		<div class="ms-4 flex shrink-0 items-center">{@render action({ elevation: control })}</div>
 	{/if}
 </header>

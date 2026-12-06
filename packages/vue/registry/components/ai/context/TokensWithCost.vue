@@ -13,6 +13,6 @@ const formattedTokens = computed(() => (props.tokens === undefined ? "—" : for
 <template>
   <span class="font-mono">
     {{ formattedTokens }}
-    <span v-if="costText" class="ml-2 text-muted-foreground">• {{ costText }}</span>
+    <span v-if="costText" class="ms-2 text-muted-foreground">• {{ costText }}</span>
   </span>
 </template>

@@ -5,6 +5,7 @@
 
 	// A git commit: author, message, time, short hash and the changed files.
 	let {
+		ref = $bindable(null),
 		open = $bindable(false),
 		class: className,
 		children,
@@ -13,6 +14,7 @@
 </script>
 
 <Collapsible
+	bind:ref
 	bind:open
 	data-slot="ai-commit"
 	class={cn("overflow-hidden rounded-xl border border-border bg-card text-card-foreground", className)}

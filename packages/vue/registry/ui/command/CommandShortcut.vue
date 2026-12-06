@@ -10,7 +10,7 @@ const props = defineProps<{
 <template>
   <span
     data-slot="command-shortcut"
-    :class="cn('ml-auto font-mono text-[11.5px] tracking-wide text-muted-foreground', props.class)"
+    :class="cn('ms-auto font-mono text-[11.5px] tracking-wide text-muted-foreground', props.class)"
   >
     <slot />
   </span>

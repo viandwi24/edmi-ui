@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { Component, CSSProperties, HTMLAttributes } from "vue"
-import { motion } from "motion-v"
+import { motion, useReducedMotion } from "motion-v"
 import { computed, useSlots } from "vue"
 import { cn } from "@/registry/edmi/lib/utils"
 
@@ -11,15 +11,19 @@ export interface TextShimmerProps {
   duration?: number
   /** Highlight width per character, in px. */
   spread?: number
+  /** Announce the text as a polite status (default). Pass `false` inside a control or an existing live region. */
+  live?: boolean
 }
 
 const props = withDefaults(defineProps<TextShimmerProps>(), {
   as: "p",
   duration: 2,
   spread: 2,
+  live: true,
 })
 
 const slots = useSlots()
+const reduceMotion = useReducedMotion()
 
 const textContent = computed(() => {
   const defaultSlot = slots.default?.()
@@ -52,11 +56,12 @@ const MotionComponent = computed(() => (motion[props.as as keyof typeof motion] 
   <component
     :is="MotionComponent"
     data-slot="ai-shimmer"
+    :role="live ? 'status' : undefined"
     :class="componentClasses"
     :style="componentStyle"
     :initial="{ backgroundPosition: '100% center' }"
-    :animate="{ backgroundPosition: '0% center' }"
-    :transition="{
+    :animate="{ backgroundPosition: reduceMotion ? '100% center' : '0% center' }"
+    :transition="reduceMotion ? { duration: 0 } : {
       repeat: Number.POSITIVE_INFINITY,
       duration,
       ease: 'linear',

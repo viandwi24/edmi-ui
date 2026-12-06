@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import type { HTMLAttributes } from "vue"
-import { SparklesIcon, ChevronDownIcon } from "@lucide/vue"
+import { BrainIcon, ChevronDownIcon } from "@lucide/vue"
 import { computed } from "vue"
 import { cn } from "@/registry/edmi/lib/utils"
 import { CollapsibleTrigger } from "@/registry/edmi/ui/collapsible"
@@ -36,13 +36,13 @@ const shimmering = computed(() => isStreaming.value || duration.value === 0)
     )"
   >
     <slot :is-streaming="isStreaming" :is-open="isOpen" :duration="duration">
-      <SparklesIcon class="size-4" />
-      <Shimmer v-if="shimmering" as="span" :duration="1">
+      <BrainIcon class="size-4" />
+      <Shimmer v-if="shimmering" as="span" :duration="1" :live="false">
         {{ label }}
       </Shimmer>
       <span v-else>{{ label }}</span>
       <ChevronDownIcon
-        :class="cn('ml-auto size-4 transition-transform', isOpen ? 'rotate-180' : 'rotate-0')"
+        :class="cn('ms-auto size-4 transition-transform motion-reduce:transition-none', isOpen ? 'rotate-180' : 'rotate-0')"
       />
     </slot>
   </CollapsibleTrigger>

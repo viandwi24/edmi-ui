@@ -21,7 +21,7 @@ export const items: Item[] = [
 		name: "badge",
 		title: "Badge",
 		description:
-			"Compact status label. Variants default, secondary, destructive, outline, ghost, link plus brand, warning and info, and pill/number shapes.",
+			"Compact status label. Variants default, secondary, destructive, outline, ghost, link plus brand, success, warning and info, and pill and number shapes.",
 		type: "registry:ui",
 		categories: ["Actions"],
 		registryDependencies: ["elevation"],
@@ -53,7 +53,7 @@ export const items: Item[] = [
 		name: "toggle",
 		title: "Toggle",
 		description:
-			"Two-state button. The pressed state is an accent fill with an inner shadow. Variants default and outline, sizes sm, default and lg; elevation adds depth.",
+			"Two-state button with a pressed state (accent fill with an inner shadow). Variants default and outline, sizes sm, default and lg; elevation adds depth.",
 		type: "registry:ui",
 		categories: ["Actions"],
 		registryDependencies: ["elevation"],
@@ -69,7 +69,7 @@ export const items: Item[] = [
 		name: "toggle-group",
 		title: "Toggle Group",
 		description:
-			"A set of toggles. Items are spaced 2 by default; spacing 0 joins them. Supports vertical orientation and a flat segmented track variant.",
+			"A set of toggles; spacing 2 by default, 0 joins them. Supports vertical orientation and a flat segmented track variant.",
 		type: "registry:ui",
 		categories: ["Actions"],
 		registryDependencies: ["toggle", "elevation"],
@@ -85,7 +85,7 @@ export const items: Item[] = [
 		name: "kbd",
 		title: "Kbd",
 		description:
-			"Keyboard key cap with a KbdGroup for combinations; elevation raises the key. Adapts inside tooltips.",
+			"Keyboard key cap with a KbdGroup for combinations; flat by default, elevation raises the key. Adapts inside tooltips.",
 		type: "registry:ui",
 		categories: ["Actions"],
 		registryDependencies: ["elevation"],

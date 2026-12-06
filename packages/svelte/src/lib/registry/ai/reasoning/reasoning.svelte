@@ -5,6 +5,7 @@
 	import { setReasoningContext } from "./use-reasoning.svelte.js";
 
 	let {
+		ref = $bindable(null),
 		class: className,
 		isStreaming = false,
 		open = $bindable(),
@@ -55,6 +56,14 @@
 		}
 	});
 
+	const statusText = $derived(
+		isStreaming || duration === 0
+			? "Thinking…"
+			: duration === undefined
+				? "Thought for a few seconds"
+				: `Thought for ${duration} seconds`
+	);
+
 	setReasoningContext({
 		get isStreaming() {
 			return isStreaming;
@@ -71,6 +80,14 @@
 	});
 </script>
 
-<Collapsible bind:open data-slot="ai-reasoning" class={cn("not-prose", className)} {...restProps}>
+<Collapsible
+	bind:open
+	data-slot="ai-reasoning"
+	bind:ref
+	class={cn("not-prose", className)}
+	aria-busy={isStreaming}
+	{...restProps}
+>
+	<span data-slot="ai-reasoning-status" class="sr-only" role="status">{statusText}</span>
 	{@render children?.()}
 </Collapsible>

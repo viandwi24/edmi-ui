@@ -16,7 +16,7 @@ const { goToPrevious, totalBranches } = useMessageBranchContext()
     @click="goToPrevious"
   >
     <slot>
-      <ChevronLeftIcon />
+      <ChevronLeftIcon class="rtl:rotate-180" />
     </slot>
   </Button>
 </template>

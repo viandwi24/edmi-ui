@@ -29,6 +29,7 @@ function KanbanColumn({
 	...props
 }: KanbanColumnProps) {
 	const ctx = React.useMemo(() => ({ elevation }), [elevation]);
+	const titleId = React.useId();
 	return (
 		<div
 			data-slot="kanban-column"
@@ -39,11 +40,18 @@ function KanbanColumn({
 			{...props}
 		>
 			<div className="flex items-center justify-between px-1 pt-0.5 pb-1 font-mono text-[11px] text-muted-foreground">
-				<span>{title}</span>
+				<span id={titleId}>{title}</span>
 				{meta ? <span>{meta}</span> : null}
 			</div>
 			<KanbanColumnContext.Provider value={ctx}>
-				{children}
+				{/* biome-ignore lint/a11y/useSemanticElements: the items are Cards (div); a native list would add its own styling */}
+				<div
+					role="list"
+					aria-labelledby={titleId}
+					className="flex flex-col gap-2"
+				>
+					{children}
+				</div>
 			</KanbanColumnContext.Provider>
 		</div>
 	);
@@ -74,10 +82,12 @@ function KanbanItem({
 	return (
 		<Card
 			data-slot="kanban-item"
+			role="listitem"
+			tabIndex={0}
 			elevation={elevation ?? column.elevation}
 			data-disabled={disabled ? "" : undefined}
 			className={cn(
-				"flex-row items-center gap-2.5 px-3 py-2.5 data-[disabled]:opacity-60",
+				"flex-row items-center gap-2.5 px-3 py-2.5 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-[disabled]:opacity-60",
 				className,
 			)}
 			{...props}

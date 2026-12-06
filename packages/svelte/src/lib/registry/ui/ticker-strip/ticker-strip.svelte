@@ -30,7 +30,7 @@
 	} = $props();
 
 	const isDown = (s: string) => /^[-−–]/.test(s.trim());
-	const cell = "block min-w-[150px] flex-1 px-[18px] py-3.5 not-first:border-l not-first:border-border";
+	const cell = "block min-w-[150px] flex-1 px-[18px] py-3.5 not-first:border-s not-first:border-border";
 </script>
 
 {#snippet content(item: TickerItem)}
@@ -48,7 +48,7 @@
 {/snippet}
 
 <!-- Horizontal row of price cells (avatar + symbol, mono price, up/down change). -->
-<Card bind:ref data-slot="ticker-strip" {elevation} class={cn("flex-row gap-0 overflow-x-auto p-0", className)} {...restProps}>
+<Card bind:ref data-slot="ticker-strip" tabindex={0} {elevation} class={cn("flex-row gap-0 overflow-x-auto p-0 outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring", className)} {...restProps}>
 	{#each items as item (item.symbol)}
 		{#if item.href}
 			<a href={item.href} class={cn(cell, "hover:bg-[color-mix(in_srgb,var(--accent)_50%,var(--background))]")}>{@render content(item)}</a>

@@ -9,7 +9,7 @@
 </script>
 
 {#if test.duration !== undefined}
-	<span class={cn("ml-auto font-mono text-xs text-muted-foreground", className)}>
+	<span class={cn("ms-auto font-mono text-xs text-muted-foreground", className)}>
 		{#if children}{@render children()}{:else}{test.duration}ms{/if}
 	</span>
 {/if}

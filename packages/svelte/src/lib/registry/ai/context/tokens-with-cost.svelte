@@ -7,6 +7,6 @@
 <span class="font-mono">
 	{tokens === undefined ? "—" : formatCompact(tokens)}
 	{#if costText}
-		<span class="ml-2 text-muted-foreground">• {costText}</span>
+		<span class="ms-2 text-muted-foreground">• {costText}</span>
 	{/if}
 </span>

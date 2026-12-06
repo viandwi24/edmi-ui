@@ -24,7 +24,7 @@ const props = defineProps<{
     :class="cn('h-14 flex-row items-center gap-4 px-5 py-0', props.class)"
   >
     <span class="font-mono text-xs text-muted-foreground"><slot name="index">{{ index }}</slot></span>
-    <span class="flex-1 text-left text-base font-medium"><slot name="title">{{ title }}</slot></span>
+    <span class="flex-1 text-start text-base font-medium"><slot name="title">{{ title }}</slot></span>
     <span class="text-muted-foreground">
       <slot name="icon"><Plus class="size-4" /></slot>
     </span>
@@ -35,12 +35,12 @@ const props = defineProps<{
         class="flex h-14 w-full cursor-pointer items-center gap-4 px-5 outline-none focus-visible:bg-accent"
       >
         <span class="font-mono text-xs text-muted-foreground"><slot name="index">{{ index }}</slot></span>
-        <span class="flex-1 text-left text-base font-medium"><slot name="title">{{ title }}</slot></span>
-        <span class="text-muted-foreground transition-transform group-data-[state=open]/feature-row:rotate-45">
+        <span class="flex-1 text-start text-base font-medium"><slot name="title">{{ title }}</slot></span>
+        <span class="text-muted-foreground transition-transform group-data-[state=open]/feature-row:rotate-45 motion-reduce:transition-none">
           <slot name="icon"><Plus class="size-4" /></slot>
         </span>
       </CollapsibleTrigger>
-      <CollapsibleContent class="px-5 pb-4 pl-[52px] text-sm text-muted-foreground">
+      <CollapsibleContent class="px-5 pb-4 ps-[52px] text-sm text-muted-foreground">
         <slot />
       </CollapsibleContent>
     </Collapsible>

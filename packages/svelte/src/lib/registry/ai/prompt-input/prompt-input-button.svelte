@@ -69,7 +69,7 @@
 			<Tooltip.Content {side}>
 				{tooltip}
 				{#if shortcut}
-					<span class="ml-2 text-muted-foreground">{shortcut}</span>
+					<span class="ms-2 text-muted-foreground">{shortcut}</span>
 				{/if}
 			</Tooltip.Content>
 		</Tooltip.Root>

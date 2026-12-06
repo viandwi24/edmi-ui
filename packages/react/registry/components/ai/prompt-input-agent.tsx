@@ -73,7 +73,7 @@ export const PromptInputAgentMentions = ({
 		role="listbox"
 		aria-label={label}
 		className={cn(
-			"absolute bottom-full left-0 z-50 mb-2 w-70 rounded-xl border border-border bg-popover p-1.5 text-popover-foreground",
+			"absolute bottom-full start-0 z-50 mb-2 w-70 rounded-xl border border-border bg-popover p-1.5 text-popover-foreground",
 			className,
 		)}
 		{...props}
@@ -104,7 +104,7 @@ export const PromptInputAgentMentions = ({
 				/>
 				<span>{agent.name}</span>
 				{agent.scope && (
-					<span className="ml-auto font-mono text-[11.5px] tracking-wide text-muted-foreground">
+					<span className="ms-auto font-mono text-[11.5px] tracking-wide text-muted-foreground">
 						{agent.scope}
 					</span>
 				)}

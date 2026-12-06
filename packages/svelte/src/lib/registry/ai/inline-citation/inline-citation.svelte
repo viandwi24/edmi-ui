@@ -1,10 +1,10 @@
 <script lang="ts">
-	import { cn } from "$lib/utils.js";
+	import { cn, type WithElementRef } from "$lib/utils.js";
 	import type { HTMLAttributes } from "svelte/elements";
 
-	let { class: className, children, ...restProps }: HTMLAttributes<HTMLSpanElement> = $props();
+	let { ref = $bindable(null), class: className, children, ...restProps }: WithElementRef<HTMLAttributes<HTMLSpanElement>, HTMLSpanElement> = $props();
 </script>
 
-<span data-slot="ai-inline-citation" class={cn("group/citation inline items-center gap-1", className)} {...restProps}>
+<span data-slot="ai-inline-citation" bind:this={ref} class={cn("group/citation inline items-center gap-1", className)} {...restProps}>
 	{@render children?.()}
 </span>

@@ -49,7 +49,7 @@
 <!-- One market row: avatar stack, name + ticker + tags, mono numbers, delta, sparkline. Use inside `<TableBody>`. -->
 <TableRow bind:ref data-slot="index-row" class={className} {...restProps}>
 	{#if rank !== undefined}
-		<TableCell class="w-10 pr-0 font-mono text-[13px] text-muted-foreground">{rank}</TableCell>
+		<TableCell class="w-10 pe-0 font-mono text-[13px] text-muted-foreground">{rank}</TableCell>
 	{/if}
 	<TableCell>
 		<div class="flex items-center gap-3">
@@ -81,9 +81,9 @@
 		</div>
 	</TableCell>
 	<TableCell class="font-mono text-xs text-muted-foreground">{index.owner}</TableCell>
-	<TableCell class="text-right font-mono text-[12.5px] font-semibold">{index.price}</TableCell>
+	<TableCell class="text-end font-mono text-[12.5px] font-semibold">{index.price}</TableCell>
 	<TableCell
-		class={cn("text-right font-mono text-[12.5px]", delta === "text" && (down ? "text-destructive-text" : "text-success-text"))}
+		class={cn("text-end font-mono text-[12.5px]", delta === "text" && (down ? "text-destructive-text" : "text-success-text"))}
 	>
 		{#if delta === "pill"}
 			<span
@@ -96,9 +96,9 @@
 			{index.change}
 		{/if}
 	</TableCell>
-	<TableCell class="text-right font-mono text-[12.5px]">{index.value}</TableCell>
-	<TableCell class="text-right font-mono text-[12.5px]">{index.count}</TableCell>
-	<TableCell class="text-right">
+	<TableCell class="text-end font-mono text-[12.5px]">{index.value}</TableCell>
+	<TableCell class="text-end font-mono text-[12.5px]">{index.count}</TableCell>
+	<TableCell class="text-end">
 		{#if index.spark}<Sparkline data={index.spark} tone={down ? "down" : "up"} />{/if}
 	</TableCell>
 </TableRow>

@@ -20,11 +20,11 @@
 			base: "font-normal text-info-text underline underline-offset-[3px] hover:text-info-text",
 		},
 		blockquote: {
-			base: "my-2.5 border-l-[3px] border-border py-0.5 pl-3.5 text-foreground-2 not-italic",
+			base: "my-2.5 border-s-[3px] border-border py-0.5 ps-3.5 text-foreground-2 not-italic",
 		},
-		ul: { base: "my-2.5 ml-0 list-outside pl-[22px]" },
-		ol: { base: "my-2.5 ml-0 list-outside pl-[22px]" },
-		li: { base: "py-0.5 pl-0" },
+		ul: { base: "my-2.5 ms-0 list-outside ps-[22px]" },
+		ol: { base: "my-2.5 ms-0 list-outside ps-[22px]" },
+		li: { base: "py-0.5 ps-0" },
 	};
 </script>
 

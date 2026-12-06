@@ -55,7 +55,7 @@ const computedSize = computed(() => {
     </TooltipTrigger>
     <TooltipContent :side="props.side">
       {{ props.tooltip }}
-      <span v-if="props.shortcut" class="ml-2 text-muted-foreground">{{ props.shortcut }}</span>
+      <span v-if="props.shortcut" class="ms-2 text-muted-foreground">{{ props.shortcut }}</span>
     </TooltipContent>
   </Tooltip>
   </TooltipProvider>

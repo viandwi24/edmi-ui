@@ -13,7 +13,7 @@
 <div
 	data-slot="ai-queue-item-description"
 	class={cn(
-		"ml-[22px] text-xs",
+		"ms-[22px] text-xs",
 		completed ? "text-muted-foreground-2 line-through" : "text-muted-foreground",
 		className
 	)}

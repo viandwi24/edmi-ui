@@ -42,7 +42,7 @@
 {#if !children}
 	<Card bind:ref {elevation} data-slot="feature-row" class={cn("h-14 flex-row items-center gap-4 px-5 py-0", className)} {...restProps}>
 		<span class="font-mono text-xs text-muted-foreground">{#if typeof index === "function"}{@render index()}{:else}{index}{/if}</span>
-		<span class="flex-1 text-left text-base font-medium">{#if typeof title === "function"}{@render title()}{:else}{title}{/if}</span>
+		<span class="flex-1 text-start text-base font-medium">{#if typeof title === "function"}{@render title()}{:else}{title}{/if}</span>
 		<span class="text-muted-foreground">{@render (icon ?? plus)()}</span>
 	</Card>
 {:else}
@@ -52,12 +52,12 @@
 				class="flex h-14 w-full cursor-pointer items-center gap-4 px-5 outline-none focus-visible:bg-accent"
 			>
 				<span class="font-mono text-xs text-muted-foreground">{#if typeof index === "function"}{@render index()}{:else}{index}{/if}</span>
-				<span class="flex-1 text-left text-base font-medium">{#if typeof title === "function"}{@render title()}{:else}{title}{/if}</span>
-				<span class="text-muted-foreground transition-transform group-data-[state=open]/feature-row:rotate-45">
+				<span class="flex-1 text-start text-base font-medium">{#if typeof title === "function"}{@render title()}{:else}{title}{/if}</span>
+				<span class="text-muted-foreground transition-transform group-data-[state=open]/feature-row:rotate-45 motion-reduce:transition-none">
 					{@render (icon ?? plus)()}
 				</span>
 			</Collapsible.Trigger>
-			<Collapsible.Content class="px-5 pb-4 pl-[52px] text-sm text-muted-foreground">
+			<Collapsible.Content class="px-5 pb-4 ps-[52px] text-sm text-muted-foreground">
 				{@render children()}
 			</Collapsible.Content>
 		</Collapsible.Root>

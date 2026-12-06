@@ -42,7 +42,7 @@ const buttonVariant = computed(() =>
     :elevation="elevation"
     :class="cn(
       isCard
-        ? 'h-auto min-w-44 flex-col items-start gap-1 rounded-xl px-4 py-3 text-left whitespace-normal'
+        ? 'h-auto min-w-44 flex-col items-start gap-1 rounded-xl px-4 py-3 text-start whitespace-normal'
         : 'rounded-full px-4',
       props.class,
     )"

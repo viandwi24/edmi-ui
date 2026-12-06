@@ -32,7 +32,7 @@ const handleClass = "size-2.5 rounded-full border-2 border-muted-foreground bg-c
     :elevation="props.elevation"
     :class="cn(
       'relative size-full h-auto w-60 gap-0 overflow-visible rounded-[calc(var(--radius)*1.2)] py-0',
-      'data-[selected]:border-ring data-[selected]:shadow-ring [.selected_&]:border-ring [.selected_&]:shadow-ring',
+      'data-[selected]:border-ring data-[selected]:shadow-ring [.selected_&]:border-ring [.selected_&]:shadow-ring [.vue-flow__node:focus-visible_&]:border-ring [.vue-flow__node:focus-visible_&]:shadow-ring',
       props.class,
     )"
   >

@@ -5,7 +5,7 @@ export const items: Item[] = [
 		name: "input",
 		title: "Input",
 		description:
-			"Single-line text field on the card surface with a focus halo, aria-invalid state and an elevation prop (sunken, raised, floating).",
+			"Single-line text field on the card surface with a focus ring and an aria-invalid state; the elevation prop adds sunken, raised and floating depth.",
 		type: "registry:ui",
 		categories: ["Forms"],
 		registryDependencies: ["elevation"],
@@ -21,7 +21,7 @@ export const items: Item[] = [
 		name: "label",
 		title: "Label",
 		description:
-			"Accessible label tied to a control; dims with disabled peers and Field groups.",
+			"Accessible label tied to a control with htmlFor; dims with disabled peers and Field groups.",
 		type: "registry:ui",
 		categories: ["Forms"],
 		docs: "Replaces the stock label: `shadcn add @edmi-ui/label --overwrite`.",
@@ -36,7 +36,7 @@ export const items: Item[] = [
 		name: "textarea",
 		title: "Textarea",
 		description:
-			"Multi-line text on the card surface with a focus halo, aria-invalid state and an elevation prop. Grows with content.",
+			"Multi-line text on the card surface with a focus ring and an aria-invalid state; grows with its content. The elevation prop adds sunken, raised and floating depth.",
 		type: "registry:ui",
 		categories: ["Forms"],
 		registryDependencies: ["elevation"],
@@ -52,7 +52,7 @@ export const items: Item[] = [
 		name: "native-select",
 		title: "Native Select",
 		description:
-			"The browser select with an Edmi trigger skin, for mobile and long, simple lists.",
+			"The browser select with an Edmi skin, for mobile and long, simple lists.",
 		type: "registry:ui",
 		categories: ["Forms"],
 		registryDependencies: ["elevation"],
@@ -68,7 +68,7 @@ export const items: Item[] = [
 		name: "input-otp",
 		title: "Input OTP",
 		description:
-			"One-time code entry with individual slots, caret and paste support.",
+			"One-time code entry with grouped slots, caret and paste support; paste fills all slots.",
 		type: "registry:ui",
 		categories: ["Forms"],
 		registryDependencies: ["elevation"],
@@ -132,7 +132,7 @@ export const items: Item[] = [
 		name: "combobox",
 		title: "Combobox",
 		description:
-			"Searchable select (Base UI Combobox) with an input or chips trigger, showClear and multiple selection.",
+			"Searchable select with an input or chips trigger, a clear button and multiple selection.",
 		type: "registry:ui",
 		categories: ["Forms"],
 		registryDependencies: ["button", "input-group"],

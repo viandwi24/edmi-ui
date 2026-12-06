@@ -22,6 +22,6 @@ const props = withDefaults(defineProps<{
     <slot>
       <ServerIcon class="size-4" />
     </slot>
-    <span v-if="status === 'connected'" class="absolute -top-px -right-0.5 size-1.5 rounded-full bg-success" />
+    <span v-if="status === 'connected'" class="absolute -top-px -end-0.5 size-1.5 rounded-full bg-success" />
   </span>
 </template>

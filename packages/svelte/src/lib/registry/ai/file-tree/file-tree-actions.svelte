@@ -12,7 +12,7 @@
 
 <div
 	role="group"
-	class={cn("ml-auto flex items-center gap-1", className)}
+	class={cn("ms-auto flex items-center gap-1", className)}
 	onclick={(e) => e.stopPropagation()}
 	onkeydown={(e) => e.stopPropagation()}
 	{...restProps}

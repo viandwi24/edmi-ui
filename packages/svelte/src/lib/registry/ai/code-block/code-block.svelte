@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { cn } from "$lib/utils.js";
+	import { cn, type WithElementRef } from "$lib/utils.js";
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
 	import type { BundledLanguage } from "shiki";
@@ -18,18 +18,19 @@
 	);
 
 	let {
+		ref = $bindable(null),
 		code,
 		language,
 		showLineNumbers = false,
 		class: className,
 		children,
 		...restProps
-	}: HTMLAttributes<HTMLDivElement> & {
+	}: WithElementRef<HTMLAttributes<HTMLDivElement> & {
 		code: string;
 		language: BundledLanguage;
 		showLineNumbers?: boolean;
 		children?: Snippet;
-	} = $props();
+	}, HTMLDivElement> = $props();
 
 	setCodeBlockContext({
 		get code() {
@@ -39,6 +40,7 @@
 </script>
 
 <div
+	bind:this={ref}
 	data-slot="ai-code-block"
 	data-language={language}
 	class={cn(

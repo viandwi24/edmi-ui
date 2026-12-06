@@ -10,7 +10,7 @@ const props = defineProps<{
 <template>
   <blockquote
     data-slot="ai-inline-citation-quote"
-    :class="cn('mt-2.5 border-l-2 border-border pl-2.5 text-[12.5px] text-foreground-2', props.class)"
+    :class="cn('mt-2.5 border-s-2 border-border ps-2.5 text-[12.5px] text-foreground-2', props.class)"
   >
     <slot />
   </blockquote>

@@ -2,12 +2,13 @@
 	import IconPlaceholder from "$lib/components/icon-placeholder/icon-placeholder.svelte";
 	import { Button, type ButtonProps } from "$lib/registry/ui/button/index.js";
 	import { Spinner } from "$lib/registry/ui/spinner/index.js";
-	import { cn } from "$lib/utils.js";
+	import { cn, type WithElementRef } from "$lib/utils.js";
 	import { onDestroy, onMount } from "svelte";
 
 	// Built on ui/button (DESIGN §5b): outline icon button; listening = brand fill with a solid soft ring and
 	// two pulsing outlines, processing = spinner. `elevation` is forwarded to the Button (Button props).
 	let {
+		ref = $bindable(null),
 		class: className,
 		variant = "outline",
 		size = "icon",
@@ -16,7 +17,7 @@
 		onTranscriptionChange,
 		onAudioRecorded,
 		...restProps
-	}: Omit<ButtonProps, "onclick" | "href"> & {
+	}: WithElementRef<Omit<ButtonProps, "onclick" | "href"> & {
 		onTranscriptionChange?: (text: string) => void;
 		/**
 		 * MediaRecorder fallback for browsers without the Web Speech API (Firefox): receives the recorded audio
@@ -24,7 +25,7 @@
 		 */
 		onAudioRecorded?: (audioBlob: Blob) => Promise<string>;
 		lang?: string;
-	} = $props();
+	}, HTMLDivElement> = $props();
 
 	interface SpeechRecognitionInstance extends EventTarget {
 		continuous: boolean;
@@ -177,6 +178,7 @@
 </script>
 
 <div
+	bind:this={ref}
 	data-slot="ai-speech-input"
 	data-state={stateName}
 	class="relative inline-flex items-center justify-center"
@@ -186,7 +188,7 @@
 		{#each [0, 1] as index (index)}
 			<span
 				aria-hidden="true"
-				class="pointer-events-none absolute inset-0 animate-ping rounded-md border-2 border-brand"
+				class="pointer-events-none absolute inset-0 animate-ping rounded-md border-2 border-brand motion-reduce:animate-none"
 				style="animation-delay: {index * 0.5}s; animation-duration: 2s;"
 			></span>
 		{/each}

@@ -1,3 +1,5 @@
+"use client";
+
 import { cn } from "cn";
 import * as React from "react";
 import type { TooltipValueType } from "recharts";
@@ -234,7 +236,7 @@ function ChartTooltipContent({
 															indicator === "dot",
 														"min-h-3.5 w-1 self-stretch rounded-[2px] bg-(--color-bg)":
 															indicator === "line",
-														"min-h-3.5 w-0 self-stretch border-l-2 border-dashed border-(--color-bg)":
+														"min-h-3.5 w-0 self-stretch border-s-2 border-dashed border-(--color-bg)":
 															indicator === "dashed",
 													})}
 													style={
@@ -249,7 +251,7 @@ function ChartTooltipContent({
 											{itemConfig?.label ?? item.name}
 										</span>
 										{item.value != null && (
-											<span className="ml-3 whitespace-nowrap font-semibold text-foreground tabular-nums">
+											<span className="ms-3 whitespace-nowrap font-semibold text-foreground tabular-nums">
 												{typeof item.value === "number"
 													? item.value.toLocaleString()
 													: String(item.value)}
@@ -343,7 +345,7 @@ function ChartStatWell({
 			data-active={active ? "" : undefined}
 			aria-pressed={active}
 			className={cn(
-				"flex min-w-36 flex-col justify-center gap-0.5 border-border border-l px-6 py-4 text-left text-muted-foreground text-xs outline-none first:border-l-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&_b]:font-semibold [&_b]:text-[26px] [&_b]:text-foreground [&_b]:leading-[1.1] [&_b]:tracking-[-0.6px]",
+				"flex min-w-36 flex-col justify-center gap-0.5 border-border border-s px-6 py-4 text-start text-muted-foreground text-xs outline-none first:border-s-0 focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring [&_b]:font-semibold [&_b]:text-[26px] [&_b]:text-foreground [&_b]:leading-[1.1] [&_b]:tracking-[-0.6px]",
 				active && "bg-sk-bg shadow-sunken",
 				className,
 			)}

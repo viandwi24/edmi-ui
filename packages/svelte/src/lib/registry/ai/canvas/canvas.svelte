@@ -30,6 +30,11 @@
 <!-- Workflow surface: dotted --input dots on --background, pan on scroll, selection on drag, fit view on load. -->
 <SvelteFlow
 	data-slot="ai-canvas"
+	role="application"
+	aria-label="Workflow canvas"
+	disableKeyboardA11y={false}
+	edgesFocusable
+	nodesFocusable
 	bind:nodes
 	bind:edges
 	class={cn("bg-background", className)}

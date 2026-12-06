@@ -40,7 +40,7 @@ export function DataTableViewOptions<TData extends RowData>({
 						variant="outline"
 						size="sm"
 						elevation={elevation}
-						className="ml-auto"
+						className="ms-auto"
 					/>
 				}
 			>

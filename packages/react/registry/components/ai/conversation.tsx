@@ -216,7 +216,7 @@ export const ConversationDownload = ({
 		<Button
 			data-slot="ai-conversation-download"
 			aria-label="Download conversation"
-			className={cn("absolute top-4 right-4 rounded-full", className)}
+			className={cn("absolute top-4 end-4 rounded-full", className)}
 			onClick={handleDownload}
 			size="icon"
 			type="button"

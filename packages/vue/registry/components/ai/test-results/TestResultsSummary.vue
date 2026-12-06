@@ -12,7 +12,7 @@ const context = useTestResultsContext()
 </script>
 
 <template>
-  <div v-if="context.summary" :class="cn('flex items-center gap-2.5', props.class)">
+  <div v-if="context.summary" role="status" aria-live="polite" aria-atomic="true" :class="cn('flex items-center gap-2.5', props.class)">
     <slot>
       <span class="font-semibold">Tests</span>
       <Badge class="h-5" variant="success">

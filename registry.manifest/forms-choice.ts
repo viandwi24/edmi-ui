@@ -5,7 +5,7 @@ export const items: Item[] = [
 		name: "checkbox",
 		title: "Checkbox",
 		description:
-			"Toggle one option on or off. The elevation prop raises the checked box.",
+			"Toggle one option on or off; checked state is a solid primary fill, with an indeterminate state for partial selections. The elevation prop raises the checked box.",
 		type: "registry:ui",
 		categories: ["Forms"],
 		registryDependencies: ["elevation"],
@@ -52,7 +52,7 @@ export const items: Item[] = [
 		name: "slider",
 		title: "Slider",
 		description:
-			"Pick a value or range by dragging. Array value: 1 single, 2 range, 3+ multiple thumbs.",
+			"Pick a value or a range by dragging. Array value: 1 = single, 2 = range, 3+ = multiple thumbs.",
 		type: "registry:ui",
 		categories: ["Forms"],
 		registryDependencies: ["elevation"],
@@ -68,7 +68,7 @@ export const items: Item[] = [
 		name: "calendar",
 		title: "Calendar",
 		description:
-			"Month grid for picking a date or range (react-day-picker). Elevation sits on the calendar shell; the selected day rises with it.",
+			"Month grid for picking a date or a range. Today is tinted; the selected day is a primary fill. Elevation sits on the calendar shell and the selected day rises with it.",
 		type: "registry:ui",
 		categories: ["Forms"],
 		registryDependencies: ["button", "elevation"],
@@ -84,7 +84,7 @@ export const items: Item[] = [
 		name: "date-picker",
 		title: "Date Picker",
 		description:
-			"Popover + outline Button + Calendar. DatePicker for a single date, DateRangePicker with optional presets.",
+			"A button that opens a calendar in a popover: DatePicker for one date, DateRangePicker with optional presets.",
 		type: "registry:block",
 		categories: ["Forms"],
 		registryDependencies: ["button", "calendar", "popover", "elevation"],

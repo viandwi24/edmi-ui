@@ -15,6 +15,6 @@
 		hugeicons="ArrowDown01Icon"
 		phosphor="CaretDownIcon"
 		remixicon="RiArrowDownSLine"
-		class={cn("size-3.5 text-muted-foreground transition-transform", stack.open ? "rotate-180" : "rotate-0")}
+		class={cn("size-3.5 text-muted-foreground transition-transform motion-reduce:transition-none", stack.open ? "rotate-180" : "rotate-0")}
 	/>
 </div>

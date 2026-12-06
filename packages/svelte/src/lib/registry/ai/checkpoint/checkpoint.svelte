@@ -1,22 +1,24 @@
 <script lang="ts">
-	import { cn } from "$lib/utils.js";
+	import { cn, type WithElementRef } from "$lib/utils.js";
 	import { Separator } from "$lib/registry/ui/separator/index.js";
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
 
 	let {
+		ref = $bindable(null),
 		class: className,
 		time,
 		children,
 		...restProps
-	}: Omit<HTMLAttributes<HTMLDivElement>, "children"> & {
+	}: WithElementRef<Omit<HTMLAttributes<HTMLDivElement>, "children"> & {
 		/** ✦ Mono timestamp (or any label) after the line. */
 		time?: string | Snippet;
 		children?: Snippet;
-	} = $props();
+	}, HTMLDivElement> = $props();
 </script>
 
 <div
+	bind:this={ref}
 	data-slot="ai-checkpoint"
 	class={cn("flex items-center gap-2.5 overflow-hidden text-muted-foreground", className)}
 	{...restProps}

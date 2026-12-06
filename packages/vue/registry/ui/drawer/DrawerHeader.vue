@@ -10,7 +10,7 @@ const props = defineProps<{
 <template>
   <div
     data-slot="drawer-header"
-    :class="cn('flex flex-col gap-1 text-center group-data-[swipe-direction=left]/drawer-content:text-left group-data-[swipe-direction=right]/drawer-content:text-left', props.class)"
+    :class="cn('flex flex-col gap-1 text-center group-data-[swipe-direction=left]/drawer-content:text-start group-data-[swipe-direction=right]/drawer-content:text-start', props.class)"
   >
     <slot />
   </div>

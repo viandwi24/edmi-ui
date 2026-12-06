@@ -137,7 +137,7 @@ export const entries: Record<string, FrameworkEntry> = {
 			{ path: "src/lib/registry/ui/menubar/menubar.svelte" },
 			{ path: "src/lib/registry/ui/menubar/index.ts" },
 		],
-		registryDependencies: [],
+		registryDependencies: ["elevation"],
 	},
 	"navigation-menu": {
 		files: [

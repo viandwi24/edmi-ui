@@ -57,10 +57,10 @@ const mark = computed(() => controlLevel(props.elevation))
         v-for="(l, i) in links"
         :key="l.href"
         :href="l.href"
-        :class="cn('hover:text-muted-foreground', i === 0 ? 'ml-7' : 'ml-[18px]')"
+        :class="cn('hover:text-muted-foreground', i === 0 ? 'ms-7' : 'ms-[18px]')"
       >{{ l.label }}</a>
     </nav>
-    <div v-if="$slots.action" class="ml-4 flex shrink-0 items-center">
+    <div v-if="$slots.action" class="ms-4 flex shrink-0 items-center">
       <slot name="action" />
     </div>
   </header>

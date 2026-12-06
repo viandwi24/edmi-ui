@@ -26,7 +26,7 @@
 	};
 </script>
 
-<Badge data-slot="ai-tool-status" shape="pill" class="gap-1" variant={variants[state]}>
+<Badge data-slot="ai-tool-status" role="status" shape="pill" class="gap-1" variant={variants[state]}>
 	{#if state === "approval-requested"}
 		<IconPlaceholder
 			lucide="ShieldIcon"
@@ -50,7 +50,7 @@
 			hugeicons="Clock01Icon"
 			phosphor="ClockIcon"
 			remixicon="RiTimeLine"
-			class="animate-pulse"
+			class="animate-pulse motion-reduce:animate-none"
 		/>
 	{:else if state === "input-streaming"}
 		<IconPlaceholder

@@ -1,16 +1,17 @@
 <script lang="ts">
-	import { cn } from "$lib/utils.js";
+	import { cn, type WithElementRef } from "$lib/utils.js";
 	import { onMount } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
 
 	// Card shell (`--card`, 1px border) around the media-chrome controller; the controls are children.
 	// Built on ui/button for the buttons; media-chrome ranges are themed through its CSS variables.
 	let {
+		ref = $bindable(null),
 		class: className,
 		style,
 		children,
 		...restProps
-	}: HTMLAttributes<HTMLElement> = $props();
+	}: WithElementRef<HTMLAttributes<HTMLElement>, HTMLElement> = $props();
 
 	// Registers the <media-*> custom elements in the browser only (SSR-safe).
 	onMount(() => {
@@ -22,6 +23,7 @@
 </script>
 
 <media-controller
+	bind:this={ref}
 	audio
 	data-slot="ai-audio-player"
 	class={cn(

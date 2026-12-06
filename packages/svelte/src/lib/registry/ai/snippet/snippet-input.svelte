@@ -15,6 +15,7 @@
 
 <InputGroup.Input
 	bind:ref
+	aria-label="Code snippet"
 	class={cn("font-mono text-xs text-ellipsis text-foreground", className)}
 	readonly
 	value={snippet.code}

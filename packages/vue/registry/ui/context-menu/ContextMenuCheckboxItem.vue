@@ -29,11 +29,11 @@ function keepOpen(event: Event) {
     v-bind="forwarded"
     @select="keepOpen"
     :class="cn(
-      `relative flex h-8 cursor-default items-center gap-2.5 rounded-[7px] px-2 text-[13.5px] outline-none select-none data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground data-[inset]:pl-8 data-[disabled]:pointer-events-none data-[disabled]:opacity-45 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[15px] [&_svg:not([class*='text-'])]:text-muted-foreground pl-8`,
+      `relative flex h-8 cursor-default items-center gap-2.5 rounded-[7px] px-2 text-[13.5px] outline-none select-none data-[highlighted]:bg-accent data-[highlighted]:text-accent-foreground data-[inset]:ps-8 data-[disabled]:pointer-events-none data-[disabled]:opacity-45 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-[15px] [&_svg:not([class*='text-'])]:text-muted-foreground ps-8`,
       props.class,
     )"
   >
-    <span class="pointer-events-none absolute left-1.5 flex size-4 items-center justify-center">
+    <span class="pointer-events-none absolute start-1.5 flex size-4 items-center justify-center">
       <ContextMenuItemIndicator>
         <slot name="indicator-icon">
           <Check />

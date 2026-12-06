@@ -35,9 +35,11 @@
 <Card
 	bind:ref
 	data-slot="kanban-item"
+	role="listitem"
+	tabindex={0}
 	elevation={elevation !== "auto" ? elevation : ctx?.elevation}
 	data-disabled={disabled ? "" : undefined}
-	class={cn("flex-row items-center gap-2.5 px-3 py-2.5 data-[disabled]:opacity-60", className)}
+	class={cn("flex-row items-center gap-2.5 px-3 py-2.5 outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring data-[disabled]:opacity-60", className)}
 	{...restProps}
 >
 	{#if icon}

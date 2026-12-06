@@ -18,4 +18,4 @@ export function useFileTreeContext() {
 
 // One row: 28px, 13px sans, selected = --accent fill + weight 500 (board AI 05).
 export const FILE_TREE_ROW =
-	"flex h-7 w-full items-center gap-[7px] rounded-md px-2 text-left text-[13px] whitespace-nowrap transition-colors hover:bg-muted data-[selected]:bg-accent data-[selected]:font-medium";
+	"flex h-7 w-full items-center gap-[7px] rounded-md px-2 text-start text-[13px] whitespace-nowrap transition-colors hover:bg-muted data-[selected]:bg-accent data-[selected]:font-medium";

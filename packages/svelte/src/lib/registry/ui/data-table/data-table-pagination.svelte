@@ -39,7 +39,7 @@
 				value={`${pagination.pageSize}`}
 				onValueChange={(value) => table.setPageSize(Number(value))}
 			>
-				<Select.Trigger size="sm" {elevation} class="w-[72px]">
+				<Select.Trigger size="sm" {elevation} class="w-[72px]" aria-label="Rows per page">
 					{pagination.pageSize}
 				</Select.Trigger>
 				<Select.Content side="top">
@@ -68,6 +68,7 @@
 					hugeicons="ArrowLeftDoubleIcon"
 					phosphor="CaretDoubleLeftIcon"
 					remixicon="RiSkipLeftLine"
+				class="rtl:rotate-180"
 				/>
 			</Button>
 			<Button
@@ -84,6 +85,7 @@
 					hugeicons="ArrowLeft01Icon"
 					phosphor="CaretLeftIcon"
 					remixicon="RiArrowLeftSLine"
+				class="rtl:rotate-180"
 				/>
 			</Button>
 			<Button
@@ -100,6 +102,7 @@
 					hugeicons="ArrowRight01Icon"
 					phosphor="CaretRightIcon"
 					remixicon="RiArrowRightSLine"
+				class="rtl:rotate-180"
 				/>
 			</Button>
 			<Button
@@ -117,6 +120,7 @@
 					hugeicons="ArrowRightDoubleIcon"
 					phosphor="CaretDoubleRightIcon"
 					remixicon="RiSkipRightLine"
+				class="rtl:rotate-180"
 				/>
 			</Button>
 		</div>

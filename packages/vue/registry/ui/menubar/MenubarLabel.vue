@@ -14,7 +14,7 @@ const delegatedProps = reactiveOmit(props, "class", "inset")
     :data-inset="inset ? '' : undefined"
     v-bind="delegatedProps"
     :class="cn(
-      `px-2 pt-1.5 pb-1 text-xs font-semibold text-muted-foreground data-[inset]:pl-8`, props.class)"
+      `px-2 pt-1.5 pb-1 text-xs font-semibold text-muted-foreground data-[inset]:ps-8`, props.class)"
   >
     <slot />
   </MenubarLabel>

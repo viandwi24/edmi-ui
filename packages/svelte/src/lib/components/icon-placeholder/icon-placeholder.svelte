@@ -51,7 +51,7 @@
 </script>
 
 {#if Icon}
-	<Icon {...restProps} />
+	<Icon aria-hidden="true" {...restProps} />
 {:else}
 	<svg viewBox="0 0 256 256" width="1em" height="1em" aria-hidden="true" {...restProps}></svg>
 {/if}

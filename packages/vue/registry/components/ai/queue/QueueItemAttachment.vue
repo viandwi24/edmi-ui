@@ -8,7 +8,7 @@ const props = defineProps<{
 </script>
 
 <template>
-  <div data-slot="ai-queue-item-attachment" :class="cn('mt-1 ml-[22px] flex flex-wrap gap-2', props.class)">
+  <div data-slot="ai-queue-item-attachment" :class="cn('mt-1 ms-[22px] flex flex-wrap gap-2', props.class)">
     <slot />
   </div>
 </template>

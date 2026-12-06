@@ -5,6 +5,7 @@
 	import type { ComponentProps } from "svelte";
 
 	let {
+		ref = $bindable(null),
 		class: className,
 		elevation = "auto",
 		open = $bindable(false),
@@ -28,6 +29,7 @@
 </script>
 
 <Collapsible
+	bind:ref
 	bind:open
 	data-slot="ai-tool"
 	class={cn(

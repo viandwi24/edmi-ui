@@ -1,3 +1,5 @@
+"use client";
+
 import { cn } from "cn";
 import { endOfMonth, format, startOfMonth, subDays } from "date-fns";
 import * as React from "react";
@@ -41,11 +43,12 @@ function DatePicker({
 			<PopoverTrigger
 				render={
 					<Button
+						data-slot="date-picker"
 						variant="outline"
 						elevation={elevation}
 						data-empty={!date}
 						className={cn(
-							"w-[240px] justify-start text-left font-normal data-[empty=true]:text-muted-foreground",
+							"w-[240px] justify-start text-start font-normal data-[empty=true]:text-muted-foreground",
 							className,
 						)}
 						{...props}
@@ -138,11 +141,12 @@ function DateRangePicker({
 			<PopoverTrigger
 				render={
 					<Button
+						data-slot="date-range-picker"
 						variant="outline"
 						elevation={elevation}
 						data-empty={!range?.from}
 						className={cn(
-							"w-[260px] justify-start text-left font-normal data-[empty=true]:text-muted-foreground",
+							"w-[260px] justify-start text-start font-normal data-[empty=true]:text-muted-foreground",
 							className,
 						)}
 						{...props}
@@ -160,7 +164,7 @@ function DateRangePicker({
 			</PopoverTrigger>
 			<PopoverContent className="w-auto flex-row gap-0 p-0" align="start">
 				{list.length > 0 && (
-					<div className="flex w-36 flex-col gap-0.5 border-r border-border p-1.5">
+					<div className="flex w-36 flex-col gap-0.5 border-e border-border p-1.5">
 						{list.map((preset) => (
 							<Button
 								key={preset.label}

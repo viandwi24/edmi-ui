@@ -92,7 +92,7 @@ const TokenSpan = ({ token }: { token: ThemedToken }) => (
 // Line numbers use CSS counters: 38px gutter, number right-aligned 14px from the code (board AI 05).
 const LINE_NUMBER_CLASSES = cn(
 	"block",
-	"before:inline-block before:w-[38px] before:pr-3.5 before:text-right",
+	"before:inline-block before:w-[38px] before:pe-3.5 before:text-end",
 	"before:content-[counter(line)] before:[counter-increment:line]",
 	"before:font-mono before:text-muted-foreground-2 before:select-none",
 );
@@ -242,7 +242,7 @@ const CodeBlockBody = memo(
 			<pre
 				className={cn(
 					"m-0 py-2.5 font-mono text-[12.5px] leading-[1.7]",
-					showLineNumbers ? "pr-4" : "px-4",
+					showLineNumbers ? "pe-4" : "px-4",
 					className,
 				)}
 			>
@@ -303,7 +303,7 @@ export const CodeBlockHeader = ({
 	<div
 		data-slot="ai-code-block-header"
 		className={cn(
-			"flex h-[38px] items-center justify-between gap-2 border-b border-border bg-muted pr-1.5 pl-3 text-[12.5px] text-muted-foreground",
+			"flex h-[38px] items-center justify-between gap-2 border-b border-border bg-muted pe-1.5 ps-3 text-[12.5px] text-muted-foreground",
 			className,
 		)}
 		{...props}
@@ -465,6 +465,7 @@ export const CodeBlockCopyButton = ({
 
 	return (
 		<Button
+			data-slot="ai-code-block-copy"
 			aria-label="Copy code"
 			className={cn("shrink-0", className)}
 			onClick={copyToClipboard}
@@ -515,6 +516,7 @@ export const CodeBlockLanguageSelectorTrigger = ({
 			className,
 		)}
 		size="sm"
+		aria-label="Select language"
 		{...props}
 	/>
 );

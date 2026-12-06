@@ -1,7 +1,10 @@
 import { isClient } from "@vueuse/core";
-import { useId } from "reka-ui";
 import { h, render } from "vue";
 import type { ChartConfig } from ".";
+
+// Cache-key namespace per call. NOT Vue's useId(): this runs on the client only, and consuming an id there
+// shifts every later useId() (chart ids) away from the server render, causing hydration mismatches.
+let nextCacheId = 0;
 
 // Simple cache using a Map to store serialized object keys
 const cache = new Map<string, string>();
@@ -29,8 +32,7 @@ export function componentToString<P>(
 ) {
 	if (!isClient) return;
 
-	// This function will be called once during mount lifecycle
-	const id = useId();
+	const id = `ct-${nextCacheId++}`;
 
 	// https://unovis.dev/docs/auxiliary/Crosshair#component-props
 	return (_data: Record<string, unknown>, x: number | Date) => {

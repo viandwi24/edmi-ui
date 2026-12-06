@@ -19,7 +19,7 @@ const props = withDefaults(defineProps<{
   <span data-slot="ai-queue-section-label" :class="cn('flex items-center gap-2', props.class)">
     <ChevronDownIcon
       v-if="props.chevron"
-      class="size-4 text-muted-foreground transition-transform group-data-[state=open]/queue-trigger:rotate-180"
+      class="size-4 text-muted-foreground transition-transform group-data-[state=open]/queue-trigger:rotate-180 motion-reduce:transition-none"
     />
     <slot name="icon" />
     <span>{{ label }}</span>

@@ -45,7 +45,28 @@ export const items: Item[] = [
 			"tooltip",
 			"elevation",
 		],
-		react: aiReact("prompt-input", ["ai", "cn", "nanoid"]),
+		// Multi-file item: installs to components/ai/prompt-input/ (index.tsx keeps the
+		// `components/ai/prompt-input` import path working).
+		react: {
+			files: [
+				"index",
+				"actions",
+				"command",
+				"context",
+				"layout",
+				"provider",
+				"root",
+				"select",
+				"submit",
+				"textarea",
+				"toolbar",
+			]
+				.map((f) => ({
+					path: `registry/components/ai/prompt-input/${f}.tsx`,
+				}))
+				.concat([{ path: "registry/components/ai/prompt-input/helpers.ts" }]),
+			dependencies: ["ai", "cn", "nanoid"],
+		},
 	}),
 	aiItem({
 		name: "suggestion",
@@ -53,7 +74,7 @@ export const items: Item[] = [
 		description:
 			"Suggested prompts as pills in a scrollable row, with a card variant for the home state.",
 		category: C.chat,
-		deps: ["button", "scroll-area", "elevation"],
+		deps: ["button", "scroll-area"],
 		react: aiReact("suggestion", ["cn"]),
 	}),
 	aiItem({

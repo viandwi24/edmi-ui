@@ -9,7 +9,7 @@
 </script>
 
 {#if terminal.isStreaming}
-	<div data-slot="ai-terminal-status" class={cn("ml-1.5 flex items-center gap-1.5", className)}>
+	<div data-slot="ai-terminal-status" role="status" class={cn("ms-1.5 flex items-center gap-1.5", className)}>
 		{#if children}
 			{@render children()}
 		{:else}

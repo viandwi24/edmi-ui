@@ -52,6 +52,8 @@ export const entries: Record<string, FrameworkEntry> = {
 			{
 				path: "src/lib/registry/ui/message-scroller/use-message-scroller.svelte.ts",
 			},
+			{ path: "src/lib/registry/ui/message-scroller/scroll-math.ts" },
+			{ path: "src/lib/registry/ui/message-scroller/scroll-types.ts" },
 			{ path: "src/lib/registry/ui/message-scroller/index.ts" },
 		],
 	},

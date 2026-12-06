@@ -38,9 +38,9 @@ function levelClass(level: LogLevel) {
     :open="context.consoleOpen.value"
     @update:open="context.setConsoleOpen"
   >
-    <CollapsibleTrigger class="group/ai-console flex w-full items-center justify-between px-3 pt-2 pb-1 text-left font-mono text-[11px] font-medium tracking-[0.8px] text-muted-foreground uppercase outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">
+    <CollapsibleTrigger class="group/ai-console flex w-full items-center justify-between px-3 pt-2 pb-1 text-start font-mono text-[11px] font-medium tracking-[0.8px] text-muted-foreground uppercase outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">
       Console
-      <ChevronDownIcon class="size-3.5 transition-transform duration-200 group-data-[state=open]/ai-console:rotate-180" />
+      <ChevronDownIcon class="size-3.5 transition-transform duration-200 group-data-[state=open]/ai-console:rotate-180 motion-reduce:transition-none" />
     </CollapsibleTrigger>
     <CollapsibleContent class="overflow-hidden">
       <div class="max-h-48 overflow-y-auto px-3 pb-2">

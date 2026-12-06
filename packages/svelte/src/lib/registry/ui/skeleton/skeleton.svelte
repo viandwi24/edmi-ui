@@ -14,7 +14,7 @@
 	bind:this={ref}
 	data-slot="skeleton"
 	class={cn(
-		"animate-pulse rounded-[7px] bg-accent",
+		"animate-pulse rounded-[7px] bg-accent motion-reduce:animate-none",
 		className
 	)}
 	{...restProps}

@@ -28,12 +28,14 @@
 		class: className,
 		label = "Amount",
 		currency,
-		amount = $bindable(""),
+		defaultAmount = "",
+		amount = $bindable(defaultAmount),
 		onAmountChange,
 		onMax,
 		rows = [],
 		tabs,
-		tab = $bindable(),
+		defaultTab,
+		tab = $bindable(defaultTab),
 		onTabChange,
 		quickAmounts,
 		footnote,
@@ -50,6 +52,8 @@
 		currency?: string;
 		/** Two-way bindable (`bind:amount`). */
 		amount?: string;
+		/** Initial amount when `amount` is not bound. */
+		defaultAmount?: string;
 		onAmountChange?: (value: string) => void;
 		onMax?: () => void;
 		/** Summary rows (estimated shares, fee, …). Values render mono. */
@@ -58,6 +62,8 @@
 		tabs?: JoinPanelTab[];
 		/** ✦ Two-way bindable tab value (`bind:tab`); defaults to the first tab. */
 		tab?: string;
+		/** ✦ Initial tab when `tab` is not bound. */
+		defaultTab?: string;
 		onTabChange?: (value: string) => void;
 		/** ✦ Chips under the amount field, e.g. `[{ label: "$10", value: "10" }, { label: "Max" }]`. */
 		quickAmounts?: JoinPanelQuickAmount[];
@@ -86,7 +92,7 @@
 	{#if tabs?.length}
 		<div class="mb-5 px-(--card-spacing)">
 			<Tabs
-				value={tab ?? tabs[0].value}
+				value={tab ?? tabs[0]?.value}
 				onValueChange={(v) => {
 					tab = v;
 					onTabChange?.(v);

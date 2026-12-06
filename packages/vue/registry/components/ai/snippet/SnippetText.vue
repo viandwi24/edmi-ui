@@ -9,7 +9,7 @@ const props = defineProps<{
 </script>
 
 <template>
-  <InputGroupText :class="cn('pl-2 font-mono text-xs font-normal', props.class)">
+  <InputGroupText :class="cn('ps-2 font-mono text-xs font-normal', props.class)">
     <slot />
   </InputGroupText>
 </template>

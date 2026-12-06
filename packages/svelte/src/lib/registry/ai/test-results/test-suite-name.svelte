@@ -21,7 +21,7 @@
 <Collapsible.Trigger
 	data-slot="ai-test-suite-name"
 	class={cn(
-		"group/ai-test-suite flex w-full items-center gap-2 py-1.5 text-left outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+		"group/ai-test-suite flex w-full items-center gap-2 py-1.5 text-start outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
 		className
 	)}
 >
@@ -31,7 +31,7 @@
 		hugeicons="ArrowDown01Icon"
 		phosphor="CaretDownIcon"
 		remixicon="RiArrowDownSLine"
-		class="size-3.5 shrink-0 text-muted-foreground transition-transform group-data-[state=open]/ai-test-suite:rotate-180"
+		class="size-3.5 shrink-0 text-muted-foreground transition-transform group-data-[state=open]/ai-test-suite:rotate-180 motion-reduce:transition-none"
 	/>
 	<span class="font-mono text-[12.5px]">
 		{#if children}{@render children()}{:else}{suite.name}{/if}

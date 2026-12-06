@@ -15,7 +15,7 @@ const props = defineProps<{
     variant="ghost"
     size="icon-xs"
     :class="cn(
-      'text-muted-foreground opacity-0 transition-opacity group-focus-within/queue-item:opacity-100 group-hover/queue-item:opacity-100 hover:text-foreground focus-visible:opacity-100',
+      'text-muted-foreground opacity-0 transition-opacity group-focus-within/queue-item:opacity-100 group-hover/queue-item:opacity-100 hover:text-foreground focus-visible:opacity-100 motion-reduce:transition-none',
       props.class,
     )"
   >

@@ -14,13 +14,13 @@ const currentDevice = computed(() => devices.value.find((d) => d.deviceId === va
 <template>
   <span
     v-if="!currentDevice"
-    :class="cn('flex-1 truncate text-left text-muted-foreground', props.class)"
+    :class="cn('flex-1 truncate text-start text-muted-foreground', props.class)"
   >
     Select microphone...
   </span>
   <MicSelectorLabel
     v-else
-    :class="cn('flex-1 truncate text-left', props.class)"
+    :class="cn('flex-1 truncate text-start', props.class)"
     :device="currentDevice"
     :show-id="false"
   />

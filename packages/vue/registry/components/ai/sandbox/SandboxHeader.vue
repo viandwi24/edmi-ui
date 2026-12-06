@@ -17,13 +17,13 @@ const props = defineProps<{
   <CollapsibleTrigger
     data-slot="ai-sandbox-header"
     :class="cn(
-      'group/ai-sandbox-trigger flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring',
+      'group/ai-sandbox-trigger flex w-full items-center gap-2.5 px-3.5 py-2.5 text-start outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring',
       props.class,
     )"
   >
     <Terminal class="size-[15px] shrink-0 text-muted-foreground" />
     <span class="font-mono text-[12.5px]">{{ props.title }}</span>
     <SandboxStatusBadge :state="props.state" />
-    <ChevronDownIcon class="ml-auto size-3.5 shrink-0 text-muted-foreground transition-transform group-data-[state=open]/ai-sandbox-trigger:rotate-180" />
+    <ChevronDownIcon class="ms-auto size-3.5 shrink-0 text-muted-foreground transition-transform group-data-[state=open]/ai-sandbox-trigger:rotate-180 motion-reduce:transition-none" />
   </CollapsibleTrigger>
 </template>

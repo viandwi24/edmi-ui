@@ -80,7 +80,7 @@ const statusIcons: Record<TestStatus, ReactNode> = {
 	running: (
 		<svg
 			aria-hidden="true"
-			className="size-3.5 animate-spin"
+			className="size-3.5 animate-spin motion-reduce:animate-none"
 			fill="none"
 			viewBox="0 0 24 24"
 		>
@@ -172,7 +172,13 @@ export const TestResultsSummary = ({
 	}
 
 	return (
-		<div className={cn("flex items-center gap-2.5", className)} {...props}>
+		<div
+			aria-atomic="true"
+			aria-live="polite"
+			className={cn("flex items-center gap-2.5", className)}
+			role="status"
+			{...props}
+		>
 			{children ?? (
 				<>
 					<span className="font-semibold">Tests</span>
@@ -357,7 +363,7 @@ export const TestSuiteName = ({
 		<CollapsibleTrigger
 			data-slot="ai-test-suite-name"
 			className={cn(
-				"group/ai-test-suite flex w-full items-center gap-2 py-1.5 text-left outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+				"group/ai-test-suite flex w-full items-center gap-2 py-1.5 text-start outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
 				className,
 			)}
 			{...props}
@@ -368,7 +374,7 @@ export const TestSuiteName = ({
 				hugeicons="ArrowDown01Icon"
 				phosphor="CaretDownIcon"
 				remixicon="RiArrowDownSLine"
-				className="size-3.5 shrink-0 text-muted-foreground transition-transform group-data-[panel-open]/ai-test-suite:rotate-180"
+				className="size-3.5 shrink-0 text-muted-foreground transition-transform group-data-[panel-open]/ai-test-suite:rotate-180 motion-reduce:transition-none"
 			/>
 			<span className="font-mono text-[12.5px]">{children ?? name}</span>
 			<Badge
@@ -396,7 +402,7 @@ export const TestSuiteStats = ({
 	...props
 }: TestSuiteStatsProps) => (
 	<div
-		className={cn("ml-auto flex items-center gap-2 text-xs", className)}
+		className={cn("ms-auto flex items-center gap-2 text-xs", className)}
 		{...props}
 	>
 		{children ?? (
@@ -470,7 +476,7 @@ export const TestDuration = ({
 	return (
 		<span
 			className={cn(
-				"ml-auto font-mono text-xs text-muted-foreground",
+				"ms-auto font-mono text-xs text-muted-foreground",
 				className,
 			)}
 			{...props}
@@ -551,7 +557,7 @@ export const TestError = ({
 	<div
 		data-slot="ai-test-error"
 		className={cn(
-			"mt-1 mb-1.5 ml-[22px] basis-full rounded-md bg-destructive-soft px-3 py-2.5 font-mono text-xs leading-[1.6] text-destructive-text",
+			"mt-1 mb-1.5 ms-[22px] basis-full rounded-md bg-destructive-soft px-3 py-2.5 font-mono text-xs leading-[1.6] text-destructive-text",
 			className,
 		)}
 		{...props}

@@ -312,6 +312,7 @@ export const MessageBranchPrevious = ({
 					hugeicons="ArrowLeft01Icon"
 					phosphor="CaretLeftIcon"
 					remixicon="RiArrowLeftSLine"
+					className="rtl:rotate-180"
 				/>
 			)}
 		</Button>
@@ -343,6 +344,7 @@ export const MessageBranchNext = ({
 					hugeicons="ArrowRight01Icon"
 					phosphor="CaretRightIcon"
 					remixicon="RiArrowRightSLine"
+					className="rtl:rotate-180"
 				/>
 			)}
 		</Button>
@@ -387,13 +389,14 @@ const responseTypography = [
 	"[&_[data-streamdown=strong]]:font-semibold",
 	"[&_[data-streamdown=inline-code]]:rounded-md [&_[data-streamdown=inline-code]]:border [&_[data-streamdown=inline-code]]:border-border [&_[data-streamdown=inline-code]]:bg-muted [&_[data-streamdown=inline-code]]:px-1.5 [&_[data-streamdown=inline-code]]:py-px [&_[data-streamdown=inline-code]]:font-mono [&_[data-streamdown=inline-code]]:text-[12.5px] [&_[data-streamdown=inline-code]]:font-normal [&_[data-streamdown=inline-code]]:text-destructive-text",
 	"[&_[data-streamdown=link]]:font-normal [&_[data-streamdown=link]]:text-info-text [&_[data-streamdown=link]]:underline [&_[data-streamdown=link]]:underline-offset-[3px]",
-	"[&_[data-streamdown=blockquote]]:my-2.5 [&_[data-streamdown=blockquote]]:border-l-[3px] [&_[data-streamdown=blockquote]]:border-border [&_[data-streamdown=blockquote]]:py-0.5 [&_[data-streamdown=blockquote]]:pl-3.5 [&_[data-streamdown=blockquote]]:text-foreground-2 [&_[data-streamdown=blockquote]]:not-italic",
-	"[&_[data-streamdown=unordered-list]]:my-2.5 [&_[data-streamdown=unordered-list]]:list-outside [&_[data-streamdown=unordered-list]]:pl-[22px] [&_[data-streamdown=ordered-list]]:my-2.5 [&_[data-streamdown=ordered-list]]:list-outside [&_[data-streamdown=ordered-list]]:pl-[22px] [&_[data-streamdown=list-item]]:py-0.5 [&_[data-streamdown=list-item]]:pl-0",
+	"[&_[data-streamdown=blockquote]]:my-2.5 [&_[data-streamdown=blockquote]]:border-s-[3px] [&_[data-streamdown=blockquote]]:border-border [&_[data-streamdown=blockquote]]:py-0.5 [&_[data-streamdown=blockquote]]:ps-3.5 [&_[data-streamdown=blockquote]]:text-foreground-2 [&_[data-streamdown=blockquote]]:not-italic",
+	"[&_[data-streamdown=unordered-list]]:my-2.5 [&_[data-streamdown=unordered-list]]:list-outside [&_[data-streamdown=unordered-list]]:ps-[22px] [&_[data-streamdown=ordered-list]]:my-2.5 [&_[data-streamdown=ordered-list]]:list-outside [&_[data-streamdown=ordered-list]]:ps-[22px] [&_[data-streamdown=list-item]]:py-0.5 [&_[data-streamdown=list-item]]:ps-0",
 ].join(" ");
 
 export const MessageResponse = memo(
 	({ className, ...props }: MessageResponseProps) => (
 		<Streamdown
+			data-slot="ai-message-response"
 			className={cn("size-full", responseTypography, className)}
 			plugins={streamdownPlugins}
 			{...props}

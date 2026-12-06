@@ -17,7 +17,7 @@
 	} = $props();
 </script>
 
-<div class={cn("ml-auto flex items-center gap-2 text-xs", className)}>
+<div class={cn("ms-auto flex items-center gap-2 text-xs", className)}>
 	{#if children}
 		{@render children()}
 	{:else}

@@ -38,7 +38,7 @@
 			hugeicons="ArrowDown01Icon"
 			phosphor="CaretDownIcon"
 			remixicon="RiArrowDownSLine"
-			class="ml-auto size-4 transition-transform group-data-[state=open]/sources-trigger:rotate-180"
+			class="ms-auto size-4 transition-transform group-data-[state=open]/sources-trigger:rotate-180 motion-reduce:transition-none"
 		/>
 	{/if}
 </CollapsibleTrigger>

@@ -27,7 +27,7 @@
 			tabindex="0"
 			{onkeydown}
 			class={cn(
-				"flex w-full cursor-pointer items-start gap-2.5 px-3.5 py-2.5 text-left outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+				"flex w-full cursor-pointer items-start gap-2.5 px-3.5 py-2.5 text-start outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
 				className
 			)}
 		>

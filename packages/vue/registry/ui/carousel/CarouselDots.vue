@@ -54,7 +54,7 @@ onBeforeUnmount(() => off?.())
       :aria-label="`Go to slide ${i + 1}`"
       :aria-current="i === selected"
       :class="cn(
-        'h-1.5 rounded-full outline-none transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+        'h-1.5 rounded-full outline-none transition-all focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring motion-reduce:transition-none',
         i === selected ? 'w-6 bg-foreground' : 'w-1.5 bg-input',
       )"
       @click="carouselApi?.scrollTo(i)"

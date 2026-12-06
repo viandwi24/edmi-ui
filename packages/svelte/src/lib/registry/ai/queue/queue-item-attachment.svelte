@@ -5,6 +5,6 @@
 	let { class: className, children, ...restProps }: HTMLAttributes<HTMLDivElement> = $props();
 </script>
 
-<div data-slot="ai-queue-item-attachment" class={cn("mt-1 ml-[22px] flex flex-wrap gap-2", className)} {...restProps}>
+<div data-slot="ai-queue-item-attachment" class={cn("mt-1 ms-[22px] flex flex-wrap gap-2", className)} {...restProps}>
 	{@render children?.()}
 </div>

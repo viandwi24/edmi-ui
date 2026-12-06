@@ -48,7 +48,7 @@
 {/snippet}
 
 {#if !column.getCanSort()}
-	<div class={cn(numeric && "text-right", className)}>{title}</div>
+	<div class={cn(numeric && "text-end", className)}>{title}</div>
 {:else}
 	<div class={cn("flex items-center gap-2", numeric && "justify-end", className)}>
 		<DropdownMenu.Root>
@@ -59,8 +59,8 @@
 						variant="ghost"
 						size="xs"
 						class={cn(
-							"-ml-2 text-[12.5px] font-medium text-muted-foreground data-[state=open]:bg-accent",
-							numeric && "-mr-2 ml-0",
+							"-ms-2 text-[12.5px] font-medium text-muted-foreground data-[state=open]:bg-accent",
+							numeric && "-me-2 ms-0",
 							sorted && "text-foreground"
 						)}
 					>

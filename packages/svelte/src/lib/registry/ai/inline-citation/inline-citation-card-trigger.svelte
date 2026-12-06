@@ -30,7 +30,7 @@
 	data-slot="ai-inline-citation-trigger"
 	class={cn(
 		badgeVariants({ variant: "secondary", shape: "pill" }),
-		"ml-1 h-5 cursor-default px-[7px] align-[1px] text-[11.5px] font-normal text-foreground-2",
+		"ms-1 h-5 cursor-default px-[7px] align-[1px] text-[11.5px] font-normal text-foreground-2",
 		className
 	)}
 	{...restProps}

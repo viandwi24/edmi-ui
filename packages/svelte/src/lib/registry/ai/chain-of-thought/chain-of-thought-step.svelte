@@ -37,6 +37,7 @@
 <div
 	data-slot="ai-chain-of-thought-step"
 	data-status={status}
+	aria-current={status === "active" ? "step" : undefined}
 	class={cn(
 		"group/step relative grid grid-cols-[22px_1fr] gap-2.5 pb-3.5 text-[13.5px] last:pb-0",
 		className
@@ -55,7 +56,7 @@
 			<span class="size-1.5 rounded-full bg-current"></span>
 		{/if}
 	</span>
-	<span class="absolute top-6 -bottom-2 left-[10.5px] w-px bg-border group-last/step:hidden"></span>
+	<span class="absolute top-6 -bottom-2 start-[10.5px] w-px bg-border group-last/step:hidden"></span>
 	<div class="min-w-0 space-y-2">
 		<div class={labelStyles[status]}>
 			{#if typeof label === "string"}{label}{:else if label}{@render label()}{/if}

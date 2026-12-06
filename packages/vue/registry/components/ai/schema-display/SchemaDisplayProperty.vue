@@ -28,18 +28,18 @@ const paddingLeft = computed(() => props.depth * 16)
   <Collapsible v-if="hasChildren" :default-open="props.depth < 2">
     <CollapsibleTrigger
       :class="cn(
-        'group/ai-schema-property flex w-full items-center gap-2 py-1.5 text-left text-[12.5px] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+        'group/ai-schema-property flex w-full items-center gap-2 py-1.5 text-start text-[12.5px] outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
         props.class,
       )"
       :style="{ paddingLeft: `${paddingLeft}px` }"
     >
-      <ChevronDownIcon class="size-3.5 shrink-0 -rotate-90 text-muted-foreground transition-transform group-data-[state=open]/ai-schema-property:rotate-0" />
+      <ChevronDownIcon class="size-3.5 shrink-0 -rotate-90 text-muted-foreground transition-transform group-data-[state=open]/ai-schema-property:rotate-0 motion-reduce:transition-none" />
       <span class="font-mono font-medium">{{ props.name }}</span>
       <span class="font-mono text-muted-foreground">{{ props.type }}</span>
       <Badge v-if="props.required" class="h-[18px] text-[10.5px]" variant="warning">
         required
       </Badge>
-      <span v-if="props.description" class="ml-auto text-right text-xs text-muted-foreground">{{ props.description }}</span>
+      <span v-if="props.description" class="ms-auto text-end text-xs text-muted-foreground">{{ props.description }}</span>
     </CollapsibleTrigger>
     <CollapsibleContent class="overflow-hidden">
       <div>
@@ -69,6 +69,6 @@ const paddingLeft = computed(() => props.depth * 16)
     <Badge v-if="props.required" class="h-[18px] text-[10.5px]" variant="warning">
       required
     </Badge>
-    <span v-if="props.description" class="ml-auto text-right text-xs text-muted-foreground">{{ props.description }}</span>
+    <span v-if="props.description" class="ms-auto text-end text-xs text-muted-foreground">{{ props.description }}</span>
   </div>
 </template>

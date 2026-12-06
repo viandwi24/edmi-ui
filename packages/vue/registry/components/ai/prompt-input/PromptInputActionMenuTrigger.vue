@@ -10,7 +10,7 @@ const props = defineProps<{
 </script>
 
 <template>
-  <DropdownMenuTrigger as-child>
+  <DropdownMenuTrigger as-child aria-label="More actions">
     <PromptInputButton :class="props.class">
       <slot>
         <PlusIcon class="size-4" />

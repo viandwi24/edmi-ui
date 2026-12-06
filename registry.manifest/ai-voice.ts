@@ -34,9 +34,9 @@ export const items: Item[] = [
 		name: "speech-input",
 		title: "Speech Input",
 		description:
-			"Dictation button using the Web Speech API (MediaRecorder fallback) with listening and processing states; supports raised.",
+			"Dictation button using the Web Speech API (MediaRecorder fallback) with listening and processing states; takes elevation.",
 		category: C.voice,
-		deps: ["button", "spinner", "elevation"],
+		deps: ["button", "spinner"],
 		react: aiReact("speech-input", ["cn"]),
 	}),
 	aiItem({

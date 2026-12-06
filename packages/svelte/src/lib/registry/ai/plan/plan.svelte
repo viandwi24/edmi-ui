@@ -7,6 +7,7 @@
 	import { setPlanContext } from "./use-plan.svelte.js";
 
 	let {
+		ref = $bindable(null),
 		class: className,
 		isStreaming = false,
 		elevation = "auto",
@@ -28,7 +29,7 @@
 
 <Collapsible bind:open data-slot="ai-plan" {...restProps}>
 	{#snippet child({ props })}
-		<Card {...props} {elevation} class={cn("gap-0 py-0 [--card-spacing:16px]", className)}>
+		<Card {...props} {elevation} bind:ref class={cn("gap-0 py-0 [--card-spacing:16px]", className)}>
 			{@render children?.()}
 		</Card>
 	{/snippet}

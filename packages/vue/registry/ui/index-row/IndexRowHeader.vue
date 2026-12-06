@@ -30,19 +30,19 @@ const l = computed(() => ({
     <TableHead v-if="props.rank" class="w-10" />
     <TableHead>{{ l.name }}</TableHead>
     <TableHead>{{ l.owner }}</TableHead>
-    <TableHead class="text-right">
+    <TableHead class="text-end">
       {{ l.price }}
     </TableHead>
-    <TableHead class="text-right">
+    <TableHead class="text-end">
       {{ l.change }}
     </TableHead>
-    <TableHead class="text-right">
+    <TableHead class="text-end">
       {{ l.value }}
     </TableHead>
-    <TableHead class="text-right">
+    <TableHead class="text-end">
       {{ l.count }}
     </TableHead>
-    <TableHead class="text-right">
+    <TableHead class="text-end">
       {{ l.trend }}
     </TableHead>
   </TableRow>

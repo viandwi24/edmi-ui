@@ -22,7 +22,7 @@ const props = defineProps<{
       <CircleCheckIcon class="size-4" />
       <span>{{ title }}</span>
       <ChevronDownIcon
-        class="ml-auto size-4 transition-transform group-data-[state=open]/task-trigger:rotate-180"
+        class="ms-auto size-4 transition-transform group-data-[state=open]/task-trigger:rotate-180 motion-reduce:transition-none"
       />
     </slot>
   </CollapsibleTrigger>

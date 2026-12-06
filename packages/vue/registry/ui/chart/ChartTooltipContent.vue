@@ -14,6 +14,7 @@ const props = withDefaults(defineProps<{
   labelFormatter?: (d: number | Date) => string
   /** Custom row text: receives the series value, key and config. */
   formatter?: (value: unknown, key: string, itemConfig: ChartConfig[string] | undefined) => string
+  // biome-ignore lint/suspicious/noExplicitAny: arbitrary chart datum, matches the stock API
   payload?: Record<string, any>
   config?: ChartConfig
   class?: HTMLAttributes["class"]
@@ -73,7 +74,7 @@ const tooltipLabel = computed(() => {
               :class="cn('shrink-0', {
                 'size-2 rounded-[2px] bg-(--color-bg)': indicator === 'dot',
                 'min-h-3.5 w-1 self-stretch rounded-[2px] bg-(--color-bg)': indicator === 'line',
-                'min-h-3.5 w-0 self-stretch border-l-2 border-dashed border-(--color-bg)': indicator === 'dashed',
+                'min-h-3.5 w-0 self-stretch border-s-2 border-dashed border-(--color-bg)': indicator === 'dashed',
               })"
               :style="{ '--color-bg': indicatorColor }"
             />
@@ -85,7 +86,7 @@ const tooltipLabel = computed(() => {
             <span class="flex-1 text-muted-foreground">
               {{ itemConfig?.label || value }}
             </span>
-            <span v-if="value" class="ml-3 whitespace-nowrap font-semibold text-foreground tabular-nums">
+            <span v-if="value" class="ms-3 whitespace-nowrap font-semibold text-foreground tabular-nums">
               {{ value.toLocaleString() }}
             </span>
           </template>

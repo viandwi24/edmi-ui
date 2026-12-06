@@ -1,3 +1,5 @@
+"use client";
+
 import { type ColumnDef, type RowData, useTable } from "@tanstack/react-table";
 import { cn } from "cn";
 import { IconPlaceholder } from "@/edmi/icon-placeholder";
@@ -71,7 +73,7 @@ function DataTable<TData extends RowData>({
 							hugeicons="SearchIcon"
 							phosphor="MagnifyingGlassIcon"
 							remixicon="RiSearchLine"
-							className="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground"
+							className="pointer-events-none absolute top-1/2 start-3 size-3.5 -translate-y-1/2 text-muted-foreground"
 						/>
 						<Input
 							placeholder={filterPlaceholder}
@@ -79,7 +81,7 @@ function DataTable<TData extends RowData>({
 							onChange={(event) =>
 								filterInput.setFilterValue(event.target.value)
 							}
-							className="pl-8"
+							className="ps-8"
 						/>
 					</div>
 				)}

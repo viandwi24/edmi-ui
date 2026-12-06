@@ -31,7 +31,7 @@
 		hugeicons="ArrowDown01Icon"
 		phosphor="CaretDownIcon"
 		remixicon="RiArrowDownSLine"
-		class="relative top-px ml-1 size-3 transition duration-300 group-data-[state=open]/navigation-menu-trigger:rotate-180"
+		class="relative top-px ms-1 size-3 transition duration-300 group-data-[state=open]/navigation-menu-trigger:rotate-180 motion-reduce:transition-none"
 		aria-hidden="true"
 	/>
 </NavigationMenuPrimitive.Trigger>

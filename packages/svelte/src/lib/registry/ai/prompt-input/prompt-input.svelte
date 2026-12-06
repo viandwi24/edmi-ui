@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { type Elevation, useElevation } from "$lib/registry/ui/elevation/index.js";
 	import { InputGroup } from "$lib/registry/ui/input-group/index.js";
-	import { cn } from "$lib/utils.js";
+	import { cn, type WithElementRef } from "$lib/utils.js";
 	import type { Snippet } from "svelte";
 	import type { HTMLFormAttributes } from "svelte/elements";
 	import type { PromptInputError, PromptInputMessage } from "./types.js";
@@ -12,6 +12,7 @@
 	} from "./use-prompt-input.svelte.js";
 
 	let {
+		ref = $bindable(null),
 		class: className,
 		accept,
 		multiple,
@@ -24,7 +25,7 @@
 		onError,
 		children,
 		...restProps
-	}: Omit<HTMLFormAttributes, "onsubmit" | "onerror" | "children"> & {
+	}: WithElementRef<Omit<HTMLFormAttributes, "onsubmit" | "onerror" | "children"> & {
 		/** e.g. `image/*`, `.csv`; leave undefined for any. */
 		accept?: string;
 		multiple?: boolean;
@@ -52,7 +53,7 @@
 				},
 			]
 		>;
-	} = $props();
+	}, HTMLFormElement> = $props();
 
 	const level = useElevation(() => elevation, "overlay");
 
@@ -115,6 +116,7 @@
 	onchange={onFileChange}
 />
 <form
+	bind:this={ref}
 	data-slot="ai-prompt-input"
 	class={cn("w-full", className)}
 	onsubmit={(event) => {

@@ -16,7 +16,7 @@
 <div class="border-t border-border-2 px-4 pt-2 pb-1.5">
 	<CollapsibleTrigger
 		class={cn(
-			"group/commit-toggle flex w-full cursor-pointer items-center gap-2 py-1 text-left text-[13.5px] text-muted-foreground outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
+			"group/commit-toggle flex w-full cursor-pointer items-center gap-2 py-1 text-start text-[13.5px] text-muted-foreground outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring",
 			className
 		)}
 		{...restProps}
@@ -27,7 +27,7 @@
 			hugeicons="ArrowDown01Icon"
 			phosphor="CaretDownIcon"
 			remixicon="RiArrowDownSLine"
-			class="size-3.5 transition-transform group-data-[state=open]/commit-toggle:rotate-180"
+			class="size-3.5 transition-transform group-data-[state=open]/commit-toggle:rotate-180 motion-reduce:transition-none"
 		/>
 		<span>
 			{#if children}{@render children()}{:else}{count ?? 0} file{count === 1 ? "" : "s"} changed{/if}

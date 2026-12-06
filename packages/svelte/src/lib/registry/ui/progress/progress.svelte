@@ -31,8 +31,8 @@
 	<div data-slot="progress-track" class="relative flex h-2 w-full items-center overflow-hidden rounded-full border border-border bg-muted">
 		<div
 			data-slot="progress-indicator"
-			class="h-full w-full flex-1 rounded-full bg-primary transition-all [[data-variant=brand]_&]:bg-brand"
-			style="transform: translateX(-{100 - (percent ?? 0)}%)"
+			class="h-full w-full flex-1 [transform:translateX(calc(var(--progress-offset)*-1))] rtl:[transform:translateX(var(--progress-offset))] rounded-full bg-primary transition-all [[data-variant=brand]_&]:bg-brand motion-reduce:transition-none"
+			style="--progress-offset: {100 - (percent ?? 0)}%"
 		></div>
 	</div>
 </ProgressPrimitive.Root>

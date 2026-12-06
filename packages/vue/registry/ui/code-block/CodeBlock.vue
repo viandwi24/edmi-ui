@@ -46,7 +46,7 @@ const lines = computed(() => props.code.split('\n'))
   <Card :elevation="elevation" data-slot="code-block" :class="cn('gap-0 overflow-hidden p-0', props.class)">
     <div
       v-if="title || $slots.title || copyable"
-      class="flex items-center justify-between border-b border-border bg-muted py-2 pr-2 pl-3.5"
+      class="flex items-center justify-between border-b border-border bg-muted py-2 pe-2 ps-3.5"
     >
       <span class="font-mono text-[11.5px] text-muted-foreground"><slot name="title">{{ title }}</slot></span>
       <Button
@@ -64,7 +64,7 @@ const lines = computed(() => props.code.split('\n'))
       v-for="(line, i) in lines"
       :key="i"
       :data-highlighted="highlightLines?.includes(i + 1) ? '' : undefined"
-      class="block border-l-2 border-transparent px-3.5 data-[highlighted]:border-brand data-[highlighted]:bg-accent"
+      class="block border-s-2 border-transparent px-3.5 data-[highlighted]:border-brand data-[highlighted]:bg-accent"
     >{{ line || '​' }}</span></code></pre>
   </Card>
 </template>

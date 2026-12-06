@@ -1,19 +1,20 @@
 <script lang="ts">
-	import { cn } from "$lib/utils.js";
+	import { cn, type WithElementRef } from "$lib/utils.js";
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
 	import type { AttachmentVariant } from "./types.js";
 	import { setAttachmentsContext } from "./use-attachments.svelte.js";
 
 	let {
+		ref = $bindable(null),
 		variant = "grid",
 		class: className,
 		children,
 		...restProps
-	}: HTMLAttributes<HTMLDivElement> & {
+	}: WithElementRef<HTMLAttributes<HTMLDivElement> & {
 		variant?: AttachmentVariant;
 		children?: Snippet;
-	} = $props();
+	}, HTMLDivElement> = $props();
 
 	setAttachmentsContext({
 		get variant() {
@@ -23,6 +24,7 @@
 </script>
 
 <div
+	bind:this={ref}
 	data-slot="ai-attachments"
 	data-variant={variant}
 	class={cn(

@@ -20,7 +20,7 @@ const props = withDefaults(defineProps<{
   elevation?: Elevation
   /**
    * MediaRecorder fallback for browsers without the Web Speech API (Firefox): receives the recorded audio and
-   * returns the transcript, which is emitted as `transcriptionChange`.
+   * returns the transcript, which is emitted as `transcription-change`.
    */
   onAudioRecorded?: (audioBlob: Blob) => Promise<string>
   lang?: string
@@ -33,7 +33,7 @@ const props = withDefaults(defineProps<{
 })
 
 const emit = defineEmits<{
-  (e: "transcriptionChange", text: string): void
+  (e: "transcription-change", text: string): void
 }>()
 
 interface SpeechRecognitionInstance extends EventTarget {
@@ -106,7 +106,7 @@ watch([mode, () => props.lang], ([newMode, newLang]) => {
         finalTranscript += result[0]?.transcript ?? ""
     }
     if (finalTranscript)
-      emit("transcriptionChange", finalTranscript)
+      emit("transcription-change", finalTranscript)
   })
 
   recognition.value = speechRecognition
@@ -148,7 +148,7 @@ async function startMediaRecorder() {
         try {
           const transcript = await props.onAudioRecorded(audioBlob)
           if (transcript)
-            emit("transcriptionChange", transcript)
+            emit("transcription-change", transcript)
         }
         catch {
           // Error handling is delegated to the onAudioRecorded caller
@@ -218,7 +218,7 @@ const state = computed(() => (isProcessing.value ? "processing" : isListening.va
         v-for="index in [0, 1]"
         :key="index"
         aria-hidden="true"
-        class="pointer-events-none absolute inset-0 animate-ping rounded-md border-2 border-brand"
+        class="pointer-events-none absolute inset-0 animate-ping rounded-md border-2 border-brand motion-reduce:animate-none"
         :style="{ animationDelay: `${index * 0.5}s`, animationDuration: '2s' }"
       />
     </template>

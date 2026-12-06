@@ -17,11 +17,11 @@ const props = defineProps<{
     <CollapsibleTrigger
       as="button"
       :class="cn(
-        'group/commit-toggle flex w-full cursor-pointer items-center gap-2 py-1 text-left text-[13.5px] text-muted-foreground outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
+        'group/commit-toggle flex w-full cursor-pointer items-center gap-2 py-1 text-start text-[13.5px] text-muted-foreground outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring',
         props.class,
       )"
     >
-      <ChevronDownIcon class="size-3.5 transition-transform group-data-[state=open]/commit-toggle:rotate-180" />
+      <ChevronDownIcon class="size-3.5 transition-transform group-data-[state=open]/commit-toggle:rotate-180 motion-reduce:transition-none" />
       <span>
         <slot>{{ props.count ?? 0 }} file{{ props.count === 1 ? "" : "s" }} changed</slot>
       </span>

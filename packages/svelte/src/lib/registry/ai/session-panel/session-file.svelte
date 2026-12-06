@@ -24,7 +24,7 @@
 	data-slot="ai-session-file"
 	type="button"
 	class={cn(
-		"flex w-full items-center gap-2.5 rounded-md py-[7px] text-left text-sm outline-none hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring",
+		"flex w-full items-center gap-2.5 rounded-md py-[7px] text-start text-sm outline-none hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring",
 		className
 	)}
 	{...restProps}

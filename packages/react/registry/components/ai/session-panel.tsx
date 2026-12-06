@@ -79,7 +79,7 @@ export const SessionProgress = ({
 					hugeicons="ArrowRight01Icon"
 					phosphor="CaretRightIcon"
 					remixicon="RiArrowRightSLine"
-					className="size-3.5 text-muted-foreground transition-transform group-data-[panel-open]/trigger:rotate-90"
+					className="size-3.5 text-muted-foreground transition-transform rtl:not-group-data-[panel-open]/trigger:rotate-180 group-data-[panel-open]/trigger:rotate-90 motion-reduce:transition-none"
 				/>
 			</CollapsibleTrigger>
 			{onClose && (
@@ -191,7 +191,7 @@ export const SessionFile = ({
 		data-slot="ai-session-file"
 		type="button"
 		className={cn(
-			"flex w-full items-center gap-2.5 rounded-md py-[7px] text-left text-sm outline-none hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring",
+			"flex w-full items-center gap-2.5 rounded-md py-[7px] text-start text-sm outline-none hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring",
 			className,
 		)}
 		{...props}
@@ -256,12 +256,12 @@ export const SessionSource = ({
 							key={f.label}
 							alt={f.label}
 							src={f.src}
-							className="-ml-[3px] size-4 rounded-[4px] border border-card object-cover"
+							className="-ms-[3px] size-4 rounded-[4px] border border-card object-cover"
 						/>
 					) : (
 						<span
 							key={f.label}
-							className="-ml-[3px] inline-flex size-4 items-center justify-center rounded-[4px] border border-card bg-muted-foreground text-[8px] font-bold text-white"
+							className="-ms-[3px] inline-flex size-4 items-center justify-center rounded-[4px] border border-card bg-muted-foreground text-[8px] font-bold text-white"
 							style={f.color ? { background: f.color } : undefined}
 						>
 							{f.label.slice(0, 2).toUpperCase()}

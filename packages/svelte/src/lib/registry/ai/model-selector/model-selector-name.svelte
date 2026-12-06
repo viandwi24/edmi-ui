@@ -10,6 +10,6 @@
 	}: HTMLAttributes<HTMLSpanElement> & { children?: Snippet } = $props();
 </script>
 
-<span class={cn("flex-1 truncate text-left", className)} {...restProps}>
+<span class={cn("flex-1 truncate text-start", className)} {...restProps}>
 	{@render children?.()}
 </span>

@@ -44,7 +44,7 @@
 		{#if typeof value === "function"}{@render value()}{:else}{value}{/if}
 	</div>
 	{#if meter}
-		<StatMeter {...meter} class={cn("mt-2.5", meter.class)} />
+		<StatMeter aria-label={typeof label === "string" ? label : undefined} {...meter} class={cn("mt-2.5", meter.class)} />
 	{/if}
 	{#if delta}
 		<div class="mt-2.5 flex items-center gap-2">

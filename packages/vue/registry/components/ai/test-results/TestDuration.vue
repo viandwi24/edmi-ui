@@ -13,7 +13,7 @@ const context = useTestContext()
 <template>
   <span
     v-if="context.duration !== undefined"
-    :class="cn('ml-auto font-mono text-xs text-muted-foreground', props.class)"
+    :class="cn('ms-auto font-mono text-xs text-muted-foreground', props.class)"
   >
     <slot>{{ context.duration }}ms</slot>
   </span>

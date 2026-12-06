@@ -38,7 +38,7 @@ function Wireframe({ layout }: { layout: Layout }) {
 		<div className="flex h-24 w-full overflow-hidden rounded-lg border border-sk-bd bg-sk-bg shadow-sunken">
 			{layout === "dashboard" ? (
 				<>
-					<div className="flex w-[46px] flex-col gap-1.5 border-r border-border p-1.5">
+					<div className="flex w-[46px] flex-col gap-1.5 border-e border-border p-1.5">
 						{[0, 1, 2, 3].map((i) => (
 							<span key={i} className={cn(bar, "h-1.5")} />
 						))}
@@ -167,7 +167,7 @@ function LayoutPickerToast({
 			role="dialog"
 			aria-label="Choose layout"
 			className={cn(
-				"fixed right-4 bottom-4 z-50 w-[min(92vw,500px)] rounded-xl border border-border bg-popover p-4 text-popover-foreground",
+				"fixed end-4 bottom-4 z-50 w-[min(92vw,500px)] rounded-xl border border-border bg-popover p-4 text-popover-foreground",
 				surfaceElevation[level],
 				className,
 			)}

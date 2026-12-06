@@ -14,7 +14,7 @@
 	data-slot="dialog-overlay"
 	class={cn(
 		// `--overlay` scrim, no backdrop blur.
-		"fixed inset-0 isolate z-50 bg-overlay data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0",
+		"fixed inset-0 isolate z-50 bg-overlay data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=open]:motion-reduce:animate-none data-[state=closed]:motion-reduce:animate-none",
 		className
 	)}
 	{...restProps}

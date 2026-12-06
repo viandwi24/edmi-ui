@@ -42,10 +42,10 @@ const responseTypography = [
   "[&_[data-stream-markdown=strong]]:font-semibold!",
   "[&_[data-stream-markdown=code]]:rounded-md! [&_[data-stream-markdown=code]]:border! [&_[data-stream-markdown=code]]:border-border! [&_[data-stream-markdown=code]]:bg-muted! [&_[data-stream-markdown=code]]:px-1.5! [&_[data-stream-markdown=code]]:py-px! [&_[data-stream-markdown=code]]:font-mono! [&_[data-stream-markdown=code]]:text-[12.5px]! [&_[data-stream-markdown=code]]:font-normal! [&_[data-stream-markdown=code]]:text-destructive-text!",
   "[&_[data-stream-markdown=link]]:font-normal! [&_[data-stream-markdown=link]]:text-info-text! [&_[data-stream-markdown=link]]:underline! [&_[data-stream-markdown=link]]:underline-offset-[3px]!",
-  "[&_[data-stream-markdown=blockquote]]:my-2.5! [&_[data-stream-markdown=blockquote]]:border-l-[3px]! [&_[data-stream-markdown=blockquote]]:border-l-border! [&_[data-stream-markdown=blockquote]]:py-0.5! [&_[data-stream-markdown=blockquote]]:pl-3.5! [&_[data-stream-markdown=blockquote]]:text-foreground-2! [&_[data-stream-markdown=blockquote]]:not-italic!",
+  "[&_[data-stream-markdown=blockquote]]:my-2.5! [&_[data-stream-markdown=blockquote]]:border-s-[3px]! [&_[data-stream-markdown=blockquote]]:border-s-border! [&_[data-stream-markdown=blockquote]]:py-0.5! [&_[data-stream-markdown=blockquote]]:ps-3.5! [&_[data-stream-markdown=blockquote]]:text-foreground-2! [&_[data-stream-markdown=blockquote]]:not-italic!",
   "[&_[data-stream-markdown=ul]]:my-2.5! [&_[data-stream-markdown=ol]]:my-2.5!",
-  "[&_[data-stream-markdown=li]]:py-0.5! [&_[data-stream-markdown=li]]:pl-0! [&_[data-stream-markdown=li]]:grid-cols-[22px_minmax(0,1fr)]! [&_[data-stream-markdown=li]]:gap-x-0!",
-  "[&_[data-stream-markdown=list-marker]]:pr-1.5!",
+  "[&_[data-stream-markdown=li]]:py-0.5! [&_[data-stream-markdown=li]]:ps-0! [&_[data-stream-markdown=li]]:grid-cols-[22px_minmax(0,1fr)]! [&_[data-stream-markdown=li]]:gap-x-0!",
+  "[&_[data-stream-markdown=list-marker]]:pe-1.5!",
 ].join(" ")
 </script>
 

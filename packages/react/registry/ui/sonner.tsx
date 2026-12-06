@@ -79,7 +79,7 @@ const Toaster = ({
 						hugeicons="Loading03Icon"
 						phosphor="SpinnerIcon"
 						remixicon="RiLoaderLine"
-						className="size-4 animate-spin"
+						className="size-4 animate-spin motion-reduce:animate-none"
 					/>
 				),
 			}}

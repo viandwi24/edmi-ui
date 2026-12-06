@@ -24,7 +24,8 @@ export const entries: Record<string, FrameworkEntry> = {
 	resizable: {
 		files: [
 			{ path: `${dir}/resizable/resizable-handle.svelte` },
-			{ path: `${dir}/resizable/resizable-pane-group.svelte` },
+			{ path: `${dir}/resizable/resizable-panel-group.svelte` },
+			{ path: `${dir}/resizable/resizable-panel.svelte` },
 			{ path: `${dir}/resizable/index.ts` },
 		],
 	},

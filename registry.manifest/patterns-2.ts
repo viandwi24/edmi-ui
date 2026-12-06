@@ -147,6 +147,7 @@ export const items: Item[] = [
 	},
 	{
 		name: "footer",
+		deprecated: true,
 		title: "Footer",
 		description: "Deprecated: use site-footer",
 		type: "registry:block",

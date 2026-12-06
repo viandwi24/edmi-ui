@@ -8,7 +8,7 @@
 
 <div class="flex h-24 w-full overflow-hidden rounded-lg border border-sk-bd bg-sk-bg shadow-sunken">
 	{#if layout === "dashboard"}
-		<div class="flex w-[46px] flex-col gap-1.5 border-r border-border p-1.5">
+		<div class="flex w-[46px] flex-col gap-1.5 border-e border-border p-1.5">
 			{#each [0, 1, 2, 3] as i (i)}
 				<span class="{bar} h-1.5"></span>
 			{/each}

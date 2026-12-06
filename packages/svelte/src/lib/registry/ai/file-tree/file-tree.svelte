@@ -1,22 +1,23 @@
 <script lang="ts">
-	import { cn } from "$lib/utils.js";
+	import { cn, type WithElementRef } from "$lib/utils.js";
 	import type { Snippet } from "svelte";
 	import type { HTMLAttributes } from "svelte/elements";
 	import { setFileTreeContext } from "./use-file-tree.svelte.js";
 
 	let {
+		ref = $bindable(null),
 		expanded = $bindable(new Set<string>()),
 		selectedPath,
 		onSelect,
 		class: className,
 		children,
 		...restProps
-	}: Omit<HTMLAttributes<HTMLDivElement>, "onselect"> & {
+	}: WithElementRef<Omit<HTMLAttributes<HTMLDivElement>, "onselect"> & {
 		expanded?: Set<string>;
 		selectedPath?: string;
 		onSelect?: (path: string) => void;
 		children?: Snippet;
-	} = $props();
+	}, HTMLDivElement> = $props();
 
 	setFileTreeContext({
 		get expandedPaths() {
@@ -38,6 +39,7 @@
 </script>
 
 <div
+	bind:this={ref}
 	data-slot="ai-file-tree"
 	role="tree"
 	class={cn("rounded-xl border border-border bg-card p-2 text-[13px] text-card-foreground", className)}

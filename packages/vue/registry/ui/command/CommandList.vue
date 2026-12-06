@@ -15,6 +15,7 @@ const forwarded = useForwardProps(delegatedProps)
 <template>
   <ListboxContent
     data-slot="command-list"
+    aria-label="Suggestions"
     v-bind="forwarded"
     :class="cn('no-scrollbar max-h-80 scroll-py-1.5 overflow-x-hidden overflow-y-auto p-1.5 outline-none', props.class)"
   >

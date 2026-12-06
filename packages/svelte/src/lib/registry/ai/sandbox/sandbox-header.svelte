@@ -22,7 +22,7 @@
 	bind:ref
 	data-slot="ai-sandbox-header"
 	class={cn(
-		"group/ai-sandbox-trigger flex w-full items-center gap-2.5 px-3.5 py-2.5 text-left outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
+		"group/ai-sandbox-trigger flex w-full items-center gap-2.5 px-3.5 py-2.5 text-start outline-none focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring",
 		className
 	)}
 	{...restProps}
@@ -43,6 +43,6 @@
 		hugeicons="ArrowDown01Icon"
 		phosphor="CaretDownIcon"
 		remixicon="RiArrowDownSLine"
-		class="ml-auto size-3.5 shrink-0 text-muted-foreground transition-transform group-data-[state=open]/ai-sandbox-trigger:rotate-180"
+		class="ms-auto size-3.5 shrink-0 text-muted-foreground transition-transform group-data-[state=open]/ai-sandbox-trigger:rotate-180 motion-reduce:transition-none"
 	/>
 </Collapsible.Trigger>

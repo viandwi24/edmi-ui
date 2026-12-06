@@ -49,7 +49,7 @@ check_files() {
 check_ai() {
 	local dir="$1"
 	for n in conversation message prompt-input suggestion attachments model-selector context shimmer; do
-		test -f "$dir/src/components/ai/$n.tsx" || { echo "missing components/ai/$n.tsx"; exit 1; }
+		test -f "$dir/src/components/ai/$n.tsx" || test -f "$dir/src/components/ai/$n/index.tsx" || { echo "missing components/ai/$n(.tsx|/index.tsx)"; exit 1; }
 	done
 	test -f "$dir/src/hooks/ai/use-controllable-state.ts" || { echo "missing hooks/ai/use-controllable-state.ts"; exit 1; }
 	! grep -rq "@/registry/" "$dir/src/components/ai" "$dir/src/hooks/ai" || { echo "unrewritten @/registry imports in the AI files"; exit 1; }
