@@ -26,5 +26,12 @@ Hosts Node, Edge, Connection, Controls, Panel and Toolbar. Dots are `--input` on
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| Canvas | `nodes`, `edges`, `nodeTypes`, `edgeTypes` | xyflow props |  |
-| Canvas | `connectionLineComponent` | `Connection` |  |
+| Canvas | `nodes`, `edges`, `nodeTypes`, `edgeTypes` | `Node[]`, `Edge[]`, `NodeTypes`, `EdgeTypes` | — |
+| Canvas | `connectionLineComponent` | `Connection` | — |
+
+Notes:
+- `Canvas` accepts every xyflow `ReactFlow` prop.
+
+
+## ✦ Edmi additions
+- Restyled with the dotted Edmi background and token colors; the xyflow API is unchanged.

@@ -35,7 +35,7 @@ import { Switch } from "@edmi-vue/ui/switch";
             Rebalance automatically when drift passes the limit.
           </FieldDescription>
         </FieldContent>
-        <Switch default-value="true" />
+        <Switch aria-label="Allow keeper" default-value="true" />
       </Field>
     </FieldGroup>
   </FieldSet>

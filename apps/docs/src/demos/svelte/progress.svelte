@@ -12,8 +12,8 @@
 </script>
 
 <div class="flex w-80 flex-col gap-6">
-	<Progress.Root {value} />
-	<Progress.Root {value} variant="brand">
+	<Progress.Root {value} aria-label="Launch progress" />
+	<Progress.Root {value} variant="brand" aria-label="Raising for launch">
 		<Progress.Label>Raising for launch</Progress.Label>
 		<Progress.Value />
 	</Progress.Root>

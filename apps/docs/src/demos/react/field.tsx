@@ -36,7 +36,7 @@ export default function Demo() {
 							Rebalance automatically when drift passes the limit.
 						</FieldDescription>
 					</FieldContent>
-					<Switch defaultChecked />
+					<Switch aria-label="Allow keeper" defaultChecked />
 				</Field>
 			</FieldGroup>
 		</FieldSet>

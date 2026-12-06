@@ -35,6 +35,7 @@ export default function Demo() {
 						</InputGroup>
 						<InputGroup elevation={value}>
 							<InputGroupInput
+								aria-label="Amount"
 								defaultValue="1,000.00"
 								className="font-mono tabular-nums"
 							/>
@@ -44,6 +45,7 @@ export default function Demo() {
 						</InputGroup>
 						<InputGroup elevation={value}>
 							<InputGroupInput
+								aria-label="Wallet address"
 								defaultValue="7xKXtg2C…Qp3h"
 								readOnly
 								className="font-mono text-[13px]"

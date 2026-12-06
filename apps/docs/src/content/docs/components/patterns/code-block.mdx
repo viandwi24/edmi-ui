@@ -33,12 +33,17 @@ Flat by default. `elevation` is forwarded to the card: `sunken` (-1) a soft inse
 
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| `CodeBlock` | `code` | `string` | required |
-|  | `title` | React `ReactNode`; Vue `string` or slot `title`; Svelte `string \| Snippet` | none |
-|  | `highlightLines` | `number[]` (1-based) | none |
-|  | `copyable` | `boolean` | `true` |
-|  | `onCopy` | React `onCopy(code)`; Vue `@copy`; Svelte `onCopy(code)`. Called after a successful copy | none |
-|  | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| CodeBlock | `code` | `string` | required |
+| CodeBlock | `title` | `ReactNode` | none |
+| CodeBlock | `highlightLines` | `number[]` | none |
+| CodeBlock | `copyable` | `boolean` | `true` |
+| CodeBlock | `onCopy` | `onCopy(code)` | none |
+| CodeBlock | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+
+Notes:
+- CodeBlock `title`: Vue `string` or slot `title`; Svelte `string \| Snippet`
+- CodeBlock `highlightLines`: 1-based.
+- CodeBlock `onCopy`: React `onCopy(code)`; Vue `@copy`; Svelte `onCopy(code)`. Called after a successful copy.
 
 Plain mono `pre` (no syntax highlighting, no extra dependency). The copy button shows a check for 1.5s.
 

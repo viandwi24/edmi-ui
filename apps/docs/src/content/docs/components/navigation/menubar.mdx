@@ -1,6 +1,6 @@
 ---
 title: Menubar
-description: A persistent row of menus, like a desktop app menu bar.
+description: "A persistent row of menus, like a desktop app menu bar; items have a destructive variant."
 ---
 import ComponentDemo from "../../../../components/ComponentDemo.astro";
 import ComponentInstall from "../../../../components/ComponentInstall.astro";
@@ -30,12 +30,12 @@ Flat by default. On `Menubar`, `raised` (+1) adds the bevel to the bar and `floa
 <ComponentDemo name="menubar" demo="menubar-elevation" />
 
 ## API
-| Prop | Type | Default |
-| --- | --- | --- |
-| `MenubarItem variant` | `default \| destructive` | `default` |
-| `MenubarItem inset` | `boolean` | `false` |
-| `MenubarContent align` | `start \| center \| end` | `start` |
-| `elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| MenubarItem | `variant` | `default \| destructive` | `default` |
+| MenubarItem | `inset` | `boolean` | `false` |
+| MenubarContent | `align` | `start \| center \| end` | `start` |
+| Menubar | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
 
 Parts: `Menubar`, `MenubarMenu`, `MenubarTrigger`, `MenubarContent`, `MenubarGroup`, `MenubarLabel`, `MenubarItem`, `MenubarCheckboxItem`, `MenubarRadioGroup`, `MenubarRadioItem`, `MenubarSeparator`, `MenubarShortcut`, `MenubarSub`, `MenubarSubTrigger`, `MenubarSubContent`.
 

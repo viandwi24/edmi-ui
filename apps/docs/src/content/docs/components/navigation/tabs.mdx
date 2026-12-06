@@ -1,6 +1,6 @@
 ---
 title: Tabs
-description: Tabs in a flat sunken track (default), standalone pills, or underlined (line). Horizontal and vertical.
+description: "Tabs in a flat sunken track (default), standalone pills, or underlined (line). Horizontal and vertical."
 ---
 import ComponentDemo from "../../../../components/ComponentDemo.astro";
 import ComponentInstall from "../../../../components/ComponentInstall.astro";
@@ -32,13 +32,13 @@ Flat by default. Set `elevation="raised"` on `TabsList`: only the ACTIVE trigger
 <ComponentDemo name="tabs" demo="tabs-elevation" />
 
 ## API
-| Prop | Type | Default |
-| --- | --- | --- |
-| `Tabs defaultValue` / `value` | `string` | none |
-| `Tabs orientation` | `horizontal \| vertical` | `horizontal` |
-| `TabsList variant` | `default \| line \| pills` | `default` |
-| `TabsTrigger disabled` | `boolean` | `false` |
-| `elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| Tabs | `defaultValue` / `value` | `string` | none |
+| Tabs | `orientation` | `horizontal \| vertical` | `horizontal` |
+| TabsList | `variant` | `default \| line \| pills` | `default` |
+| TabsTrigger | `disabled` | `boolean` | `false` |
+| TabsList, TabsTrigger | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
 
 Parts: `Tabs`, `TabsList`, `TabsTrigger`, `TabsContent`.
 

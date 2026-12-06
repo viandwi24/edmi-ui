@@ -33,13 +33,20 @@ Flat by default. `elevation` is forwarded to the card: `sunken` (-1) a soft inse
 
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| `SiteFooter` | `brand` | React `ReactNode`; Vue slot `brand`; Svelte `brand` snippet | none |
-|  | `description` | `ReactNode` (Vue/Svelte: `string`) | none |
-|  | `socials` | React `ReactNode`; Vue slot `socials`; Svelte `socials` snippet | none |
-|  | `columns` | `{ title, links: { label, href }[] }[]` | none |
-|  | `legal` | React `ReactNode`; Vue `string` or slot `legal`; Svelte `string \| Snippet` | none |
-|  | `note` | same as `legal` | none |
-|  | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| SiteFooter | `brand` | `ReactNode` | none |
+| SiteFooter | `description` | `ReactNode` | none |
+| SiteFooter | `socials` | `ReactNode` | none |
+| SiteFooter | `columns` | `{ title, links: { label, href }[] }[]` | none |
+| SiteFooter | `legal` | `ReactNode` | none |
+| SiteFooter | `note` | `ReactNode` | none |
+| SiteFooter | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+
+Notes:
+- SiteFooter `brand`: Vue slot `brand`; Svelte `brand` snippet.
+- SiteFooter `description`: Vue/Svelte: `string`
+- SiteFooter `socials`: Vue slot `socials`; Svelte `socials` snippet.
+- SiteFooter `legal`: Vue `string` or slot `legal`; Svelte `string \| Snippet`
+- SiteFooter `note`: Same as `legal`
 
 ## Migrating from `footer`
 

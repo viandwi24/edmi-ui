@@ -26,16 +26,29 @@ Built on `command`, `dialog` and `spinner`.
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| VoiceSelector | `value`, `defaultValue`, `onValueChange` | voice id | |
-| VoiceSelector | `open`, `defaultOpen`, `onOpenChange` | `boolean` | `false` |
-| VoiceSelectorTrigger | `render` | the visible trigger, e.g. `<Button variant="outline" />` | |
-| VoiceSelectorContent | `title` | `ReactNode` (screen reader title) | `Voice Selector` |
-| VoiceSelectorItem | `value`, `onSelect` | the selected item shows the check; without `onSelect` it sets the value and closes | |
-| VoiceSelectorPreview | `playing`, `loading`, `onPlay` | `boolean`, `boolean`, `() => void` | |
-| VoiceSelectorGender, VoiceSelectorAccent | `value` | text fallback when no `children` | |
+| VoiceSelector | `value` | `string` | — |
+| VoiceSelector | `defaultValue` | `string` | — |
+| VoiceSelector | `onValueChange` | `(value: string) => void` | — |
+| VoiceSelector | `open` | `boolean` | — |
+| VoiceSelector | `defaultOpen` | `boolean` | `false` |
+| VoiceSelector | `onOpenChange` | `(open: boolean) => void` | — |
+| VoiceSelectorTrigger | `render` | `ReactElement` | — |
+| VoiceSelectorContent | `title` | `ReactNode` | `Voice Selector` |
+| VoiceSelectorContent | `showCloseButton` | `boolean` | `false` |
+| VoiceSelectorItem | `value` | `string` | required |
+| VoiceSelectorItem | `onSelect` | `() => void` | — |
+| VoiceSelectorPreview | `playing`, `loading`, `onPlay` | `boolean`, `boolean`, `() => void` | — |
+| VoiceSelectorGender, VoiceSelectorAccent | `value` | `string` | — |
+
+Notes:
+- VoiceSelector `value`: The voice id.
+- VoiceSelectorTrigger `render`: The visible trigger, e.g. `<Button variant="outline" />`.
+- VoiceSelectorContent `title`: Screen reader title.
+- VoiceSelectorItem: The selected item shows the check; without `onSelect` it sets the value and closes.
+- VoiceSelectorGender, VoiceSelectorAccent `value`: Text fallback when there are no `children`.
 
 ## ✦ Edmi additions
-- `VoiceSelectorDetails` and `VoiceSelectorHeader` lay out the two-line row (name + attributes, then description).
+- VoiceSelectorDetails and `VoiceSelectorHeader` lay out the two-line row (name + attributes, then description).
 - Gender and accent render as muted text separated by `VoiceSelectorBullet` (middle dot), as on the board, not as icons and flags.
 
 ## Framework notes

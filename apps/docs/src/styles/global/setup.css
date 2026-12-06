@@ -1,0 +1,12 @@
+/* Dark follows html.dark, except inside a preview card forced to light. */
+@custom-variant dark (&:is(.dark *):not(:is(.edmi-light *)));
+
+/* Registry sources and demos live outside the Astro root. */
+@source "../../../../../packages/react/registry";
+@source "../../../../../packages/vue/registry";
+@source "../../../../../packages/svelte/registry";
+@source "../../../../../packages/svelte/src/lib";
+@source "../../demos";
+@source "../../examples";
+/* AI pack: Streamdown (ai-message) ships Tailwind classes in its dist. */
+@source "../../../node_modules/streamdown/dist/*.js";

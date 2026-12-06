@@ -26,9 +26,12 @@ Built on `badge`.
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| PackageInfo | `name`, `currentVersion`, `newVersion` | `string` | |
-| PackageInfo | `changeType` | `major \| minor \| patch \| added \| removed` | |
-| PackageInfoDependency | `name`, `version` | `string` | |
+| PackageInfo | `name` | `string` | required |
+| PackageInfo | `currentVersion` | `string` | — |
+| PackageInfo | `newVersion` | `string` | — |
+| PackageInfo | `changeType` | `major \| minor \| patch \| added \| removed` | — |
+| PackageInfoDependency | `name` | `string` | required |
+| PackageInfoDependency | `version` | `string` | — |
 
 ## ✦ Edmi additions
 - Change types map to badge variants: major `destructive`, minor `warning`, patch `success`, added `info`, removed `secondary`.

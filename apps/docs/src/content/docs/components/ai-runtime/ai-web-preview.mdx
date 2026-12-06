@@ -26,11 +26,14 @@ Built on `button`, `input`, `tooltip` and `collapsible`.
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| WebPreview | `defaultUrl`, `onUrlChange`, `defaultConsoleOpen` | `string`, `(url) => void`, `boolean` | `""`, `false` |
-| WebPreviewNavigationButton | `tooltip` | `string` | |
-| WebPreviewBody | `loading` | `ReactNode` | |
+| WebPreview | `defaultUrl` | `string` | `""` |
+| WebPreview | `onUrlChange` | `(url) => void` | — |
+| WebPreview | `defaultConsoleOpen` | `boolean` | `false` |
+| WebPreviewNavigationButton | `tooltip` | `string` | — |
+| WebPreviewBody | `loading` | `ReactNode` | — |
 | WebPreviewConsole | `logs` | `{ level, message, timestamp }[]` | `[]` |
-| WebPreviewNavigation, Url | | | |
+
+These parts add no props of their own: `WebPreviewNavigation`, `Url`.
 
 ## ✦ Edmi additions
 - The URL field is mono with a lock icon; navigation buttons are `ghost` icon buttons (open in new tab and fullscreen are yours to add as buttons).

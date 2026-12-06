@@ -1,6 +1,6 @@
 ---
 title: Dialog
-description: Modal window for a focused task. Content behind is inert; Esc, the X or a click outside closes it.
+description: "Modal window for a focused task on an overlay scrim; content behind is inert, and Esc, the X or a click outside closes it. Optional elevation."
 ---
 import ComponentDemo from "../../../../components/ComponentDemo.astro";
 import ComponentInstall from "../../../../components/ComponentInstall.astro";
@@ -30,12 +30,13 @@ Flat by default. On `DialogContent`, `raised` (+1) adds the bevel and `floating`
 <ComponentDemo name="dialog" demo="dialog-elevation" />
 
 ## API
-| Prop | Type | Default |
-| --- | --- | --- |
-| `DialogContent showCloseButton` | `boolean` | `true` |
-| `DialogFooter showCloseButton` | `boolean` | `false` |
-| `Dialog open / onOpenChange` | controlled state | uncontrolled |
-| `elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| DialogContent | `showCloseButton` | `boolean` | `true` |
+| DialogFooter | `showCloseButton` | `boolean` | `false` |
+| Dialog | `open` | `boolean` | — |
+| Dialog | `onOpenChange` | `(open: boolean) => void` | — |
+| DialogContent | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
 
 Parts: `Dialog`, `DialogTrigger`, `DialogContent`, `DialogHeader`, `DialogTitle`, `DialogDescription`, `DialogFooter`, `DialogClose`, `DialogOverlay`, `DialogPortal`.
 

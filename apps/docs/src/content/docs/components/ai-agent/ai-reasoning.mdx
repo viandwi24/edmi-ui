@@ -27,10 +27,16 @@ Built on `collapsible` and `ai-shimmer`. The content renders markdown with Strea
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
 | Reasoning | `isStreaming` | `boolean` | `false` |
-| Reasoning | `open`, `defaultOpen`, `onOpenChange` | controlled / uncontrolled open state | `defaultOpen = isStreaming` |
-| Reasoning | `duration` | `number` (seconds; measured automatically while `isStreaming` flips) | |
+| Reasoning | `open` | `boolean` | — |
+| Reasoning | `defaultOpen` | `boolean` | the value of `isStreaming` |
+| Reasoning | `onOpenChange` | `(open: boolean) => void` | — |
+| Reasoning | `duration` | `number` | — |
 | ReasoningTrigger | `getThinkingMessage` | `(isStreaming, duration) => ReactNode` | shimmer `Thinking…`, then `Thought for N seconds` |
-| ReasoningContent | `children` | `string` (rendered as markdown) | |
+| ReasoningContent | `children` | `string` | — |
+
+Notes:
+- Reasoning `duration`: Seconds; measured automatically while `isStreaming` flips.
+- ReasoningContent `children`: Rendered as markdown.
 
 ## ✦ Edmi additions
 - Opens on its own while `isStreaming`, closes one second after streaming ends and keeps the measured duration as the label.

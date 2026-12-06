@@ -1,6 +1,6 @@
 ---
 title: Tooltip
-description: A short label on hover or focus. Only for extra info; never put required content or actions in a tooltip.
+description: "A short label on hover or focus, shown as a solid primary chip with a small arrow. Only for extra info, never for required content or actions."
 ---
 import ComponentDemo from "../../../../components/ComponentDemo.astro";
 import ComponentInstall from "../../../../components/ComponentInstall.astro";
@@ -22,13 +22,22 @@ import ComponentSource from "../../../../components/ComponentSource.astro";
 <ComponentSource name="tooltip" />
 
 ## API
-| Prop | Type | Default |
-| --- | --- | --- |
-| `TooltipContent side` | `top \| right \| bottom \| left` | `top` |
-| `TooltipContent sideOffset` | `number` | `6` |
-| `TooltipProvider delay` | `number` (ms) | `0` |
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| TooltipProvider | `delay` | `number` (ms) | `0` |
+| TooltipProvider | `…props` | `Base UI Tooltip.Provider props` | none |
+| Tooltip | `…props` | `Base UI Tooltip.Root props` (`open`, `onOpenChange`, …) | none |
+| TooltipTrigger | `render` | `ReactElement` | none |
+| TooltipContent | `side` | `top \| right \| bottom \| left` | `top` |
+| TooltipContent | `sideOffset` | `number` | `6` |
+| TooltipContent | `align` | `start \| center \| end` | `center` |
+| TooltipContent | `alignOffset` | `number` | `0` |
 
-Parts: `TooltipProvider`, `Tooltip`, `TooltipTrigger`, `TooltipContent`. A disabled trigger must be wrapped in a `span`.
+Notes:
+- A disabled trigger must be wrapped in a `span`.
 
 ## ✦ Edmi additions
 - Solid `--primary` chip (7px radius) with a small arrow; a `Kbd` inside gets tighter right padding.
+
+## Framework notes
+- **Vue** and **Svelte**: the provider delay is `delayDuration` in Reka UI and Bits UI; the trigger takes `as-child` (Vue) or the `child` snippet (Svelte) instead of `render`.

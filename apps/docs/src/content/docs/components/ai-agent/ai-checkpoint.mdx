@@ -26,10 +26,17 @@ Built on `button`, `separator` and `tooltip`.
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| Checkpoint | `time` | `ReactNode` (mono label after the line) | |
-| CheckpointIcon | `children` | custom icon | bookmark |
-| CheckpointTrigger | `tooltip`, `variant`, `size` | Button props | `ghost`, `xs` |
+| Checkpoint | `time` | `ReactNode` | — |
+| CheckpointIcon | `children` | `ReactNode` | bookmark |
+| CheckpointTrigger | `tooltip` | `string` | — |
+| CheckpointTrigger | `variant` | `VariantProps<typeof buttonVariants>["variant"]` | `"ghost"` |
+| CheckpointTrigger | `size` | `VariantProps<typeof buttonVariants>["size"]` | `"xs"` |
+
+Notes:
+- Checkpoint `time`: Mono label after the line.
+- CheckpointIcon `children`: Custom icon.
+- The trigger is a Button and accepts its props; `tooltip` is shown on hover.
 
 ## ✦ Edmi additions
-- `time` ✦ puts a mono timestamp after the line.
+- time ✦ puts a mono timestamp after the line.
 - The trigger defaults to a ghost `xs` button with a tooltip.

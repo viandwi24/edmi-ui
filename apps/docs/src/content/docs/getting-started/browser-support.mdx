@@ -1,0 +1,26 @@
+---
+title: Browser support
+description: "Which browsers Edmi UI supports: modern evergreen browsers, as required by Tailwind CSS v4."
+---
+
+Edmi UI targets **modern evergreen browsers**. The baseline comes from Tailwind CSS v4, which Edmi requires:
+
+| Browser | Minimum |
+| --- | --- |
+| Chrome / Edge | 111 |
+| Safari | 16.4 |
+| Firefox | 128 |
+
+Check the [Tailwind CSS compatibility notes](https://tailwindcss.com/docs/compatibility) for the current numbers.
+
+## CSS features Edmi relies on
+
+- **OKLCH colors** for every token.
+- **`color-mix()`** for solid tints and hover states (`color-mix(in srgb, …)`).
+- **Cascade layers** and `@property`, used by Tailwind v4.
+- **Container queries** (`@container`) in a few responsive components such as cards, fields and the app header.
+
+## Not supported
+
+- Internet Explorer and legacy Edge.
+- Browsers older than the table above: color tokens and layered styles will not render correctly.

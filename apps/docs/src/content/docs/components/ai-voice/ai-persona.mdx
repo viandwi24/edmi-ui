@@ -24,16 +24,24 @@ The Rive artwork is fetched from the network at runtime, so the canvas stays emp
 <ComponentSource name="ai-persona" />
 
 ## API
-| Prop | Type | Default |
-| --- | --- | --- |
-| `state` | `idle \| listening \| thinking \| speaking \| asleep` | `idle` |
-| `variant` | `obsidian \| mana \| opal \| halo \| glint \| command` | `obsidian` |
-| `className` | size and layout of the canvas | `size-16` |
-| `onLoad`, `onLoadError`, `onReady`, `onPlay`, `onPause`, `onStop` | Rive callbacks | |
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| Persona | `state` | `idle \| listening \| thinking \| speaking \| asleep` | `idle` |
+| Persona | `variant` | `obsidian \| mana \| opal \| halo \| glint \| command` | `obsidian` |
+| Persona | `className` | `string` | `size-16` |
+| Persona | `onLoad` | `() => void` | — |
+| Persona | `onLoadError` | `() => void` | — |
+| Persona | `onReady` | `() => void` | — |
+| Persona | `onPlay` | `() => void` | — |
+| Persona | `onPause` | `() => void` | — |
+| Persona | `onStop` | `() => void` | — |
+
+Notes:
+- Persona `className` sets the size and layout of the canvas.
 
 ## ✦ Edmi additions
 - Dynamic-color variants follow light and dark, including a scoped `.dark` subtree (not only `<html>`).
 - Deviation from the board: the board shows tinted static orbs in `--brand` / `--chart-*`; the Rive files are fixed artwork, so only the monochrome variants recolor.
 
 ## Framework notes
-- Vue and Svelte use `@rive-app/webgl2` directly with the same artwork and states; callbacks are emits in Vue (`load`, `loadError`, `ready`, `play`, `pause`, `stop`) and `on*` props in Svelte.
+- Vue and Svelte use `@rive-app/webgl2` directly with the same artwork and states; callbacks are emits in Vue (`load`, `load-error`, `ready`, `play`, `pause`, `stop`) and `on*` props in Svelte.

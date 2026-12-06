@@ -32,14 +32,16 @@ Only the thumbs rise (`raised` +1 or `floating` +2); the track and range never g
 ## API
 Built on Base UI `Slider`.
 
-| Prop | Type | Default |
-| --- | --- | --- |
-| `value` / `defaultValue` | `number[]` | - |
-| `min` / `max` / `step` | `number` | `0` / `100` / `1` |
-| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
-| `onValueChange` | `(value: number[], event) => void` | - |
-| `disabled` | `boolean` | `false` |
-| `elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| Slider | `value` / `defaultValue` | `number[]` | - |
+| Slider | `min` | `number` | `0` |
+| Slider | `max` | `number` | `100` |
+| Slider | `step` | `number` | `1` |
+| Slider | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+| Slider | `onValueChange` | `(value: number[], event) => void` | - |
+| Slider | `disabled` | `boolean` | `false` |
+| Slider | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
 
 ## ✦ Edmi additions
 - Brand-colored range and a round thumb (`elevation` raises the thumbs); focus shows a soft ring.

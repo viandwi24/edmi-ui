@@ -1,6 +1,6 @@
 ---
 title: Hover Card
-description: A preview of what is behind a link, for sighted mouse users. Opens on hover after a short delay.
+description: "Preview of what is behind a link, for sighted mouse users; opens on hover after a short delay."
 ---
 import ComponentDemo from "../../../../components/ComponentDemo.astro";
 import ComponentInstall from "../../../../components/ComponentInstall.astro";
@@ -22,10 +22,15 @@ import ComponentSource from "../../../../components/ComponentSource.astro";
 <ComponentSource name="hover-card" />
 
 ## API
-| Prop | Type | Default |
-| --- | --- | --- |
-| `HoverCard delay / closeDelay` | `number` (ms) | Base UI defaults |
-| `HoverCardContent side / align` | positioner props | `bottom` / `center` |
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| HoverCardTrigger | `delay`, `closeDelay` | `number`, `number` | Base UI defaults |
+| HoverCardContent | `side` | `top \| right \| bottom \| left` | `bottom` |
+| HoverCardContent | `align` | `start \| center \| end` | `center` |
+| HoverCardContent | `sideOffset`, `alignOffset` | `number`, `number` | `6`, `4` |
+
+Notes:
+- HoverCardContent `side` and `align` are positioner props.
 
 Parts: `HoverCard`, `HoverCardTrigger`, `HoverCardContent`. Built on Base UI `PreviewCard`.
 

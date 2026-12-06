@@ -1,0 +1,41 @@
+---
+title: Why Edmi
+description: "Who Edmi UI is for, what it adds on top of stock shadcn, and when you should stay on stock."
+---
+
+Edmi UI is an independent project. It is not affiliated with or endorsed by shadcn or the shadcn/ui maintainers.
+It is a set of three registries (React, Vue, Svelte) that the standard shadcn CLIs can install.
+
+## Who it is for
+
+- Teams already on shadcn/ui, shadcn-vue or shadcn-svelte who want a calmer, editorial look without rewriting components.
+- Products that need chat and agent interfaces: the AI pack has 56 `ai-*` items in all three frameworks.
+- Teams that ship more than one framework and want the same look and the same item names in each.
+
+## What it adds on top of stock shadcn
+
+- **Drop-in.** Same item names, anatomy and props. `add @edmi-ui/<name> --overwrite` restyles a stock component in place. Additions are marked ✦ and are additive only.
+- **Editorial look.** A minimal, flat default with OKLCH tokens, solid surfaces and tuned type (see [Rules](/edmi-ui/getting-started/rules/)).
+- **Opt-in depth.** The `elevation` prop (`sunken`, `flat`, `raised`, `floating`) and a layered mode. Nothing is raised unless you ask. See [Elevation](/edmi-ui/getting-started/elevation/).
+- **AI pack.** Conversation, message, prompt input, tool calls, reasoning, code, terminal, workflow canvas and more, installed with `ai-all` into `components/ai/`.
+- **Three frameworks, one manifest.** Base UI (React), Reka UI (Vue) and Bits UI (Svelte) ports are generated from one item list.
+- **Themes.** Base colors and accents as plain CSS variables. See [Theming](/edmi-ui/getting-started/theming/).
+
+## When to stay on stock shadcn
+
+- You need a long track record: Edmi is at 0.x and minor releases can contain breaking changes.
+- Your design system is already heavily customised and you do not want the Edmi look.
+- You rely on a framework or primitive library that Edmi does not port (for example Radix-based React shadcn components).
+
+## Comparison
+
+| | Stock shadcn | Edmi UI |
+| --- | --- | --- |
+| Look | Neutral default | Editorial minimalist, flat by default |
+| API compatibility | Reference | Same names, anatomy and props; ✦ additions only |
+| Depth system | None built in | Opt-in `elevation` and layered mode |
+| AI components | Separate projects | 56 `ai-*` items in all three ports |
+| Frameworks | React, Vue and Svelte via separate projects | React, Vue, Svelte from one manifest |
+| Stability | Mature | 0.x, breaking changes possible in minors |
+
+Next: [Installation](/edmi-ui/getting-started/installation/react/) or the [FAQ](/edmi-ui/getting-started/faq/).

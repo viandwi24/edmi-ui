@@ -26,9 +26,15 @@ The canonical code block of the kit: the body sits on `card`, the header on `mut
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| CodeBlock | `code`, `language`, `showLineNumbers` | `string`, `BundledLanguage`, `boolean` | `false` |
-| CodeBlockCopyButton | `onCopy`, `onError`, `timeout` | | `2000` |
-| CodeBlockLanguageSelector | `Select` props (`items`, `value`, `onValueChange`) | | |
+| CodeBlock | `code` | `string` | required |
+| CodeBlock | `language` | `BundledLanguage` | required |
+| CodeBlock | `showLineNumbers` | `boolean` | `false` |
+| CodeBlockCopyButton | `onCopy` | `() => void` | — |
+| CodeBlockCopyButton | `onError` | `(error) => void` | — |
+| CodeBlockCopyButton | `timeout` | `number` | `2000` |
+| CodeBlockLanguageSelector | `items` | `Record<string, ReactNode> \| readonly { label: ReactNode; value: any }[] \| readonly Group<any>[]` | — |
+| CodeBlockLanguageSelector | `value` | `unknown` | — |
+| CodeBlockLanguageSelector | `onValueChange` | `(value: unknown, eventDetails: SelectRootChangeEventDetails) => void` | — |
 
 ## ✦ Edmi additions
 - Highlight colours come from chart tokens instead of a fixed Shiki theme.

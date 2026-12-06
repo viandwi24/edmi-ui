@@ -26,10 +26,14 @@ Takes the segments of the AI SDK `transcribe()` result.
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| Transcription | `segments` | AI SDK transcription segments | |
-| Transcription | `currentTime`, `onSeek` | `number` (seconds), `(time) => void` | |
-| Transcription | `children` | `(segment, index) => ReactNode` | |
-| TranscriptionSegment | `segment`, `index` | | |
+| Transcription | `segments` | `TranscriptionSegment[]` | — |
+| Transcription | `currentTime`, `onSeek` | `number`, `(time: number) => void`
+| Transcription | `children` | `(segment, index) => ReactNode` | — |
+| TranscriptionSegment | `segment`, `index` | `TranscriptionSegment`, `number` | — |
+
+Notes:
+- Transcription `segments`: AI SDK transcription segments.
+- Transcription `currentTime` is in seconds.
 
 ## ✦ Edmi additions
 - States use tokens: active = `--primary` fill with `--primary-foreground`, past = `--muted-foreground`, future = `--muted-foreground-2`.

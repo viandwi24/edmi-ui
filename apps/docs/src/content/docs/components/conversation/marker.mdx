@@ -24,12 +24,12 @@ import ComponentSource from "../../../../components/ComponentSource.astro";
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| Marker | variant | `default \| border \| separator` | `default` |
-| Marker | render | `ReactElement` | none |
-| MarkerIcon, MarkerContent | `span` props | | |
+| Marker | `variant` | `default \| border \| separator` | `default` |
+| Marker | `render` | `ReactElement` | none |
+| MarkerIcon, MarkerContent | `…props` | `ComponentProps<"span">` | — |
 
 ## ✦ Edmi additions
 - 12.5px muted text and a 14px icon, matching the conversation board.
 
-## Vue / Svelte differences
+## Framework notes
 - **Svelte**: `Marker` has no `render` prop. Pass `href` to render an `<a>`.

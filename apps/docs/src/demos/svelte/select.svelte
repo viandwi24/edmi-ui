@@ -21,7 +21,7 @@
 </script>
 
 <Select type="single" bind:value>
-	<SelectTrigger class="w-52">
+	<SelectTrigger aria-label="Token" class="w-52">
 		{value ? tokens[value] : "Select a token"}
 	</SelectTrigger>
 	<SelectContent>

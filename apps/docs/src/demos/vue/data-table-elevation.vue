@@ -45,13 +45,13 @@ const columns = col.columns([
             : false,
         "onUpdate:modelValue": (v: boolean | "indeterminate") =>
           table.toggleAllPageRowsSelected(!!v),
-        ariaLabel: "Select all",
+        "aria-label": "Select all",
       }),
     cell: ({ row }) =>
       h(Checkbox, {
         modelValue: row.getIsSelected(),
         "onUpdate:modelValue": (v: boolean | "indeterminate") => row.toggleSelected(!!v),
-        ariaLabel: "Select row",
+        "aria-label": "Select row",
       }),
     enableSorting: false,
     enableHiding: false,

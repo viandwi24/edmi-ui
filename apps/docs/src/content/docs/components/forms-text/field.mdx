@@ -1,6 +1,6 @@
 ---
 title: Field
-description: Composes label, control, description and error into one accessible unit.
+description: "Composes label, control, description and error into one accessible unit; vertical, horizontal or responsive."
 ---
 import ComponentDemo from "../../../../components/ComponentDemo.astro";
 import ComponentInstall from "../../../../components/ComponentInstall.astro";
@@ -30,12 +30,12 @@ A `FieldLabel` that wraps a `Field` is a choice card. `elevation` on the `FieldL
 <ComponentDemo name="radio-group" demo="radio-group-elevation" />
 
 ## API
-| Prop | Type | Default |
-| --- | --- | --- |
-| Field orientation | `vertical \| horizontal \| responsive` | `vertical` |
-| FieldLegend variant | `legend \| label` | `legend` |
-| FieldError errors | `Array<{ message?: string }>` | none |
-| FieldLabel elevation ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| Field | `orientation` | `vertical \| horizontal \| responsive` | `vertical` |
+| FieldLegend | `variant` | `legend \| label` | `legend` |
+| FieldError | `errors` | `Array<{ message?: string }>` | none |
+| FieldLabel | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
 
 ## ✦ Edmi additions
 - Choice-card labels (a FieldLabel wrapping a Field) highlight with the ring border when checked; `elevation` adds depth.

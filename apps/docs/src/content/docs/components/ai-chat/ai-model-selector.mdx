@@ -26,15 +26,23 @@ Built on `command` and `dialog`.
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| ModelSelector | `Dialog` props (`open`, `onOpenChange`) | | |
-| ModelSelectorTrigger | `render` | element, e.g. `<Button variant="outline" />` | |
-| ModelSelectorContent | `title` | `ReactNode` (screen reader) | `Model Selector` |
-| ModelSelectorLogo | `provider` | models.dev provider id | |
-| ModelSelectorInput/List/Empty/Group/Item/Shortcut/Separator/Name/LogoGroup, ModelSelectorDialog | | | |
+| ModelSelector | `open`, `onOpenChange` | `boolean`, `(open: boolean) => void` | — |
+| ModelSelectorTrigger | `render` | `ReactElement` | — |
+| ModelSelectorContent | `title` | `ReactNode` | `Model Selector` |
+| ModelSelectorContent | `showCloseButton` | `boolean` | `false` |
+| ModelSelectorLogo | `provider` | `string` | required |
+| ModelSelectorDialog | `…props` | `ComponentProps<typeof CommandDialog>` | none |
+
+These parts add no props of their own: `ModelSelectorInput/List/Empty/Group/Item/Shortcut/Separator/Name/LogoGroup`.
+
+Notes:
+- ModelSelectorTrigger `render`: E.g. `<Button variant="outline" />`.
+- ModelSelectorContent `title`: Screen reader only.
+- ModelSelectorLogo `provider`: A models.dev provider id.
 
 Logos load from `https://models.dev/logos/<provider>.svg`.
 
-## Vue and Svelte
+## Framework notes
 - Trigger: React `render={<Button />}`, Vue `as-child`, Svelte `{#snippet child({ props })}`. Item selection: React `onSelect`, Vue `@select`, Svelte `onSelect`.
 
 ## ✦ Edmi additions

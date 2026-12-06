@@ -26,10 +26,12 @@ Built on `badge`, `button` and `switch`.
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| EnvironmentVariables | `showValues`, `defaultShowValues`, `onShowValuesChange` | `boolean`, `boolean`, `(show) => void` | `false` |
-| EnvironmentVariable | `name`, `value` | `string`, `string` | |
+| EnvironmentVariables | `showValues` | `boolean` | — |
+| EnvironmentVariables | `defaultShowValues` | `boolean` | `false` |
+| EnvironmentVariables | `onShowValuesChange` | `(show) => void` | — |
+| EnvironmentVariable | `name`, `value` | `string`, `string` | — |
 | EnvironmentVariableCopyButton | `copyFormat` | `name \| value \| export` | `value` |
-| EnvironmentVariableRequired | `Badge` props | | `warning` |
+| EnvironmentVariableRequired | `…props` | `ComponentProps<typeof Badge>` | `warning` |
 
 ## ✦ Edmi additions
 - Masked values use a fixed length so the real length never leaks.

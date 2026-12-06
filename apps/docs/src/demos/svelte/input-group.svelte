@@ -18,7 +18,7 @@
 <div class="grid w-full max-w-sm gap-3">
 	<InputGroup>
 		<InputGroupAddon>
-			<MagnifyingGlassIcon />
+			<MagnifyingGlassIcon aria-hidden="true" />
 		</InputGroupAddon>
 		<InputGroupInput bind:value={query} placeholder="Search indexes" />
 	</InputGroup>
@@ -32,13 +32,13 @@
 		<InputGroupAddon>
 			<InputGroupText>https://</InputGroupText>
 		</InputGroupAddon>
-		<InputGroupInput value="stockbreak.fun/mag4" />
+		<InputGroupInput aria-label="Index URL" value="stockbreak.fun/mag4" />
 	</InputGroup>
 	<InputGroup>
-		<InputGroupInput value="7xKXtg2CW87d97Qp3h" readonly />
+		<InputGroupInput aria-label="Wallet address" value="7xKXtg2CW87d97Qp3h" readonly />
 		<InputGroupAddon align="inline-end">
 			<InputGroupButton size="icon-xs" aria-label="Copy">
-				<CopyIcon />
+				<CopyIcon aria-hidden="true" />
 			</InputGroupButton>
 		</InputGroupAddon>
 	</InputGroup>
@@ -47,7 +47,7 @@
 		<InputGroupAddon align="block-end">
 			<InputGroupText>52%</InputGroupText>
 			<Button size="icon-xs" class="ml-auto" aria-label="Send">
-				<ArrowUpIcon />
+				<ArrowUpIcon aria-hidden="true" />
 			</Button>
 		</InputGroupAddon>
 	</InputGroup>

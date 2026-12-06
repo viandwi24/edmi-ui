@@ -25,7 +25,11 @@ export default function Demo() {
 				<div key={value} className="flex flex-col gap-2">
 					<p className="text-xs font-medium text-muted-foreground">{label}</p>
 					<Select defaultValue="nvdax" items={tokens}>
-						<SelectTrigger elevation={value} className="w-48">
+						<SelectTrigger
+							aria-label="Token"
+							elevation={value}
+							className="w-48"
+						>
 							<SelectValue placeholder="Select a token" />
 						</SelectTrigger>
 						<SelectContent alignItemWithTrigger={false}>

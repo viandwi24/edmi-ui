@@ -13,7 +13,7 @@
 			<Card.Title>Rebalance limits</Card.Title>
 		</Card.Header>
 		<Card.Content class="flex flex-col gap-3">
-			<Input value="5%" />
+			<Input aria-label="Rebalance limit" value="5%" />
 			<div class="flex gap-2">
 				<Button>Save</Button>
 				<Popover.Root>

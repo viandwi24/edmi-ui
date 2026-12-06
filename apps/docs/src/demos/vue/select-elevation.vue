@@ -9,7 +9,7 @@ const levels = [{ value: "sunken", label: "Sunken (-1)" }, { value: "flat", labe
     <div v-for="level in levels" :key="level.value" class="flex flex-col gap-2">
       <p class="text-xs font-medium text-muted-foreground">{{ level.label }}</p>
       <Select default-value="nvdax">
-        <SelectTrigger :elevation="level.value" class="w-48"><SelectValue /></SelectTrigger>
+        <SelectTrigger aria-label="Token" :elevation="level.value" class="w-48"><SelectValue /></SelectTrigger>
         <SelectContent>
           <SelectItem value="nvdax">NVDAx</SelectItem>
           <SelectItem value="msftx">MSFTx</SelectItem>

@@ -1,0 +1,56 @@
+---
+title: FAQ
+description: "Short answers about mixing with stock shadcn, updates, frameworks, versions, themes and licensing."
+---
+
+## Can I mix Edmi with stock shadcn components?
+
+Yes. Items share names and anatomy with stock, so you can install only the Edmi items you want. Edmi expects its
+`theme` item (tokens) to be installed so styles resolve.
+
+## What does `--overwrite` do?
+
+It replaces the files of a component that is already in your project with the Edmi version. Commit first and review the
+diff: local edits to that file are lost.
+
+## Do I need all three frameworks?
+
+No. Install the registry for the framework you use. The React, Vue and Svelte registries are independent.
+
+## How do I update?
+
+Components are copied, so you re-add them with `--overwrite` and review the diff. See [Upgrading](/edmi-ui/getting-started/upgrading/).
+
+## How do themes work?
+
+Four knobs on `<html>`: dark mode class, `data-base`, `data-theme` and `--radius`. Or install a `theme-<base>-<accent>`
+item. See [Theming](/edmi-ui/getting-started/theming/).
+
+## Is `elevation` required?
+
+No. Every component is flat by default. Depth is opt-in per component or per scope. See [Elevation](/edmi-ui/getting-started/elevation/).
+
+## Can I use npm, pnpm, yarn or bun?
+
+Yes, all of them. Commands on this site follow the package manager you pick in any command block (npm by default).
+
+## Which Svelte and SvelteKit versions are supported?
+
+Svelte 5 and SvelteKit 3 with Tailwind CSS v4. For a Svelte 3 or 4 project, migrate first with `npx sv migrate svelte-5`.
+
+## Which React and Vue versions?
+
+The registries are developed against React 19 and Vue 3.5, with Tailwind CSS v4.
+
+## Is it free?
+
+Yes. Edmi UI is MIT licensed. The AI pack derives from open-source projects; see the NOTICE file in the repository.
+
+## Where are AI components installed?
+
+In `components/ai/` (Svelte: `$lib/components/ai/`), separate from `components/ui/`. Install them with `ai-all`.
+
+## Why do Vue icons differ slightly?
+
+Registry sources import icons from `@lucide/vue`, and shadcn-vue only rewrites names present in its icon map. Where a
+Phosphor equivalent does not exist, a close substitute is used.

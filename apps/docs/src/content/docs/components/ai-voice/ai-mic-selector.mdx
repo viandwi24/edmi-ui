@@ -26,18 +26,26 @@ Built on `popover` and `command`.
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| MicSelector | `value`, `defaultValue`, `onValueChange` | device id | |
-| MicSelector | `open`, `defaultOpen`, `onOpenChange` | `boolean` | `false` |
-| MicSelector | `devices` ✦ | `MediaDeviceInfo[]`; omit to enumerate the audio inputs (asks for permission when the list opens) | |
-| MicSelectorList | `children` | `(devices: MediaDeviceInfo[]) => ReactNode` | |
-| MicSelectorItem | `value` | device id | |
-| MicSelectorLabel | `device`, `showId` | `MediaDeviceInfo`, `boolean` | `true` |
+| MicSelector | `value` | `string` | — |
+| MicSelector | `defaultValue` | `string` | — |
+| MicSelector | `onValueChange` | `(deviceId: string) => void` | — |
+| MicSelector | `open`, `defaultOpen`, `onOpenChange` | `boolean`, `boolean`, `(open: boolean) => void`
+| MicSelector | `devices` ✦ | `MediaDeviceInfo[]` | — |
+| MicSelectorList | `children` | `(devices: MediaDeviceInfo[]) => ReactNode` | — |
+| MicSelectorItem | `value` | `string` | required |
+| MicSelectorLabel | `device` | `MediaDeviceInfo` | required |
+| MicSelectorLabel | `showId` | `boolean` | `true` |
+
+Notes:
+- MicSelector `value`: The device id.
+- MicSelector `devices`: Omit it to enumerate the audio inputs (asks for permission when the list opens).
+- MicSelectorItem `value`: The device id.
 
 `useAudioDevices()` is exported for custom pickers.
 
 ## ✦ Edmi additions
-- `devices` prop, so a demo or a server-provided list needs no permission prompt.
-- `MicSelectorLabel` prints the `(1a2b:3c4d)` suffix as a muted mono id on the right; `MicSelectorValue` shows the name only.
+- devices prop, so a demo or a server-provided list needs no permission prompt.
+- MicSelectorLabel prints the `(1a2b:3c4d)` suffix as a muted mono id on the right; `MicSelectorValue` shows the name only.
 - The selected item shows the check; selecting closes the popover. The command highlight is no longer tied to the selected value, so arrow keys and hover do not change the selection.
 
 ## Framework notes

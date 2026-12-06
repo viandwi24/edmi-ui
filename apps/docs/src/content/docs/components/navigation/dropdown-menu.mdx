@@ -1,6 +1,6 @@
 ---
 title: Dropdown Menu
-description: A menu of actions opened by a button, with labels, icons, shortcuts, checkbox and radio items, sub-menus and destructive items.
+description: "Menu of actions opened by a button: items (default, destructive), checkbox and radio items, labels, shortcuts and sub-menus."
 ---
 import ComponentDemo from "../../../../components/ComponentDemo.astro";
 import ComponentInstall from "../../../../components/ComponentInstall.astro";
@@ -30,15 +30,15 @@ Flat by default. On `DropdownMenuContent`, `raised` (+1) adds the bevel and `flo
 <ComponentDemo name="dropdown-menu" demo="dropdown-menu-elevation" />
 
 ## API
-| Prop | Type | Default |
-| --- | --- | --- |
-| `DropdownMenuContent side` | `top \| right \| bottom \| left` | `bottom` |
-| `DropdownMenuContent align` | `start \| center \| end` | `start` |
-| `DropdownMenuContent sideOffset` | `number` | `4` |
-| `DropdownMenuContent elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
-| `DropdownMenuItem variant` | `default \| destructive` | `default` |
-| `DropdownMenuItem inset` | `boolean` | `false` |
-| `DropdownMenuTrigger render` | `ReactElement` | none (Base UI, replaces `asChild`) |
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| DropdownMenuContent | `side` | `top \| right \| bottom \| left` | `bottom` |
+| DropdownMenuContent | `align` | `start \| center \| end` | `start` |
+| DropdownMenuContent | `sideOffset` | `number` | `4` |
+| DropdownMenuContent | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| DropdownMenuItem | `variant` | `default \| destructive` | `default` |
+| DropdownMenuItem | `inset` | `boolean` | `false` |
+| DropdownMenuTrigger | `render` | `ReactElement` | none (Base UI, replaces `asChild`) |
 
 Parts: `DropdownMenu`, `DropdownMenuTrigger`, `DropdownMenuContent`, `DropdownMenuGroup`, `DropdownMenuLabel`, `DropdownMenuItem`, `DropdownMenuCheckboxItem`, `DropdownMenuRadioGroup`, `DropdownMenuRadioItem`, `DropdownMenuSeparator`, `DropdownMenuShortcut`, `DropdownMenuSub`, `DropdownMenuSubTrigger`, `DropdownMenuSubContent`, `DropdownMenuPortal`.
 

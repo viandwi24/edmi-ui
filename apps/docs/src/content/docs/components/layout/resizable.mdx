@@ -1,6 +1,6 @@
 ---
 title: Resizable
-description: Panels the user can resize by dragging a handle.
+description: "Panels the user can resize by dragging a handle."
 ---
 import ComponentDemo from "../../../../components/ComponentDemo.astro";
 import ComponentInstall from "../../../../components/ComponentInstall.astro";
@@ -22,17 +22,21 @@ import ComponentSource from "../../../../components/ComponentSource.astro";
 <ComponentSource name="resizable" />
 
 ## API
-| Prop | Type | Default |
-| --- | --- | --- |
-| `ResizablePanelGroup orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
-| `ResizablePanel defaultSize` | `number` (px) or `string` (e.g. `"60%"`) | — |
-| `ResizableHandle withHandle` | `boolean` | `false` |
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| ResizablePanelGroup | `orientation` | `horizontal \| vertical` | `horizontal` |
+| ResizablePanelGroup | `…props` | `react-resizable-panels` Group props | none |
+| ResizablePanel | `defaultSize`, `minSize`, `maxSize` | `number` (px) or `string` (e.g. `"60%"`) | none |
+| ResizablePanel | `…props` | `react-resizable-panels` Panel props | none |
+| ResizableHandle | `withHandle` | `boolean` | `false` |
+| ResizableHandle | `…props` | `react-resizable-panels` Separator props | none |
 
-Built on `react-resizable-panels` v4 (`orientation`, not `direction`).
+Notes:
+- Built on `react-resizable-panels` v4: The prop is `orientation`, not `direction`, and numbers are pixels (use percent strings).
 
 ## ✦ Edmi additions
 - Handle grip is the Edmi 12x22 chip (`--card` fill, 1px `--border`).
 
-## Vue / Svelte differences
-- **Vue**: `ResizablePanelGroup`, `ResizablePanel`, `ResizableHandle` (Reka Splitter). Takes `direction` and a numeric `default-size`; the panel group needs an `id` for SSR and persisted layouts.
-- **Svelte**: `Resizable.PaneGroup`, `Resizable.Pane`, `Resizable.Handle` (paneforge). Takes `direction` and a numeric `defaultSize`.
+## Framework notes
+- **Vue**: `ResizablePanelGroup`, `ResizablePanel`, `ResizableHandle` (Reka Splitter). The group takes `direction` and needs an `id` for SSR and persisted layouts; panels take a numeric percent `default-size`.
+- **Svelte**: `ResizablePanelGroup`, `ResizablePanel`, `ResizableHandle` (paneforge). The group takes `direction`, panels a numeric percent `defaultSize`. The older `ResizablePaneGroup`, `ResizablePane`, `PaneGroup` and `Pane` names remain as deprecated aliases; `Handle`, `Panel` and `PanelGroup` are exported too.

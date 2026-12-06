@@ -32,7 +32,7 @@ const Resolved = defineComponent(() => {
               <CardTitle>Rebalance limits</CardTitle>
             </CardHeader>
             <CardContent class="flex flex-col gap-3">
-              <Input default-value="5%" />
+              <Input aria-label="Rebalance limit" default-value="5%" />
               <div class="flex gap-2">
                 <Button>Save</Button>
                 <Popover>

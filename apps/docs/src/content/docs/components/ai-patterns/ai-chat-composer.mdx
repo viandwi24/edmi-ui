@@ -35,13 +35,39 @@ The composer plate is an overlay surface: flat by default, floating in layered m
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
 | ChatComposer | `onSubmit` | `(message, event) => void` | required |
-| ChatComposer | `elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
-| ChatComposer | `placeholder`, `status`, `onStop` | `string`, `ChatStatus`, `() => void` | `Reply` |
-| ChatComposer | `onAttach`, `onSpeech` | `() => void` (button hidden when omitted) | |
-| ChatComposer | `disclaimer` | `ReactNode` (Vue: `disclaimer` slot, Svelte: `string \| Snippet`) | |
-| ChatComposer | `models`, `model`, `defaultModel`, `onModelChange` | `{ id, label }[]`, ids (Vue: `v-model:model`, Svelte: `bind:model` plus `onModelChange`) | first option |
-| ChatComposer | `efforts`, `effort`, `defaultEffort`, `onEffortChange` | same shape (`v-model:effort`, `bind:effort`) | first option |
-| ChatComposer | `modes`, `mode`, `defaultMode`, `onModeChange` | same shape (`v-model:mode`, `bind:mode`) | first option |
+| ChatComposer | `accept` | `string` | — |
+| ChatComposer | `multiple` | `boolean` | — |
+| ChatComposer | `maxFiles` | `number` | — |
+| ChatComposer | `maxFileSize` | `number` | — |
+| ChatComposer | `globalDrop` | `boolean` | `false` |
+| ChatComposer | `syncHiddenInput` | `boolean` | `false` |
+| ChatComposer | `onError` | `(err: { code: "accept" \| "max_files" \| "max_file_size"; message: string }) => void` | — |
+| ChatComposer | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| ChatComposer | `placeholder` | `string` | `"Reply"` |
+| ChatComposer | `status` | `ChatStatus` | — |
+| ChatComposer | `onStop` | `() => void` | — |
+| ChatComposer | `onAttach` | `() => void` | — |
+| ChatComposer | `onSpeech` | `() => void` | — |
+| ChatComposer | `disclaimer` | `ReactNode` | — |
+| ChatComposer | `models` | `{ id, label }[]` | — |
+| ChatComposer | `model` | `string` | — |
+| ChatComposer | `defaultModel` | `string` | — |
+| ChatComposer | `onModelChange` | `(id: string) => void` | — |
+| ChatComposer | `efforts` | `{ id, label }[]` | — |
+| ChatComposer | `effort` | `string` | — |
+| ChatComposer | `defaultEffort` | `string` | — |
+| ChatComposer | `onEffortChange` | `(id: string) => void` | — |
+| ChatComposer | `modes` | `{ id, label }[]` | — |
+| ChatComposer | `mode` | `string` | — |
+| ChatComposer | `defaultMode` | `string` | — |
+| ChatComposer | `onModeChange` | `(id: string) => void` | — |
+
+Notes:
+- ChatComposer `onAttach`, `onSpeech`: Button hidden when omitted.
+- ChatComposer `disclaimer`: A Vue `disclaimer` slot, or a Svelte `string \| Snippet`.
+- ChatComposer `models`: The option ids are the values of `model` (Vue `v-model:model`, Svelte `bind:model` plus `onModelChange`).
+- ChatComposer `efforts`, `effort`, `defaultEffort`, `onEffortChange`: Same shape (`v-model:effort`, `bind:effort`)
+- ChatComposer `modes`, `mode`, `defaultMode`, `onModeChange`: Same shape (`v-model:mode`, `bind:mode`)
 
 ## ✦ Edmi additions
 - A one-line field with an enter hint, and a quiet footer row below it (not inside the field): attach, speech, disclaimer, model with effort, mode.

@@ -1,6 +1,6 @@
 ---
 title: Input Group
-description: Icons, text, buttons or keys around an input sharing one focus ring.
+description: "Icons, text, buttons or keys around an input or textarea sharing one focus ring."
 ---
 import ComponentDemo from "../../../../components/ComponentDemo.astro";
 import ComponentInstall from "../../../../components/ComponentInstall.astro";
@@ -30,12 +30,12 @@ The group is the field: `elevation` applies to the whole group (inner input and 
 <ComponentDemo name="input-group" demo="input-group-elevation" />
 
 ## API
-| Prop | Type | Default |
-| --- | --- | --- |
-| InputGroupAddon align | `inline-start \| inline-end \| block-start \| block-end` | `inline-start` |
-| InputGroupButton size | `xs \| sm \| icon-xs \| icon-sm` | `xs` |
-| InputGroupButton variant | Button variants | `ghost` |
-| `elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| InputGroupAddon | `align` | `inline-start \| inline-end \| block-start \| block-end` | `inline-start` |
+| InputGroupButton | `size` | `xs \| sm \| icon-xs \| icon-sm` | `xs` |
+| InputGroupButton | `variant` | `VariantProps<typeof buttonVariants>["variant"]` | `ghost` |
+| InputGroup | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
 
 ## ✦ Edmi additions
-- `InputGroupText` addons render as a muted segment with a divider.
+- InputGroupText addons render as a muted segment with a divider.

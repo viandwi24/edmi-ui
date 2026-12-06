@@ -9,7 +9,7 @@ import {
 </script>
 
 <template>
-  <InputOTP :maxlength="6" :pattern="REGEXP_ONLY_DIGITS">
+  <InputOTP aria-label="One-time code" :maxlength="6" :pattern="REGEXP_ONLY_DIGITS">
     <template #default="{ slots }">
       <InputOTPGroup>
         <InputOTPSlot v-for="(_, i) in slots.slice(0, 3)" :key="i" :index="i" />

@@ -1,6 +1,6 @@
 ---
 title: Toggle Group
-description: A set of toggles; spacing 2 by default, 0 joins them.
+description: "A set of toggles; spacing 2 by default, 0 joins them. Supports vertical orientation and a flat segmented track variant."
 ---
 import ComponentDemo from "../../../../components/ComponentDemo.astro";
 import ComponentInstall from "../../../../components/ComponentInstall.astro";
@@ -30,15 +30,15 @@ See the [Elevation guide](/edmi-ui/getting-started/elevation/) for the levels, r
 <ComponentDemo name="toggle-group" demo="toggle-group-elevation" />
 
 ## API
-| Prop | Type | Default |
-| --- | --- | --- |
-| variant | `default \| outline \| segmented` | `default` |
-| size | `sm \| default \| lg` | `default` |
-| spacing | `number` | `2` |
-| orientation | `horizontal \| vertical` | `horizontal` |
-| multiple | `boolean` | `false` |
-| value / defaultValue | `string[]` | none |
-| `elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| ToggleGroup | `variant` | `default \| outline \| segmented` | `default` |
+| ToggleGroup | `size` | `sm \| default \| lg` | `default` |
+| ToggleGroup | `spacing` | `number` | `2` |
+| ToggleGroup | `orientation` | `horizontal \| vertical` | `horizontal` |
+| ToggleGroup | `multiple` | `boolean` | `false` |
+| ToggleGroup | `value` / `defaultValue` | `string[]` | none |
+| ToggleGroup | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
 
 ## ✦ Edmi additions
 - `variant="segmented"`: flat track with a tab-active fill (for single selection such as ranges).

@@ -24,21 +24,21 @@
 			<div class="grid gap-3 sm:grid-cols-2">
 				<InputGroup elevation={level.value}>
 					<InputGroupAddon>
-						<MagnifyingGlassIcon />
+						<MagnifyingGlassIcon aria-hidden="true" />
 					</InputGroupAddon>
 					<InputGroupInput placeholder="Search indexes" />
 				</InputGroup>
 				<InputGroup elevation={level.value}>
-					<InputGroupInput value="1,000.00" class="font-mono tabular-nums" />
+					<InputGroupInput aria-label="Amount" value="1,000.00" class="font-mono tabular-nums" />
 					<InputGroupAddon align="inline-end">
 						<InputGroupText>USDC</InputGroupText>
 					</InputGroupAddon>
 				</InputGroup>
 				<InputGroup elevation={level.value}>
-					<InputGroupInput value="7xKXtg2C…Qp3h" readonly class="font-mono text-[13px]" />
+					<InputGroupInput aria-label="Wallet address" value="7xKXtg2C…Qp3h" readonly class="font-mono text-[13px]" />
 					<InputGroupAddon align="inline-end">
 						<InputGroupButton size="icon-xs" aria-label="Copy">
-							<CopyIcon />
+							<CopyIcon aria-hidden="true" />
 						</InputGroupButton>
 					</InputGroupAddon>
 				</InputGroup>

@@ -40,7 +40,7 @@
 					Rebalance automatically when drift passes the limit.
 				</FieldDescription>
 			</FieldContent>
-			<Switch bind:checked={keeper} />
+			<Switch aria-label="Allow keeper" bind:checked={keeper} />
 		</Field>
 	</FieldGroup>
 </FieldSet>

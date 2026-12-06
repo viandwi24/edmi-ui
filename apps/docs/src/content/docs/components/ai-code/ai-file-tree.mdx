@@ -26,11 +26,20 @@ Built on `collapsible`.
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| FileTree | `expanded`, `defaultExpanded`, `onExpandedChange` | `Set<string>` | |
-| FileTree | `selectedPath`, `onSelect` | `string`, `(path) => void` | |
-| FileTreeFolder | `path`, `name` | `string` | |
-| FileTreeFile | `path`, `name`, `icon` | `string`, `ReactNode` | |
-| FileTreeActions | | stops click propagation | |
+| FileTree | `expanded` | `Set<string>` | — |
+| FileTree | `defaultExpanded` | `Set<string>` | `new Set()` |
+| FileTree | `onExpandedChange` | `(expanded: Set<string>) => void` | — |
+| FileTree | `selectedPath`, `onSelect` | `string`, `(path) => void` | — |
+| FileTreeFolder | `path` | `string` | required |
+| FileTreeFolder | `name` | `string` | required |
+| FileTreeFile | `path` | `string` | required |
+| FileTreeFile | `name` | `string` | required |
+| FileTreeFile | `icon` | `ReactNode` | — |
+
+These parts add no props of their own: `FileTreeActions`.
+
+Notes:
+- FileTreeActions: Stops click propagation.
 
 ## ✦ Edmi additions
 - Rows are 28px with an `accent` fill for the selected path; folder icons use `chart-3`; no connector lines.

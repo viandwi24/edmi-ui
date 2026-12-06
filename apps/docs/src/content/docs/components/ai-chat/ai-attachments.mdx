@@ -27,11 +27,17 @@ Built on `attachment`.
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
 | Attachments | `variant` | `grid \| inline \| list` | `grid` |
-| Attachment | `data`, `onRemove` | `FileUIPart \| SourceDocumentUIPart` + `id`, `size?` | |
+| Attachment | `data`, `onRemove` | `FileUIPart \| SourceDocumentUIPart`, `() => void` | — |
 | AttachmentInfo | `showMediaType` | `boolean` | `false` |
-| AttachmentPreview, AttachmentRemove, AttachmentHoverCard*, AttachmentEmpty | | | |
+| AttachmentPreview | `fallbackIcon` | `ReactNode` | file icon |
+| AttachmentRemove | `label` | `string` | `"Remove"` |
 
-## Vue and Svelte
+These parts add no props of their own: `AttachmentPreview`, `AttachmentRemove`, `AttachmentHoverCard*`, `AttachmentEmpty`.
+
+Notes:
+- Attachment `data` also carries `id` and `size?`.
+
+## Framework notes
 - Remove: React `onRemove` prop, Vue `@remove` listener, Svelte `onRemove` prop; the remove button only shows when it is set. The hover card trigger wraps an `Attachment` with `render` (React), `as-child` (Vue) or a `child` snippet (Svelte).
 
 ## ✦ Edmi additions

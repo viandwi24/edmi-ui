@@ -9,7 +9,7 @@ const levels = [{ value: "sunken", label: "Sunken (-1)" }, { value: "flat", labe
   <div class="flex flex-col gap-5">
     <div v-for="level in levels" :key="level.value" class="flex flex-col gap-2">
       <p class="text-xs font-medium text-muted-foreground">{{ level.label }}</p>
-      <InputOTP :maxlength="4" :pattern="REGEXP_ONLY_DIGITS" :elevation="level.value">
+      <InputOTP aria-label="One-time code" :maxlength="4" :pattern="REGEXP_ONLY_DIGITS" :elevation="level.value">
         <template #default="{ slots }">
           <InputOTPGroup>
             <InputOTPSlot v-for="(_, i) in slots" :key="i" :index="i" />

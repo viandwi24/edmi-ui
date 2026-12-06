@@ -1,6 +1,6 @@
 ---
 title: Input OTP
-description: One-time code entry with grouped slots. Paste fills all slots.
+description: "One-time code entry with grouped slots, caret and paste support; paste fills all slots."
 ---
 import ComponentDemo from "../../../../components/ComponentDemo.astro";
 import ComponentInstall from "../../../../components/ComponentInstall.astro";
@@ -30,12 +30,12 @@ Set `elevation` on `InputOTP` for every slot, or on a single `InputOTPSlot`. `su
 <ComponentDemo name="input-otp" demo="input-otp-elevation" />
 
 ## API
-| Prop | Type | Default |
-| --- | --- | --- |
-| maxLength | `number` | required |
-| pattern | `string` | none |
-| InputOTPSlot index | `number` | required |
-| `elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| InputOTP | `maxLength` | `number` | required |
+| InputOTP | `pattern` | `string` | none |
+| InputOTPSlot | `index` | `number` | required |
+| InputOTP | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
 
 ## ✦ Edmi additions
 - Slots are separate boxes; the active slot gets the focus halo.

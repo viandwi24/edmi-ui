@@ -23,7 +23,7 @@ const config = {
     </CardHeader>
     <CardContent class="flex-1 items-center px-5 pt-2.5 pb-0">
       <ChartContainer :config="config" class="aspect-auto h-auto w-full">
-        <svg viewBox="0 0 256 210" role="img" class="mx-auto aspect-[256/210] max-h-52 w-full">
+        <svg viewBox="0 0 256 210" role="img" aria-label="Radial chart, stacked" class="mx-auto aspect-[256/210] max-h-52 w-full">
         <path d="M28.0,140.0A100,100 0 0 1 183.0,56.5" fill="none" stroke="var(--color-desktop)" stroke-width="22"><title>Desktop: 1,260</title></path>
         <path d="M184.7,57.6A100,100 0 0 1 228.0,140.0" fill="none" stroke="var(--color-mobile)" stroke-width="22"><title>Mobile: 570</title></path>
         <text x="128" y="120" text-anchor="middle" class="fill-foreground" font-size="28" font-weight="600" letter-spacing="-1">1,830</text>

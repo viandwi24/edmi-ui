@@ -1,6 +1,6 @@
 ---
 title: Input
-description: Single-line text field on the card surface with a focus ring; `elevation` adds sunken, raised and floating depth.
+description: "Single-line text field on the card surface with a focus ring and an aria-invalid state; the elevation prop adds sunken, raised and floating depth."
 ---
 import ComponentDemo from "../../../../components/ComponentDemo.astro";
 import ComponentInstall from "../../../../components/ComponentInstall.astro";
@@ -30,11 +30,14 @@ Fields are flat by default and sink (-1) in layered mode. `sunken` shows a soft 
 <ComponentDemo name="input" demo="input-elevation" />
 
 ## API
-| Prop | Type | Default |
-| --- | --- | --- |
-| Props | `React.ComponentProps<"input">` (Base UI Input) | none |
-| aria-invalid | `boolean` | `false` |
-| `elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| Input | `…props` | `ComponentProps<"input">` | none |
+| Input | `aria-invalid` | `boolean` | `false` |
+| Input | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+
+Notes:
+- Input is a Base UI Input and takes all native input props.
 
 ## ✦ Edmi additions
 - No size prop; the state comes from `disabled` and `aria-invalid`.

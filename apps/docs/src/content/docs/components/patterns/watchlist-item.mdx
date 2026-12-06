@@ -32,11 +32,14 @@ Flat by default. `elevation` raises only the active row: `raised` (+1) adds the 
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| `WatchlistItem` | `symbol` / `price` / `change` | `string` | required |
-| | `color` | CSS color | `var(--chart-1)` |
-| | `letter` | `string` | first letter of `symbol` |
-| | `active` | `boolean` | `false` |
-| | `elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| WatchlistItem | `symbol` / `price` / `change` | `string` | required |
+| WatchlistItem | `color` | `string` | `var(--chart-1)` |
+| WatchlistItem | `letter` | `string` | first letter of `symbol` |
+| WatchlistItem | `active` | `boolean` | `false` |
+| WatchlistItem | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+
+Notes:
+- WatchlistItem `color`: CSS color.
 
 Renders an `<a>`; pass `href` and other anchor props.
 

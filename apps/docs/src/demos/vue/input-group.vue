@@ -29,10 +29,10 @@ import {
       <InputGroupAddon>
         <InputGroupText>https://</InputGroupText>
       </InputGroupAddon>
-      <InputGroupInput default-value="stockbreak.fun/mag4" />
+      <InputGroupInput aria-label="Index URL" default-value="stockbreak.fun/mag4" />
     </InputGroup>
     <InputGroup>
-      <InputGroupInput default-value="7xKXtg2CW87d97Qp3h" readonly />
+      <InputGroupInput aria-label="Wallet address" default-value="7xKXtg2CW87d97Qp3h" readonly />
       <InputGroupAddon align="inline-end">
         <InputGroupButton size="icon-xs" aria-label="Copy">
           <CopyIcon />

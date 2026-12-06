@@ -28,13 +28,13 @@ const levels = [
           <InputGroupInput placeholder="Search indexes" />
         </InputGroup>
         <InputGroup :elevation="level.value">
-          <InputGroupInput default-value="1,000.00" class="font-mono tabular-nums" />
+          <InputGroupInput aria-label="Amount" default-value="1,000.00" class="font-mono tabular-nums" />
           <InputGroupAddon align="inline-end">
             <InputGroupText>USDC</InputGroupText>
           </InputGroupAddon>
         </InputGroup>
         <InputGroup :elevation="level.value">
-          <InputGroupInput default-value="7xKXtg2C…Qp3h" readonly class="font-mono text-[13px]" />
+          <InputGroupInput aria-label="Wallet address" default-value="7xKXtg2C…Qp3h" readonly class="font-mono text-[13px]" />
           <InputGroupAddon align="inline-end">
             <InputGroupButton size="icon-xs" aria-label="Copy">
               <CopyIcon />

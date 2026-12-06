@@ -26,7 +26,7 @@ const config = {
     </CardHeader>
     <CardContent class="flex-1 items-center px-5 pt-2.5 pb-0">
       <ChartContainer :config="config" class="aspect-auto h-auto w-full">
-        <svg viewBox="0 0 256 240" role="img" class="mx-auto aspect-square max-h-60 w-full">
+        <svg viewBox="0 0 256 240" role="img" aria-label="Radial chart, grid" class="mx-auto aspect-square max-h-60 w-full">
         <circle cx="128" cy="120" r="18" fill="none" stroke="color-mix(in srgb,var(--border) 75%,var(--card))" />
         <circle cx="128" cy="120" r="36" fill="none" stroke="color-mix(in srgb,var(--border) 75%,var(--card))" />
         <circle cx="128" cy="120" r="54" fill="none" stroke="color-mix(in srgb,var(--border) 75%,var(--card))" />

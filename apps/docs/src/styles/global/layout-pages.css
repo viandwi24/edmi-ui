@@ -1,0 +1,82 @@
+/* ---------------------------------------- full-width pages (splash: no docs sidebar) ---------------------------------------- */
+/* Themes, Examples and Changelog use Starlight's splash template and widen the content column. */
+html:root:has(.edmi-wide) {
+	--sl-content-width: 96rem;
+	--sl-content-pad-x: 1.5rem;
+}
+html:root:has(.edmi-changelog) {
+	--sl-content-width: 46rem;
+}
+.edmi-wide {
+	padding-block: 0 3rem;
+}
+.edmi-wide > * {
+	margin-top: 0 !important;
+}
+.edmi-page-h {
+	margin: 0;
+	font-size: clamp(2rem, 4vw, 2.625rem);
+	font-weight: 500;
+	letter-spacing: -0.035em;
+	line-height: 1.08;
+	color: var(--ink-soft);
+}
+@media (max-width: 39.99rem) {
+	html:root:has(.edmi-wide) {
+		--sl-content-pad-x: 1rem;
+	}
+}
+.sidebar-content .edmi-side-det > ul > li > a {
+	padding-inline-start: 1.125rem;
+}
+
+/* ---------------------------------------- one-screen app pages (Themes) ---------------------------------------- */
+/* The page is exactly 100dvh: docs header on top, the content fills the rest and scrolls inside its own panes. */
+html:root:has(.edmi-fit-page) {
+	overflow: hidden;
+}
+html:has(.edmi-fit-page) .main-frame {
+	height: 100dvh;
+	box-sizing: border-box;
+	overflow: hidden;
+}
+html:has(.edmi-fit-page) .main-frame :is(div, main):has(.edmi-fit-page) {
+	height: 100%;
+	min-height: 0;
+	max-width: none;
+	padding-block: 0;
+}
+html:has(.edmi-fit-page) .main-frame .content-panel:has(.edmi-fit-page) {
+	padding: 0.5rem 0.75rem 0.75rem;
+}
+html:has(.edmi-fit-page) .main-frame .edmi-fit-page {
+	height: 100%;
+	margin: 0;
+	padding: 0;
+}
+html:has(.edmi-fit-page) .main-frame main:has(.edmi-fit-page) {
+	display: flex;
+	flex-direction: column;
+}
+html:has(.edmi-fit-page) .main-frame main > .content-panel:has(.edmi-fit-page) {
+	flex: 1;
+	height: auto;
+}
+/* the splash page title stays in the DOM for assistive tech and search, but takes no space */
+html:has(.edmi-fit-page)
+	.main-frame
+	main
+	> .content-panel:not(:has(.edmi-fit-page)) {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+html:has(.edmi-fit-page) .main-frame .sl-container > footer {
+	display: none;
+}

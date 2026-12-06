@@ -1,6 +1,6 @@
 ---
 title: Toggle
-description: Two-state button with a pressed state.
+description: "Two-state button with a pressed state (accent fill with an inner shadow). Variants default and outline, sizes sm, default and lg; elevation adds depth."
 ---
 import ComponentDemo from "../../../../components/ComponentDemo.astro";
 import ComponentInstall from "../../../../components/ComponentInstall.astro";
@@ -30,12 +30,12 @@ Flat by default. Raised (+1) and floating (+2) apply to `outline` toggles as a w
 <ComponentDemo name="toggle" demo="toggle-elevation" />
 
 ## API
-| Prop | Type | Default |
-| --- | --- | --- |
-| variant | `default \| outline` | `default` |
-| size | `sm \| default \| lg` | `default` |
-| pressed / defaultPressed | `boolean` | `false` |
-| `elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| Toggle | `variant` | `default \| outline` | `default` |
+| Toggle | `size` | `sm \| default \| lg` | `default` |
+| Toggle | `pressed` / `defaultPressed` | `boolean` | `false` |
+| Toggle | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
 
 ## ✦ Edmi additions
 - Pressed state: accent fill; with `elevation` raised or floating it also sinks with an inner shadow. `outline` raised uses the neutral bevel face, also for toggle-group items.

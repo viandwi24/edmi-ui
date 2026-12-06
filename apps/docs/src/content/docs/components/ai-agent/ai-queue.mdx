@@ -26,13 +26,23 @@ Built on `badge`, `button`, `collapsible` and `scroll-area`.
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| QueueSection | `open`, `defaultOpen` | collapsible state | `defaultOpen = true` |
+| QueueSection | `open` | `boolean` | — |
+| QueueSection | `defaultOpen` | `boolean` | `true` |
 | Queue | `variant` ✦ | `"card" \| "flat"` | `"card"` |
-| QueueSectionLabel | `label`, `count`, `icon`, `chevron` ✦ | label, number badge, optional icon, collapse chevron | `chevron = true` |
-| QueueItemAvatar, QueueItemStatus ✦ | | leading and trailing slots of an item row | |
+| QueueSectionLabel | `label` | `ReactNode` | — |
+| QueueSectionLabel | `count` | `number` | — |
+| QueueSectionLabel | `icon` | `ReactNode` | — |
+| QueueSectionLabel | `chevron` ✦ | `boolean` | `true` |
+| QueueItemAvatar, QueueItemStatus ✦ | `…props` | — | — |
 | QueueItemIndicator, QueueItemContent, QueueItemDescription | `completed` | `boolean` | `false` |
-| QueueItemAction | Button props | ghost `icon-xs`, revealed on hover or focus | |
-| QueueItemImage, QueueItemFile | | attachment thumbnails | |
+| QueueItemAction | `…props` | — | — |
+| QueueItemImage, QueueItemFile | `…props` | — | — |
+
+Notes:
+- QueueSectionLabel: Label, number badge, optional icon and collapse chevron.
+- QueueItemAvatar, QueueItemStatus: Leading and trailing slots of an item row.
+- QueueItemAction: Button props; ghost `icon-xs`, revealed on hover or focus.
+- QueueItemImage, QueueItemFile: Attachment thumbnails.
 
 ## Flat ✦
 

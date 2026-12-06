@@ -14,8 +14,8 @@ onBeforeUnmount(() => clearInterval(id));
 
 <template>
   <div class="flex w-80 flex-col gap-6">
-    <Progress :model-value="value" />
-    <Progress :model-value="value" variant="brand">
+    <Progress :model-value="value" aria-label="Launch progress" />
+    <Progress :model-value="value" variant="brand" aria-label="Raising for launch">
       <ProgressLabel>Raising for launch</ProgressLabel>
       <ProgressValue />
     </Progress>

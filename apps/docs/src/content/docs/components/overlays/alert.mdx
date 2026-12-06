@@ -1,6 +1,6 @@
 ---
 title: Alert
-description: Inline message in the page flow. Not dismissed by time; use for state the user should notice before they act.
+description: "Inline message in the page flow, not dismissed by time. Variants default and destructive plus brand, success, warning and info soft fills."
 ---
 import ComponentDemo from "../../../../components/ComponentDemo.astro";
 import ComponentInstall from "../../../../components/ComponentInstall.astro";
@@ -22,10 +22,13 @@ import ComponentSource from "../../../../components/ComponentSource.astro";
 <ComponentSource name="alert" />
 
 ## API
-| Prop | Type | Default |
-| --- | --- | --- |
-| `Alert variant` | `default \| destructive \| brand \| success \| warning \| info` | `default` |
-| `AlertAction` | slot, placed in the last column | none |
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| Alert | `variant` | `default \| destructive \| brand \| success \| warning \| info` | `default` |
+| AlertAction | `children` | `ReactNode` | none |
+
+Notes:
+- AlertAction is a slot placed in the last column.
 
 Parts: `Alert`, `AlertTitle`, `AlertDescription`, `AlertAction`. A direct `svg` child becomes the leading icon.
 

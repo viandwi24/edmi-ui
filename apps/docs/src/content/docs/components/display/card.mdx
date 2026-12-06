@@ -1,6 +1,6 @@
 ---
 title: Card
-description: "Surface with optional elevation (sunken, raised, floating). Header, title, description, action, content and footer; size default or sm."
+description: "Flat surface with optional elevation (sunken, raised, floating). Header, title, description, action, content and footer; size default or sm."
 ---
 import ComponentDemo from "../../../../components/ComponentDemo.astro";
 import ComponentInstall from "../../../../components/ComponentInstall.astro";
@@ -30,10 +30,10 @@ Flat by default (border only). `sunken` (-1) turns the card into a soft inset we
 <ComponentDemo name="card" demo="card-elevation" />
 
 ## API
-| Prop | Type | Default |
-| --- | --- | --- |
-| `size` | `default \| sm` | `default` |
-| `elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| Card | `size` | `default \| sm` | `default` |
+| Card | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
 
 Parts: `Card`, `CardHeader`, `CardTitle`, `CardDescription`, `CardAction`, `CardContent`, `CardFooter`.
 

@@ -26,10 +26,15 @@ Built on `collapsible`.
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| Sources | `open`, `defaultOpen`, `onOpenChange` | collapsible state | closed |
-| SourcesTrigger | `count` | `number` | |
-| Source | `href`, `title` | link props | |
+| Sources | `open` | `boolean` | — |
+| Sources | `defaultOpen` | `boolean` | `false` |
+| Sources | `onOpenChange` | `(open: boolean) => void` | — |
+| SourcesTrigger | `count` | `number` | — |
+| Source | `href`, `title` | `string`, `string` | — |
+
+Notes:
+- `Source` accepts every `<a>` prop.
 
 ## ✦ Edmi additions
-- `Source` shows the host (`reuters.com`) in mono next to the underlined title, derived from `href`.
+- Source shows the host (`reuters.com`) in mono next to the underlined title, derived from `href`.
 - The trigger spans the row with the chevron on the right, like the other agent-output disclosures.

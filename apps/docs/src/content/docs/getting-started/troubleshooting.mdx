@@ -1,0 +1,56 @@
+---
+title: Troubleshooting
+description: "Fixes for common install problems: namespace, Svelte URLs, Vue init, Tailwind v4, streamdown and icons."
+---
+
+import PmCommand from "../../../components/PmCommand.astro";
+
+## "Registry @edmi-ui not found" (React, Vue)
+
+The `@edmi-ui` namespace is not configured. Add it to `components.json`:
+
+```json
+{
+  "registries": {
+    "@edmi-ui": "https://viandwi24.github.io/edmi-ui/r/<framework>/{name}.json"
+  }
+}
+```
+
+Use `react` or `vue` for `<framework>`. The [installation pages](/edmi-ui/getting-started/installation/react/) show the full flow.
+
+## Svelte: namespace does not work
+
+shadcn-svelte has no registry namespaces. Install from the item URL:
+
+<PmCommand fw="svelte" args="add https://viandwi24.github.io/edmi-ui/r/svelte/theme.json --overwrite" />
+
+## Vue: `init` from a URL fails
+
+shadcn-vue cannot initialise from a registry URL. Run its normal `init`, add `registries["@edmi-ui"]` to
+`components.json`, then add `@edmi-ui/theme` and the items.
+
+## Styles look wrong or classes are missing
+
+Edmi needs **Tailwind CSS v4**. Tailwind v3 projects must upgrade first. Make sure the `theme` item is installed so the
+tokens exist.
+
+## React: markdown in `ai-message` is unstyled
+
+Streamdown ships Tailwind classes in its package. Add this to your CSS:
+
+```css
+@source "../node_modules/streamdown/dist/*.js";
+```
+
+## Icons are missing or the wrong set
+
+Icons follow `iconLibrary` in `components.json`. Set it (for example `phosphor` or `lucide`) and re-add the items so the
+CLI rewrites the imports.
+
+## Next.js App Router: "use client" errors
+
+Components that use hooks already start with `"use client"`. If you wrap them in a server component and pass functions
+as props, mark that wrapper as a client component.
+
+Still stuck? [Open an issue](https://github.com/viandwi24/edmi-ui/issues/new?template=bug_report.yml).

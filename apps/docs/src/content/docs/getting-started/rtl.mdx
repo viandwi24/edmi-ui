@@ -1,0 +1,48 @@
+---
+title: Right-to-left (RTL)
+description: "How Edmi components mirror under dir=rtl, what stays physical, and how to pick sides in RTL."
+---
+
+Edmi components use CSS logical properties, so they mirror automatically when the document direction is right-to-left.
+In left-to-right layouts nothing changes.
+
+## Enable RTL
+
+Set `dir="rtl"` on the `<html>` element (or on any subtree that should be mirrored):
+
+```html
+<html lang="ar" dir="rtl">
+```
+
+Primitives that need to know the direction (menus, sliders, tabs, carousels) read it from the nearest `dir`
+attribute. Where you want to set it from code, use the `direction` item (`DirectionProvider`) that ships for React,
+Vue and Svelte.
+
+## What is direction-aware
+
+- Spacing and position use logical utilities: `ms-*`/`me-*`, `ps-*`/`pe-*`, `start-*`/`end-*`, `text-start`/`text-end`,
+  `rounded-s`/`rounded-e` and `border-s`/`border-e` instead of left/right.
+- Icons that point somewhere (breadcrumb separators, pagination and calendar arrows, sub-menu chevrons, message
+  branch and citation arrows, expand chevrons) flip in RTL with `rtl:rotate-180`.
+- The switch thumb travels toward the inline end.
+
+## What stays physical
+
+A side is physical when it names a screen edge rather than a reading direction:
+
+- `side="left" | "right"` on Sheet, Drawer and Sidebar, and the `data-[side=...]` placement of popovers and tooltips.
+  The panel stays on that screen edge in RTL.
+- Centering with `left-1/2 -translate-x-1/2`.
+- Carousel gutters, arrows and arrow-key handling (the carousel engine works on a physical axis and does not read `dir`). Pass `opts={{ direction: "rtl" }}` (Vue/Svelte: `:opts` / `opts`) to flip the scroll direction, and swap the previous/next controls yourself. Known gap.
+- Charts, canvases and flow diagrams (coordinates are physical).
+
+## Choosing sides in RTL
+
+Pick the side explicitly for your layout. In RTL a navigation Sidebar usually belongs on the right, so pass
+`side="right"` when `dir="rtl"`; a Sheet that should open from the inline start uses `side="right"` in RTL and
+`side="left"` in LTR. Components that take `align="start" | "end"` already follow the direction.
+
+## Keeping it that way
+
+When you add your own markup next to Edmi components, prefer the logical utilities above. The repository enforces the
+same rule on registry sources with a test.

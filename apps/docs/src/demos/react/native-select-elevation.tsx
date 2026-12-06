@@ -14,6 +14,7 @@ export default function Demo() {
 				<div key={value} className="flex flex-col gap-2">
 					<p className="text-xs font-medium text-muted-foreground">{label}</p>
 					<NativeSelect
+						aria-label="Network"
 						elevation={value}
 						defaultValue="devnet"
 						className="w-48"

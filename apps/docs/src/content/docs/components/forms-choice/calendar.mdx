@@ -1,6 +1,6 @@
 ---
 title: Calendar
-description: Month grid for picking a date or a range. Today is tinted; the selected day is a primary fill (`elevation` raises it).
+description: "Month grid for picking a date or a range. Today is tinted; the selected day is a primary fill. Elevation sits on the calendar shell and the selected day rises with it."
 ---
 import ComponentDemo from "../../../../components/ComponentDemo.astro";
 import ComponentInstall from "../../../../components/ComponentInstall.astro";
@@ -38,16 +38,16 @@ See the [Elevation guide](/edmi-ui/getting-started/elevation/) for the levels, r
 ## API
 Built on `react-day-picker` v10 (and `date-fns`). All DayPicker props are forwarded.
 
-| Prop | Type | Default |
-| --- | --- | --- |
-| `mode` | `"single" \| "multiple" \| "range"` | - |
-| `selected` / `onSelect` | per mode | - |
-| `captionLayout` | `"label" \| "dropdown" \| "dropdown-months" \| "dropdown-years"` | `"label"` |
-| `showOutsideDays` | `boolean` | `true` |
-| `showWeekNumber` | `boolean` | `false` |
-| `buttonVariant` | Button `variant` | `"outline"` |
-| `--cell-size` (CSS var) | length | `36px` |
-| `elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| Calendar | `mode` | `"single" \| "multiple" \| "range"` | - |
+| Calendar | `selected`, `onSelect` | `Date \| Date[] \| DateRange` | — |
+| Calendar | `captionLayout` | `"label" \| "dropdown" \| "dropdown-months" \| "dropdown-years"` | `"label"` |
+| Calendar | `showOutsideDays` | `boolean` | `true` |
+| Calendar | `showWeekNumber` | `boolean` | `false` |
+| Calendar | `buttonVariant` | `VariantProps<typeof buttonVariants>["variant"]` | `"outline"` |
+| Calendar | `--cell-size` (CSS var) | `length` | `36px` |
+| Calendar | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
 
 Exports: `Calendar`, `CalendarDayButton`.
 
@@ -55,5 +55,5 @@ Exports: `Calendar`, `CalendarDayButton`.
 - Selected day and range endpoints are flat primary fills (`elevation` raised: bevel); range middle is a flat `--accent` band.
 - Month/year dropdowns are bordered mini-buttons with a soft focus ring; nav buttons use the outline button recipe.
 
-## Vue / Svelte differences
+## Framework notes
 - **Vue** and **Svelte** ship `RangeCalendar` as a separate component. React selects a range with `mode="range"` on `Calendar`.

@@ -33,17 +33,27 @@ Flat by default. `elevation` is forwarded to the card: `sunken` (-1) a soft inse
 
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| `FeedPost` | `…props` | `Card` props |  |
-|  | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
-| `FeedPostHeader` | `name` | `string` | required |
-|  | `handle, time` | `string` | none |
-|  | `avatarSrc, initials` | `string`; initials default to the first two letters of `name` | none |
-|  | `actions` | React `ReactNode`; Vue slot `actions`; Svelte `actions` snippet | ghost more button |
-| `FeedPostContent` | `…props` | `p` props |  |
-| `FeedPostIndex` | `title` | React `ReactNode`; Vue `string` or slot `title`; Svelte `string \| Snippet` | required |
-|  | `description` | `ReactNode` (Vue/Svelte: `string`) | none |
-|  | `icon, action` | React `ReactNode`; Vue slots; Svelte snippets | none |
-| `FeedPostFooter` / `FeedPostStat` | `…props` | `div` / `span` props |  |
+| FeedPost | `…props` | `ComponentProps<typeof Card>` | — |
+| FeedPost | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| FeedPostHeader | `name` | `string` | required |
+| FeedPostHeader | `handle` | `string` | — |
+| FeedPostHeader | `time` | `string` | — |
+| FeedPostHeader | `avatarSrc` | `string` | — |
+| FeedPostHeader | `initials` | `string` | — |
+| FeedPostHeader | `actions` | `ReactNode` | ghost more button |
+| FeedPostContent | `…props` | `ComponentProps<"p">` | — |
+| FeedPostIndex | `title` | `ReactNode` | required |
+| FeedPostIndex | `description` | `ReactNode` | none |
+| FeedPostIndex | `icon` | `ReactNode` | — |
+| FeedPostIndex | `action` | `ReactNode` | — |
+| FeedPostFooter / FeedPostStat | `…props` | `ComponentProps<"div">` / `ComponentProps<"span">` | — |
+
+Notes:
+- FeedPostHeader `avatarSrc, initials`: Initials default to the first two letters of `name`
+- FeedPostHeader `actions`: Vue slot `actions`; Svelte `actions` snippet.
+- FeedPostIndex `title`: Vue `string` or slot `title`; Svelte `string \| Snippet`
+- FeedPostIndex `description`: Vue/Svelte: `string`
+- FeedPostIndex `icon, action`: Vue slots; Svelte snippets.
 
 ## ✦ Edmi additions
 - Whole block is an Edmi addition. Composed from: card, avatar, button, item.

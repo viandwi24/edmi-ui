@@ -37,6 +37,8 @@ Use these when composing pages or writing a custom component next to Edmi items.
 - Prefer the Edmi item over hand-built markup: forms with `Field`, rows with `Item`, empty states with `Empty`, stat numbers with `stat-tile`, headers with `site-header` / `app-header`.
 - Responsive: Edmi components are fluid; use Tailwind breakpoints on your layout wrappers, keep a 16px page gutter on mobile.
 - Accessibility: keep the labels, `aria-*` and focus rings the components ship; `aria-invalid` drives the error state of inputs.
+- Give icon-only buttons an `aria-label` and mark decorative icons `aria-hidden`.
+- RTL: components use logical properties (`ms-*`, `pe-*`, `text-start`); set `dir="rtl"` on a wrapper or `<html>` and wrap direction-aware primitives in the `direction` provider. Carousel does not read `dir` yet (pass its `direction` option yourself).
 
 ## Do not
 

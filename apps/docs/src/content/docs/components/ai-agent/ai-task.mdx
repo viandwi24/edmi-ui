@@ -26,11 +26,17 @@ Built on `collapsible`.
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| Task | `open`, `defaultOpen`, `onOpenChange` | collapsible state | `defaultOpen = true` |
-| TaskTrigger | `title` | `string` | |
+| Task | `open` | `boolean` | — |
+| Task | `defaultOpen` | `boolean` | `true` |
+| Task | `onOpenChange` | `(open: boolean) => void` | — |
+| TaskTrigger | `title` | `string` | — |
 | TaskItem | `status` | `pending \| in-progress \| completed \| error` | none |
-| TaskItemFile | | mono file chip | |
+
+These parts add no props of their own: `TaskItemFile`.
+
+Notes:
+- TaskItemFile: Mono file chip.
 
 ## ✦ Edmi additions
-- `TaskItem` `status` ✦ adds a leading status icon: spinner while in progress, struck-through text when completed, destructive text on error.
-- `TaskItemFile` carries a file icon; the chip is never struck through.
+- TaskItem `status` ✦ adds a leading status icon: spinner while in progress, struck-through text when completed, destructive text on error.
+- TaskItemFile carries a file icon; the chip is never struck through.

@@ -56,6 +56,6 @@ buttons and fields ignore nesting. An explicit `elevation` prop always wins.
 ## ✦ Edmi additions
 The whole item is an Edmi addition; there is no stock counterpart. It is installed automatically as a dependency of every component that takes `elevation`.
 
-## Vue / Svelte differences
+## Framework notes
 - **Vue**: `ElevationProvider` is a Reka `Primitive` (`as`, `as-child`); `useElevation(() => props.elevation, role)` returns a computed; surfaces call `provideSurface(() => level.value)`.
 - **Svelte**: `ElevationProvider` takes a `child` snippet instead of `as-child`; `useElevation(() => elevation, role)` returns `{ current }`; surfaces call `setSurface(() => level)`.

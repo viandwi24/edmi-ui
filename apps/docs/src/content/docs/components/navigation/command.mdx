@@ -1,6 +1,6 @@
 ---
 title: Command
-description: Fast, filterable command palette (⌘K) with groups, shortcuts and an empty state. Can open as a dialog from anywhere.
+description: "Filterable command palette (cmdk) with groups, items with mono shortcuts and an empty state; opens as a dialog for the command-K shortcut."
 ---
 import ComponentDemo from "../../../../components/ComponentDemo.astro";
 import ComponentInstall from "../../../../components/ComponentInstall.astro";
@@ -24,12 +24,13 @@ import ComponentSource from "../../../../components/ComponentSource.astro";
 ## API
 Built on [cmdk](https://cmdk.paco.me).
 
-| Prop | Type | Default |
-| --- | --- | --- |
-| `CommandDialog open` / `onOpenChange` | `boolean` / `(open) => void` | none |
-| `CommandDialog title` / `description` | `string` | screen-reader only |
-| `CommandDialog showCloseButton` | `boolean` | `false` |
-| `CommandItem onSelect` | `(value) => void` | none |
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| CommandDialog | `open` / `onOpenChange` | `boolean` / `(open) => void` | none |
+| CommandDialog | `title` | `string` | `"Command Palette"` (screen-reader only) |
+| CommandDialog | `description` | `string` | `"Search for a command to run..."` (screen-reader only) |
+| CommandDialog | `showCloseButton` | `boolean` | `false` |
+| CommandItem | `onSelect` | `(value) => void` | none |
 
 Parts: `Command`, `CommandDialog`, `CommandInput`, `CommandList`, `CommandEmpty`, `CommandGroup`, `CommandItem`, `CommandShortcut`, `CommandSeparator`.
 

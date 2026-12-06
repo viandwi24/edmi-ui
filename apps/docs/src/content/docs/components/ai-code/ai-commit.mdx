@@ -26,13 +26,16 @@ Built on `avatar`, `badge`, `button` and `collapsible`.
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| Commit | `Collapsible` props (`defaultOpen`) | | |
-| CommitAuthorAvatar | `initials` | `string` | |
-| CommitTimestamp | `date` | `Date` | |
-| CommitCopyButton | `hash`, `onCopy`, `onError`, `timeout` | | `2000` |
-| CommitFilesToggle | `count` | `number` | |
-| CommitFileStatus | `status` | `added \| modified \| deleted \| renamed` | |
-| CommitFileAdditions / CommitFileDeletions | `count` | `number` | |
+| Commit | `defaultOpen` | `boolean` | `false` |
+| CommitAuthorAvatar | `initials` | `string` | — |
+| CommitTimestamp | `date` | `Date` | — |
+| CommitCopyButton | `hash` | `string` | required |
+| CommitCopyButton | `onCopy` | `() => void` | — |
+| CommitCopyButton | `onError` | `(error) => void` | — |
+| CommitCopyButton | `timeout` | `number` | `2000` |
+| CommitFilesToggle | `count` | `number` | — |
+| CommitFileStatus | `status` | `added \| modified \| deleted \| renamed` | — |
+| CommitFileAdditions / CommitFileDeletions | `count` | `number` | — |
 
 ## ✦ Edmi additions
 - `CommitFilesToggle`: the "N files changed" row that opens the file list (the header itself no longer toggles).

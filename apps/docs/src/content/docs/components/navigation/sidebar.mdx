@@ -1,6 +1,6 @@
 ---
 title: Sidebar
-description: The app frame for the dashboard layout, with header, grouped nav, sub-items, badges and a user footer. Collapses to icons.
+description: "App frame sidebar for the dashboard layout: variants sidebar, floating, inset; collapsible offcanvas, icon or none; either side. Groups, menus, sub-menus, badges, rail and trigger."
 ---
 import ComponentDemo from "../../../../components/ComponentDemo.astro";
 import ComponentInstall from "../../../../components/ComponentInstall.astro";
@@ -24,17 +24,17 @@ import ComponentSource from "../../../../components/ComponentSource.astro";
 <ComponentDemo name="sidebar" demo="sidebar-floating" />
 
 ## API
-| Prop | Type | Default |
-| --- | --- | --- |
-| `SidebarProvider defaultOpen` / `open` / `onOpenChange` | `boolean` / `boolean` / `(open) => void` | `true` |
-| `Sidebar side` | `left \| right` | `left` |
-| `Sidebar variant` | `sidebar \| floating \| inset` | `sidebar` |
-| `Sidebar collapsible` | `offcanvas \| icon \| none` | `offcanvas` |
-| `SidebarMenuButton isActive` | `boolean` | `false` |
-| `SidebarMenuButton size` | `default \| sm \| lg` | `default` |
-| `SidebarMenuButton tooltip` | `string \| TooltipContent props` | none |
-| `SidebarMenuButton render` | `ReactElement` | `<button>` (Base UI, replaces `asChild`) |
-| `SidebarMenuAction showOnHover` | `boolean` | `false` |
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| SidebarProvider | `defaultOpen` / `open` / `onOpenChange` | `boolean` / `boolean` / `(open) => void` | `true` |
+| Sidebar | `side` | `left \| right` | `left` |
+| Sidebar | `variant` | `sidebar \| floating \| inset` | `sidebar` |
+| Sidebar | `collapsible` | `offcanvas \| icon \| none` | `offcanvas` |
+| SidebarMenuButton | `isActive` | `boolean` | `false` |
+| SidebarMenuButton | `size` | `default \| sm \| lg` | `default` |
+| SidebarMenuButton | `tooltip` | `string \| TooltipContent props` | none |
+| SidebarMenuButton | `render` | `ReactElement` | `<button>` (Base UI, replaces `asChild`) |
+| SidebarMenuAction | `showOnHover` | `boolean` | `false` |
 
 `useSidebar()` returns `{ state, open, setOpen, openMobile, setOpenMobile, isMobile, toggleSidebar }`. Cmd/Ctrl+B toggles. On mobile the sidebar opens as a Sheet (`use-mobile` hook).
 
@@ -45,5 +45,5 @@ Parts: `SidebarProvider`, `Sidebar`, `SidebarHeader`, `SidebarContent`, `Sidebar
 - Menu badges use the soft brand fill with a tinted border, mono numerals.
 - Menu buttons are 32px tall with 7px radius; the active row uses `--sidebar-accent`.
 
-## Vue / Svelte differences
+## Framework notes
 - **Vue**: the `use-mobile` hook is not shipped (skipped). `SidebarProvider` uses `useMediaQuery` from `@vueuse/core` instead.

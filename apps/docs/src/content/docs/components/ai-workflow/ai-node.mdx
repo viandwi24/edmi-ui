@@ -36,7 +36,11 @@ The node card are flat by default and take the surface level in layered mode (ra
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| Node | `handles` | `{ target: boolean; source: boolean }` |  |
+| Node | `handles` | `{ target: boolean; source: boolean }` | — |
 | Node | `selected` | `boolean` | `false` |
-| Node | `elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
-| NodeHeader, NodeTitle, NodeDescription, NodeAction, NodeContent, NodeFooter | Card parts |  |  |
+| Node | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| NodeHeader, NodeTitle, NodeDescription, NodeAction, NodeContent, NodeFooter | `…props` | — | — |
+
+
+## ✦ Edmi additions
+- `elevation` ✦ goes to the Card; the selected node takes the ring.

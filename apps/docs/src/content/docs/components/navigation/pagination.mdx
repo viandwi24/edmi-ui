@@ -1,6 +1,6 @@
 ---
 title: Pagination
-description: Page navigation with the current page clearly marked and long ranges collapsed with an ellipsis.
+description: "Page navigation built from Edmi buttons: active page outline, previous and next, and an ellipsis for long ranges."
 ---
 import ComponentDemo from "../../../../components/ComponentDemo.astro";
 import ComponentInstall from "../../../../components/ComponentInstall.astro";
@@ -30,12 +30,13 @@ Flat by default. Set `elevation="raised"` on `Pagination`: only the active link 
 <ComponentDemo name="pagination" demo="pagination-elevation" />
 
 ## API
-| Prop | Type | Default |
-| --- | --- | --- |
-| `PaginationLink isActive` | `boolean` | `false` |
-| `PaginationLink size` | Button sizes | `icon` |
-| `PaginationPrevious text` / `PaginationNext text` | `string` | `Previous` / `Next` |
-| `elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| PaginationLink | `isActive` | `boolean` | `false` |
+| PaginationLink | `size` | `VariantProps<typeof buttonVariants>["size"]` | `icon` |
+| PaginationPrevious | `text` | `string` | `"Previous"` |
+| PaginationNext | `text` | `string` | `"Next"` |
+| Pagination | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
 
 Parts: `Pagination`, `PaginationContent`, `PaginationItem`, `PaginationLink`, `PaginationPrevious`, `PaginationNext`, `PaginationEllipsis`.
 

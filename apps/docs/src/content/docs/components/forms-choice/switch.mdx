@@ -1,6 +1,6 @@
 ---
 title: Switch
-description: Instant on/off for a setting. On state uses the brand color.
+description: "Instant on/off for a setting. Brand-colored when on; sizes default and sm."
 ---
 import ComponentDemo from "../../../../components/ComponentDemo.astro";
 import ComponentInstall from "../../../../components/ComponentInstall.astro";
@@ -32,13 +32,13 @@ Only the thumb rises (`raised` +1 or `floating` +2); the track never gets a beve
 ## API
 Built on Base UI `Switch`.
 
-| Prop | Type | Default |
-| --- | --- | --- |
-| `size` | `"sm" \| "default"` | `"default"` |
-| `checked` / `defaultChecked` | `boolean` | `false` |
-| `onCheckedChange` | `(checked: boolean, event) => void` | - |
-| `disabled` | `boolean` | `false` |
-| `elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| Switch | `size` | `"sm" \| "default"` | `"default"` |
+| Switch | `checked` / `defaultChecked` | `boolean` | `false` |
+| Switch | `onCheckedChange` | `(checked: boolean, event) => void` | - |
+| Switch | `disabled` | `boolean` | `false` |
+| Switch | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
 
 ## ✦ Edmi additions
 - Checked track uses `--brand` (not `--primary`) so live settings read as active.

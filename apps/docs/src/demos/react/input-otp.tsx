@@ -8,7 +8,11 @@ import { REGEXP_ONLY_DIGITS } from "input-otp";
 
 export default function Demo() {
 	return (
-		<InputOTP maxLength={6} pattern={REGEXP_ONLY_DIGITS}>
+		<InputOTP
+			aria-label="One-time code"
+			maxLength={6}
+			pattern={REGEXP_ONLY_DIGITS}
+		>
 			<InputOTPGroup>
 				<InputOTPSlot index={0} />
 				<InputOTPSlot index={1} />

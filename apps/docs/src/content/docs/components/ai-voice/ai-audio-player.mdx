@@ -1,6 +1,6 @@
 ---
 title: Audio Player
-description: "Audio player on media-chrome: play, seek, time, mute and volume, styled as an Edmi card."
+description: "Audio player on media-chrome: play, seek, time, mute and volume, styled as an Edmi card with Edmi buttons."
 ---
 import ComponentDemo from "../../../../components/ComponentDemo.astro";
 import ComponentInstall from "../../../../components/ComponentInstall.astro";
@@ -26,10 +26,18 @@ Built on `button`; the ranges are media-chrome ranges themed through its CSS var
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| AudioPlayer | `className`, `style` | merged into the media-chrome controller (`--media-*` variables can be overridden in `style`) | |
-| AudioPlayerElement | `src` or `data` | `string`, or an AI SDK speech `audio` result | |
-| AudioPlayerSeekBackwardButton, AudioPlayerSeekForwardButton | `seekOffset` | `number` (seconds) | `10` |
-| other parts | | media-chrome element props | |
+| AudioPlayer | `className` | `string` | — |
+| AudioPlayer | `style` | `CSSProperties` | — |
+| AudioPlayerElement | `src` | `string` | required unless `data` is set |
+| AudioPlayerElement | `data` | `SpeechResult["audio"]` | required unless `src` is set |
+| AudioPlayerSeekBackwardButton, AudioPlayerSeekForwardButton | `seekOffset` | `number` | `10` |
+| other parts | `…props` | — | — |
+
+Notes:
+- AudioPlayer `className` and `style` are merged into the media-chrome controller (`--media-*` variables can be overridden in `style`).
+- `data` takes an AI SDK speech `audio` result; pass either `src` or `data`.
+- AudioPlayerSeekBackwardButton, AudioPlayerSeekForwardButton `seekOffset`: Seconds.
+- Other parts take the props of their media-chrome element.
 
 ## ✦ Edmi additions
 - The player is a `--card` surface with a 1px border; play is a 36px round primary button, seek and mute are ghost icon buttons.

@@ -1,0 +1,283 @@
+/* ---------------------------------------- header ---------------------------------------- */
+body > .page > .header,
+.page > header.header {
+	background-color: var(--background);
+	border-bottom: 1px solid var(--border);
+	padding: 0 var(--sl-nav-pad-x);
+}
+.edmi-header {
+	display: flex;
+	align-items: center;
+	gap: 1.25rem;
+	height: 100%;
+	max-width: 100%;
+}
+.edmi-brand {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	color: var(--foreground);
+	text-decoration: none;
+	flex-shrink: 0;
+}
+.edmi-mark {
+	display: grid;
+	place-items: center;
+	width: 24px;
+	height: 24px;
+	border-radius: 7px;
+	color: var(--primary-foreground);
+	background: var(--primary);
+	border: 1px solid transparent;
+}
+.edmi-wordmark {
+	font-family: var(--font-brand, "Sora", system-ui, sans-serif);
+	font-weight: 600;
+	font-size: 1.125rem;
+	letter-spacing: -0.02em;
+	line-height: 1;
+}
+.edmi-nav {
+	display: flex;
+	align-items: center;
+	gap: 0.125rem;
+	min-width: 0;
+}
+/* below 62rem the five section links collapse into an Edmi dropdown (MobileNav) */
+.edmi-nav-mobile {
+	display: none;
+}
+@media (max-width: 61.99rem) {
+	.edmi-nav {
+		display: none;
+	}
+	.edmi-nav-mobile {
+		display: block;
+	}
+}
+@media (max-width: 39.99rem) {
+	.edmi-header {
+		gap: 0.5rem;
+	}
+}
+/* leave room for Starlight's fixed mobile menu button */
+@media (max-width: 49.99rem) {
+	[data-has-sidebar] .page > header.header {
+		padding-inline-end: calc(var(--sl-nav-pad-x) + 34px + 0.5rem);
+	}
+}
+.edmi-nav a {
+	font-size: 0.875rem;
+	font-weight: 500;
+	color: var(--muted-foreground);
+	text-decoration: none;
+	padding: 0.3125rem 0.6875rem;
+	border-radius: 7px;
+	border: 1px solid transparent;
+	transition: color 0.12s;
+}
+.edmi-nav a:hover {
+	color: var(--foreground);
+}
+/* docs chrome is dense app UI: flat per rule 1 (active nav pill = --tab-active fill + 1px border) */
+.edmi-nav a[aria-current="page"] {
+	color: var(--foreground);
+	background: var(--tab-active);
+	border-color: var(--border);
+}
+.edmi-header-end {
+	margin-inline-start: auto;
+	display: flex;
+	align-items: center;
+	gap: 0.625rem;
+	min-width: 0;
+}
+.edmi-header-icons {
+	display: none;
+	align-items: center;
+	gap: 0.125rem;
+}
+.edmi-fw-select {
+	display: none;
+}
+@media (min-width: 50rem) {
+	.edmi-header-icons {
+		display: flex;
+	}
+	.edmi-fw-select {
+		display: flex;
+	}
+}
+.edmi-icon-btn {
+	display: inline-grid;
+	place-items: center;
+	width: 32px;
+	height: 32px;
+	border-radius: 7px;
+	border: 1px solid transparent;
+	background: transparent;
+	color: var(--muted-foreground);
+	cursor: pointer;
+	text-decoration: none;
+}
+.edmi-icon-btn:hover {
+	background: var(--accent);
+	color: var(--foreground);
+}
+.edmi-sun {
+	display: none;
+}
+:root[data-theme="dark"] .edmi-sun {
+	display: block;
+}
+:root[data-theme="dark"] .edmi-moon {
+	display: none;
+}
+.edmi-fw-select {
+	position: relative;
+	align-items: center;
+}
+.edmi-fw-select select {
+	appearance: none;
+	height: 32px;
+	padding: 0 1.6rem 0 0.625rem;
+	font: 500 13px / 1 var(--sl-font);
+	color: var(--foreground);
+	background: var(--secondary);
+	border: 1px solid var(--input);
+	border-radius: 7px;
+	cursor: pointer;
+}
+.edmi-fw-select select:hover {
+	background: var(--accent);
+}
+.edmi-fw-select svg {
+	position: absolute;
+	right: 0.5rem;
+	pointer-events: none;
+	color: var(--muted-foreground);
+}
+
+/* search trigger = Edmi input */
+.edmi-search {
+	width: min(12.5rem, 100%);
+	min-width: 0;
+}
+site-search button[data-open-modal] {
+	height: 34px;
+	width: 100%;
+	max-width: none;
+	gap: 0.5rem;
+	padding-inline: 0.625rem 0.375rem;
+	border-radius: 8px;
+	border: 1px solid var(--input);
+	background: var(--card);
+	box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.06);
+	font: 400 13px / 1 var(--sl-font);
+	color: var(--muted-foreground);
+}
+site-search button[data-open-modal]:hover {
+	border-color: var(--muted-foreground-2);
+	color: var(--foreground);
+}
+site-search button[data-open-modal] svg {
+	width: 15px;
+	height: 15px;
+}
+/* same box as the Edmi Kbd recipe: h-[22px] min-w-[22px] inline-flex items-center justify-center font-mono text-[11.5px] */
+site-search button[data-open-modal] > kbd {
+	margin-inline-start: auto;
+	/* display comes from Starlight (sl-hidden md:sl-flex), keep it so the kbd hides on mobile */
+	align-items: center;
+	justify-content: center;
+	gap: 1px;
+	box-sizing: border-box;
+	height: 22px;
+	min-width: 22px;
+	border-radius: 5px;
+	border: 1px solid var(--input);
+	background: var(--muted);
+	font-family: var(--sl-font-mono);
+	font-size: 11.5px;
+	font-weight: 500;
+	line-height: 1;
+	color: var(--muted-foreground);
+	padding-inline: 0.375rem;
+}
+site-search button[data-open-modal] > kbd > kbd {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	height: 100%;
+	font: inherit;
+	line-height: 1;
+}
+@media (max-width: 49.99rem) {
+	.edmi-search {
+		width: auto;
+	}
+	site-search button[data-open-modal] {
+		width: 34px;
+		padding: 0;
+		justify-content: center;
+	}
+	.edmi-header-end {
+		margin-inline-end: 0.25rem;
+	}
+}
+/* search dialog */
+site-search dialog {
+	border-radius: 14px;
+	background: var(--popover);
+	border: 1px solid var(--border);
+}
+site-search dialog::backdrop {
+	background: var(--overlay);
+	-webkit-backdrop-filter: none;
+	backdrop-filter: none;
+}
+#starlight__search {
+	--pagefind-ui-background: var(--card);
+	--pagefind-ui-border: var(--input);
+	--pagefind-ui-border-radius: 8px;
+}
+#starlight__search .pagefind-ui__search-input {
+	font-family: var(--sl-font);
+}
+#starlight__search
+	.pagefind-ui__result-title:not(:where(.pagefind-ui__result-nested *)),
+#starlight__search .pagefind-ui__result-nested {
+	background-color: var(--card);
+}
+#starlight__search
+	.pagefind-ui__result-title:not(:where(.pagefind-ui__result-nested *)):hover,
+#starlight__search .pagefind-ui__result-nested:hover {
+	outline: 1px solid var(--input);
+}
+#starlight__search
+	.pagefind-ui__result-title:not(
+		:where(.pagefind-ui__result-nested *)
+	):focus-within,
+#starlight__search .pagefind-ui__result-nested:focus-within {
+	background-color: var(--accent);
+	outline-color: var(--input);
+}
+#starlight__search input:focus {
+	--pagefind-ui-border: var(--ring);
+}
+#starlight__search mark {
+	color: var(--foreground);
+	background: var(--brand-soft);
+}
+
+/* mobile menu toggle */
+.sl-menu-button {
+	border-radius: 8px !important;
+	border: 1px solid var(--input) !important;
+	background: var(--card) !important;
+	color: var(--foreground) !important;
+	box-shadow: none !important;
+	width: 34px !important;
+	height: 34px !important;
+	top: calc((var(--sl-nav-height) - 34px) / 2) !important;
+}

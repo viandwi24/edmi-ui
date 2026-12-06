@@ -1,0 +1,140 @@
+/* ---------------------------------------- sidebar ---------------------------------------- */
+.sidebar-pane {
+	background-color: var(--background) !important;
+	border-inline-end: 1px solid var(--border);
+}
+.sidebar-content {
+	padding-top: 1.25rem;
+	gap: 0.75rem;
+}
+.sidebar-content ul {
+	--sl-sidebar-item-padding-inline: 0.625rem;
+}
+.sidebar-content .top-level > li + li {
+	margin-top: 1.25rem;
+}
+.sidebar-content .edmi-side,
+.sidebar-content .edmi-side ul {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+.sidebar-content .edmi-side li {
+	overflow-wrap: anywhere;
+}
+.sidebar-content .edmi-side a {
+	display: block;
+	text-decoration: none;
+	line-height: 1.4;
+}
+/* section headings: mono caps (Getting started, Components, AI, Examples); some link to an index */
+.sidebar-content .edmi-side-h,
+.sidebar-content a.edmi-side-h {
+	display: block;
+	padding: 0.25rem 0.625rem;
+	margin-bottom: 0.25rem;
+	font-family: var(--sl-font-mono);
+	font-size: 0.6875rem;
+	font-weight: 500;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	color: var(--muted-foreground);
+	background: transparent;
+	border-color: transparent;
+}
+.sidebar-content a.edmi-side-h:hover,
+.sidebar-content a.edmi-side-h:focus-visible {
+	color: var(--foreground);
+	background: transparent;
+}
+.sidebar-content a.edmi-side-h[aria-current="page"] {
+	color: var(--foreground);
+	background: transparent;
+	border-color: transparent;
+}
+/* section groups (UI / AI / Installation) and their category subheadings */
+.sidebar-content .edmi-side-group + .edmi-side-group,
+.sidebar-content .edmi-side-list > li + .edmi-side-group {
+	margin-top: 1.25rem;
+}
+.sidebar-content .edmi-side-list > li > a {
+	margin-bottom: 0.125rem;
+}
+.sidebar-content .edmi-side-cat {
+	margin-top: 0.125rem;
+}
+.sidebar-content .edmi-side-sub {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	padding: 0.28rem 0.625rem;
+	border-radius: 6px;
+	font-size: 0.8125rem;
+	font-weight: 500;
+	color: var(--foreground);
+	cursor: pointer;
+	list-style: none;
+	user-select: none;
+}
+.sidebar-content .edmi-side-sub::-webkit-details-marker {
+	display: none;
+}
+.sidebar-content .edmi-side-sub:hover {
+	background: var(--accent);
+}
+.sidebar-content .edmi-side-sub:focus-visible {
+	outline: 2px solid var(--ring);
+	outline-offset: -2px;
+}
+.sidebar-content .edmi-side-chev {
+	flex: none;
+	color: var(--muted-foreground);
+	transition: transform 0.15s;
+}
+.sidebar-content details[open] > summary .edmi-side-chev {
+	transform: rotate(90deg);
+}
+.sidebar-content .edmi-side-det > ul {
+	margin-top: 0.125rem;
+}
+/* flat link lists: no nesting rail */
+.sidebar-content .edmi-side ul li {
+	margin-inline-start: 0;
+	border-inline-start: 0;
+	padding-inline-start: 0;
+}
+/* Edmi-only items carry a small star */
+.sidebar-content a[data-edmi]::after {
+	content: "✦";
+	margin-inline-start: 0.35em;
+	font-size: 0.7em;
+	color: var(--muted-foreground);
+}
+.sidebar-content a {
+	font-family: var(--sl-font);
+	font-size: 0.875rem;
+	font-weight: 400;
+	color: var(--muted-foreground);
+	padding: 0.28rem 0.625rem;
+	border-radius: 6px;
+	border: 1px solid transparent;
+}
+.sidebar-content .top-level > li > a.large {
+	font-size: 0.875rem;
+	font-weight: 500;
+	color: var(--foreground);
+}
+.sidebar-content a:hover,
+.sidebar-content a:focus-visible {
+	color: var(--foreground);
+	background: var(--accent);
+}
+/* active item: flat --tab-active fill + 1px border (rule 5) */
+.sidebar-content a[aria-current="page"],
+.sidebar-content a[aria-current="page"]:hover {
+	font-weight: 500;
+	color: var(--foreground);
+	background: var(--tab-active);
+	border-color: var(--border);
+}

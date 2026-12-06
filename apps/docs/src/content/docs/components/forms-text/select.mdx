@@ -1,6 +1,6 @@
 ---
 title: Select
-description: Custom select in a popover with groups, labels, separators and a check on the chosen item.
+description: "Custom select in a popover with groups, labels, separators, disabled items and a check on the chosen value."
 ---
 import ComponentDemo from "../../../../components/ComponentDemo.astro";
 import ComponentInstall from "../../../../components/ComponentInstall.astro";
@@ -30,18 +30,18 @@ See the [Elevation guide](/edmi-ui/getting-started/elevation/) for the levels, r
 <ComponentDemo name="select" demo="select-elevation" />
 
 ## API
-| Prop | Type | Default |
-| --- | --- | --- |
-| SelectTrigger size | `sm \| default` | `default` |
-| SelectContent alignItemWithTrigger | `boolean` | `true` |
-| value / defaultValue | `string` | none |
-| items (React) | `{ value, label }[]` | none |
-| `SelectTrigger elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
-| `SelectContent elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| SelectTrigger | `size` | `sm \| default` | `default` |
+| SelectContent | `alignItemWithTrigger` | `boolean` | `true` |
+| Select | `value` / `defaultValue` | `string` | none |
+| Select | `items` (React) | `{ value, label }[]` | none |
+| SelectTrigger | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| SelectContent | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
 
 ## ✦ Edmi additions
 - Flat popover surface; `elevation` on the trigger and on `SelectContent` are independent; highlighted item uses the accent fill.
 
-## Vue / Svelte differences
+## Framework notes
 - **React**: Base UI shows the raw `value` in `SelectValue` unless the root gets `items={[{ value, label }]}` (or `SelectValue` a render function), so pass `items` with the labels. Vue and Svelte show the selected item text automatically.
 - **Svelte**: the root requires `type="single"` (or `"multiple"`); React and Vue infer single selection.

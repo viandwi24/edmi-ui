@@ -1,6 +1,6 @@
 ---
 title: Badge
-description: Compact status label.
+description: "Compact status label. Variants default, secondary, destructive, outline, ghost, link plus brand, success, warning and info, and pill and number shapes."
 ---
 import ComponentDemo from "../../../../components/ComponentDemo.astro";
 import ComponentInstall from "../../../../components/ComponentInstall.astro";
@@ -30,12 +30,12 @@ Badges keep their fill and tinted border at every level; only the edge changes: 
 <ComponentDemo name="badge" demo="badge-elevation" />
 
 ## API
-| Prop | Type | Default |
-| --- | --- | --- |
-| variant | `default \| secondary \| destructive \| outline \| ghost \| link \| brand \| success \| warning \| info` | `default` |
-| shape | `default \| pill \| number` | `default` |
-| render | `ReactElement` | none |
-| `elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| Badge | `variant` | `default \| secondary \| destructive \| outline \| ghost \| link \| brand \| success \| warning \| info` | `default` |
+| Badge | `shape` | `default \| pill \| number` | `default` |
+| Badge | `render` | `ReactElement` | none |
+| Badge | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
 
 ## ✦ Edmi additions
 - `brand`, `success`, `warning`, `info` variants: soft fill with a tinted border. Use `success` for positive deltas and done states (green in every theme); `brand` follows the theme accent.

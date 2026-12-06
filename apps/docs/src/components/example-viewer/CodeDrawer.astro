@@ -1,0 +1,33 @@
+---
+// Source drawer of the example viewer: one tab strip + Shiki block per framework file.
+import { Code } from "@astrojs/starlight/components";
+import { CODE_LANG, type Framework } from "../../config";
+import type { ExampleMeta } from "../../examples";
+
+interface Props {
+	example: ExampleMeta;
+	sources: Record<Framework, { name: string; code: string }[]>;
+}
+const { example, sources } = Astro.props;
+---
+
+<aside class="edmi-ex-code" id="edmi-ex-code" data-panel="code" aria-label="Example source" hidden>
+	{
+		example.frameworks.map((fw) => (
+			<div data-fw-panel={fw} class="edmi-ex-code-fw">
+				<div class="edmi-ex-files" role="tablist" aria-label="Files">
+					{sources[fw].map((f, i) => (
+						<button type="button" role="tab" data-file-tab={`${fw}:${f.name}`} aria-selected={i === 0}>
+							{f.name}
+						</button>
+					))}
+				</div>
+				{sources[fw].map((f, i) => (
+					<div data-file={`${fw}:${f.name}`} hidden={i !== 0}>
+						<Code code={f.code} lang={f.name.endsWith(".ts") ? "ts" : CODE_LANG[fw]} title={f.name} />
+					</div>
+				))}
+			</div>
+		))
+	}
+</aside>

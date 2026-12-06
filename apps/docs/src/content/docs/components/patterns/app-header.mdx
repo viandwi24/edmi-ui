@@ -32,16 +32,25 @@ Flat by default. `elevation` sets the depth of the bar; `raised` (+1) and `float
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| `AppHeader` | `logo` / `name` / `href` | as `SiteHeader` (`name` is not rendered when empty) | none / none / `"/"` |
-| | `items` | `{ label, href }[]` | `[]` |
-| | `active` | `string` (`href` of the active pill) | none |
-| | `search` | `boolean` | `true` |
-| | `searchPlaceholder` / `shortcut` | `string` | `"Search"` / `"⌘K"` |
-| | `network` | secondary button label, e.g. a network or workspace (React `string`, Vue `string` or `network` slot, Svelte `string \| Snippet`); empty hides it | none |
-| | `connectLabel` | `ReactNode` (Vue `connect-label` slot, Svelte `string \| Snippet`) | `"Connect"` |
-| | `onConnect` / `onNetworkClick` | `() => void` (Vue emits `connect` / `network-click`) | none |
-| | `elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
-| `AppHeaderNavItem` | `active`, `elevation` | exported for custom navs | |
+| AppHeader | `logo`, `name`, `href` | `ReactNode`, `string`, `string` | none, none, `"/"` |
+| AppHeader | `items` | `{ label, href }[]` | `[]` |
+| AppHeader | `active` | `string` | none |
+| AppHeader | `search` | `boolean` | `true` |
+| AppHeader | `searchPlaceholder` | `string` | `"Search"` |
+| AppHeader | `shortcut` | `string` | `"⌘K"` |
+| AppHeader | `network` | `string` | none |
+| AppHeader | `connectLabel` | `ReactNode` | `"Connect"` |
+| AppHeader | `onConnect` / `onNetworkClick` | `() => void` | none |
+| AppHeader | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| AppHeaderNavItem | `active`, `elevation` | `boolean`, `Elevation` | — |
+
+Notes:
+- AppHeader `logo` / `name` / `href`: As `SiteHeader` (`name` is not rendered when empty)
+- AppHeader `active`: `href` of the active pill.
+- AppHeader `network`: Secondary button label, e.g. a network or workspace (Vue `string` or `network` slot, Svelte `string \| Snippet`); empty hides it.
+- AppHeader `connectLabel`: Vue `connect-label` slot, Svelte `string \| Snippet`
+- AppHeader `onConnect` / `onNetworkClick`: Vue emits `connect` / `network-click`
+- AppHeaderNavItem `active`, `elevation`: Exported for custom navs.
 
 ## ✦ Edmi additions
 - Nav pills stand alone (no track), active pill is `--tab-active` + 1px border (the `pills` look); with `elevation="raised"` it becomes a raised secondary button.

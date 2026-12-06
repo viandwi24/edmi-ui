@@ -50,6 +50,7 @@ export function buildSidebar(docsDir, { componentGroups, aiGroups }) {
 			label: "Getting Started",
 			items: [
 				{ label: "Introduction", slug: "getting-started" },
+				{ label: "Why Edmi", slug: "getting-started/why-edmi" },
 				{
 					label: "Installation",
 					items: [
@@ -61,7 +62,12 @@ export function buildSidebar(docsDir, { componentGroups, aiGroups }) {
 				{ label: "Theming", slug: "getting-started/theming" },
 				{ label: "Elevation", slug: "getting-started/elevation" },
 				{ label: "Rules", slug: "getting-started/rules" },
+				{ label: "Accessibility", slug: "getting-started/accessibility" },
+				{ label: "Right-to-left", slug: "getting-started/rtl" },
+				{ label: "Browser support", slug: "getting-started/browser-support" },
 				{ label: "Upgrading", slug: "getting-started/upgrading" },
+				{ label: "Troubleshooting", slug: "getting-started/troubleshooting" },
+				{ label: "FAQ", slug: "getting-started/faq" },
 				{ label: "Agent skills", slug: "getting-started/skills" },
 			],
 		},

@@ -26,11 +26,15 @@ Built on `collapsible` and `button`; open state uses the `ai-use-controllable-st
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| StackTrace | `trace`, `open`, `defaultOpen`, `onOpenChange` | `string`, `boolean`, `boolean`, `(open) => void` | `false` |
-| StackTrace | `onFilePathClick` | `(file, line?, column?) => void` | |
+| StackTrace | `trace` | `string` | required |
+| StackTrace | `open` | `boolean` | — |
+| StackTrace | `defaultOpen` | `boolean` | `false` |
+| StackTrace | `onOpenChange` | `(open) => void` | — |
+| StackTrace | `onFilePathClick` | `(file, line?, column?) => void` | — |
 | StackTraceContent | `maxHeight` | `number` | `400` |
 | StackTraceFrames | `showInternalFrames` | `boolean` | `true` |
-| StackTraceHeader, Error, ErrorType, ErrorMessage, Actions, CopyButton, ExpandButton | | | |
+
+These parts add no props of their own: `StackTraceHeader`, `Error`, `ErrorType`, `ErrorMessage`, `Actions`, `CopyButton`, `ExpandButton`.
 
 ## ✦ Edmi additions
 - Frames outside your code (`node_modules`, `node:`, `internal/`) are dimmed; your files are underlined links when `onFilePathClick` is set.

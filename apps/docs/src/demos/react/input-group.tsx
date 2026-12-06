@@ -34,10 +34,17 @@ export default function Demo() {
 				<InputGroupAddon>
 					<InputGroupText>https://</InputGroupText>
 				</InputGroupAddon>
-				<InputGroupInput defaultValue="stockbreak.fun/mag4" />
+				<InputGroupInput
+					aria-label="Index URL"
+					defaultValue="stockbreak.fun/mag4"
+				/>
 			</InputGroup>
 			<InputGroup>
-				<InputGroupInput defaultValue="7xKXtg2CW87d97Qp3h" readOnly />
+				<InputGroupInput
+					aria-label="Wallet address"
+					defaultValue="7xKXtg2CW87d97Qp3h"
+					readOnly
+				/>
 				<InputGroupAddon align="inline-end">
 					<InputGroupButton size="icon-xs" aria-label="Copy">
 						<IconPlaceholder

@@ -22,19 +22,19 @@ import ComponentSource from "../../../../components/ComponentSource.astro";
 <ComponentSource name="carousel" />
 
 ## API
-| Prop | Type | Default |
-| --- | --- | --- |
-| `opts` | Embla options | — |
-| `plugins` | Embla plugins | — |
-| `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
-| `setApi` | `(api: CarouselApi) => void` | — |
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| Carousel | `opts` | `EmblaOptionsType` | — |
+| Carousel | `plugins` | `EmblaPluginType[]` | — |
+| Carousel | `orientation` | `"horizontal" \| "vertical"` | `"horizontal"` |
+| Carousel | `setApi` | `(api: CarouselApi) => void` | — |
 
 Anatomy: `CarouselContent`, `CarouselItem`, `CarouselPrevious`, `CarouselNext`.
 
 ## ✦ Edmi additions
-- `CarouselDots`: position dots (active slide is a wider pill).
+- CarouselDots: position dots (active slide is a wider pill).
 
-## Vue / Svelte differences
-- `CarouselDots` is shipped in all three frameworks.
+## Framework notes
+- CarouselDots is shipped in all three frameworks.
 - **Vue**: the carousel emits `init-api`, the equivalent of React's `setApi`.
 - **Svelte**: pass a `setApi` prop, as in React.

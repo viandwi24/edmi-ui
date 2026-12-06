@@ -12,8 +12,18 @@ export default function Demo() {
 				<div key={value} className="flex flex-col gap-2">
 					<p className="text-xs font-medium text-muted-foreground">{label}</p>
 					<div className="flex w-72 flex-col gap-5">
-						<Slider elevation={value} defaultValue={[33]} max={100} step={1} />
-						<Slider elevation={value} defaultValue={[25, 75]} />
+						<Slider
+							aria-label="Allocation"
+							elevation={value}
+							defaultValue={[33]}
+							max={100}
+							step={1}
+						/>
+						<Slider
+							aria-label="Price range"
+							elevation={value}
+							defaultValue={[25, 75]}
+						/>
 					</div>
 				</div>
 			))}

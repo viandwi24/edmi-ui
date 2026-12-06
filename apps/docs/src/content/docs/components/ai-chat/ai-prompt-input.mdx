@@ -34,16 +34,28 @@ The composer plate is an overlay surface: flat by default, floating (+2) in laye
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| PromptInput | `onSubmit`, `accept`, `multiple`, `maxFiles`, `maxFileSize`, `globalDrop`, `onError` | `(message, event) => void`, ... | |
-| PromptInput | `elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
-| PromptInputTextarea | `InputGroupTextarea` props | Enter submits, Shift+Enter newline | |
-| PromptInputSubmit | `status`, `onStop` | `ready \| submitted \| streaming \| error` | |
+| PromptInput | `onSubmit` | `(message: PromptInputMessage, event: FormEvent<HTMLFormElement>) => void \| Promise<void>` | required |
+| PromptInput | `accept` | `string` | — |
+| PromptInput | `multiple` | `boolean` | — |
+| PromptInput | `maxFiles` | `number` | — |
+| PromptInput | `maxFileSize` | `number` | — |
+| PromptInput | `globalDrop` | `boolean` | — |
+| PromptInput | `onError` | `(err: { code: "accept" \| "max_files" \| "max_file_size"; message: string }) => void` | — |
+| PromptInput | `syncHiddenInput` | `boolean` | `false` |
+| PromptInput | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| PromptInputTextarea | `…props` | `ComponentProps<typeof InputGroupTextarea>` | — |
+| PromptInputSubmit | `status` | `ChatStatus` | — |
+| PromptInputSubmit | `onStop` | `() => void` | — |
 | PromptInputProvider | `initialInput` | `string` | lifts text and attachments out of the form |
-| PromptInputHeader/Body/Footer/Tools/Button/ActionMenu*/Select*/Command*/HoverCard* | | | |
+
+These parts add no props of their own: `PromptInputHeader/Body/Footer/Tools/Button/ActionMenu*/Select*/Command*/HoverCard*`.
+
+Notes:
+- PromptInputTextarea: Enter submits, Shift+Enter inserts a newline.
 
 Hooks: `usePromptInputAttachments`, `usePromptInputController`, `useProviderAttachments`, `usePromptInputReferencedSources`.
 
-## Vue and Svelte
+## Framework notes
 - Events: Vue `@submit` / `@error` / `@stop` (on `PromptInputSubmit`); Svelte `onSubmit` / `onError` / `onStop`. `submit` may be async: the composer clears on success and keeps the text if it throws. Without a stop listener the submit button never turns into a stop button.
 - Initial text: `initialInput` (React demos use the textarea `defaultValue`).
 - To render the attached files, read the composer state: Vue passes slot props (`v-slot="{ files, remove }"`), Svelte passes snippet arguments (`{#snippet children({ files, remove })}`), React uses `usePromptInputAttachments()`. The hooks `usePromptInput`, `usePromptInputAttachments` and `usePromptInputReferencedSources` exist in all three ports (inside the composer or a `PromptInputProvider`).
@@ -52,5 +64,5 @@ Hooks: `usePromptInputAttachments`, `usePromptInputController`, `useProviderAtta
 
 ## ✦ Edmi additions
 - The send icon follows the chat status: arrow up (ready), spinner (submitted), stop (streaming, with `onStop`), x on destructive (error).
-- `elevation` ✦ sets the depth of the composer plate (overlay role); the submit button keeps its own Button `elevation`.
+- elevation ✦ sets the depth of the composer plate (overlay role); the submit button keeps its own Button `elevation`.
 - Focus ring, 16px radius and `--card` fill come from the Edmi tokens.

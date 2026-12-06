@@ -1,0 +1,576 @@
+/* One-screen viewer: fixed overlay under the (floating) docs header; the header hosts the toolbar through its slot. */
+html:root:has(.edmi-ex) {
+	overflow: hidden;
+}
+.edmi-ex {
+	--ex-top: 4.75rem;
+	position: fixed;
+	inset: 0;
+	z-index: 5;
+	background: var(--background);
+}
+html[data-ex-chrome="hidden"] .edmi-ex {
+	--ex-top: 0.5rem;
+}
+/* the docs main-pane is an isolated stacking context below the header: lift it so the viewer can sit under the header but above the page */
+.main-pane:has(.edmi-ex) {
+	isolation: auto !important;
+}
+
+/* docs header becomes a floating rounded bar on this page only: brand + the viewer bar, nothing else */
+html:has(.edmi-ex) .page > header.header {
+	top: 0.5rem;
+	inset-inline: 0.5rem;
+	width: auto;
+	height: auto;
+	z-index: 20;
+	padding: 0.25rem 0.5rem;
+	background-color: var(--popover);
+	border: 1px solid var(--border);
+	border-radius: 14px;
+}
+html:has(.edmi-ex)[data-ex-chrome="hidden"] .page > header.header {
+	display: none;
+}
+html:has(.edmi-ex) .edmi-header {
+	height: auto;
+	min-height: 2.5rem;
+	flex-wrap: nowrap;
+	gap: 0.5rem;
+}
+html:has(.edmi-ex) .edmi-nav,
+html:has(.edmi-ex) .edmi-nav-mobile,
+html:has(.edmi-ex) .edmi-header-end {
+	display: none;
+}
+html:has(.edmi-ex) .edmi-header-slot {
+	flex: 1 1 auto;
+	min-width: 0;
+	display: flex;
+}
+.edmi-header-slot:empty {
+	display: none;
+}
+
+.edmi-ex-bar {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	flex: 1;
+	min-width: 0;
+}
+.edmi-ex-title {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+	min-width: 0;
+	flex: 1;
+}
+.edmi-ex-back {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+	flex: none;
+	height: 30px;
+	padding: 0 0.6rem 0 0.45rem;
+	border-radius: 7px;
+	text-decoration: none;
+	font: 500 12.5px / 1 var(--sl-font);
+	color: var(--muted-foreground);
+	border: 1px solid var(--border);
+	background: var(--card);
+}
+.edmi-ex-back:hover {
+	background: var(--accent);
+	color: var(--foreground);
+}
+.edmi-ex-sep {
+	flex: none;
+	width: 1px;
+	height: 16px;
+	background: var(--border);
+}
+.edmi-ex-name {
+	font-size: 0.875rem;
+	font-weight: 500;
+	color: var(--foreground);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+.edmi-ex-tag {
+	flex: none;
+	font: 500 11px / 1 var(--sl-font-mono);
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--muted-foreground);
+	border: 1px solid var(--border);
+	border-radius: 999px;
+	padding: 0.2rem 0.5rem;
+}
+.edmi-ex-actions {
+	display: flex;
+	align-items: center;
+	gap: 0.375rem;
+	flex: none;
+	margin-inline-start: auto;
+}
+.edmi-ex-grp {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.125rem;
+}
+.edmi-ex-pop {
+	position: relative;
+	display: inline-flex;
+}
+.edmi-ex-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.375rem;
+	height: 30px;
+	padding: 0 0.6rem;
+	border-radius: 7px;
+	cursor: pointer;
+	text-decoration: none;
+	font: 500 12.5px / 1 var(--sl-font);
+	color: var(--muted-foreground);
+	background: transparent;
+	border: 1px solid transparent;
+}
+.edmi-ex-btn:hover {
+	background: var(--accent);
+	color: var(--foreground);
+}
+.edmi-ex-btn[aria-expanded="true"] {
+	background: var(--tab-active);
+	border-color: var(--border);
+	color: var(--foreground);
+}
+.edmi-ex-icon {
+	width: 30px;
+	padding: 0;
+}
+/* mode icon follows the example's mode */
+[data-mode-toggle] .edmi-ex-moon {
+	display: none;
+}
+[data-mode="dark"] [data-mode-toggle] .edmi-ex-sun,
+[data-mode-toggle][data-mode="dark"] .edmi-ex-sun {
+	display: none;
+}
+[data-mode="dark"] [data-mode-toggle] .edmi-ex-moon,
+[data-mode-toggle][data-mode="dark"] .edmi-ex-moon {
+	display: block;
+}
+
+/* tooltips for icon-only controls (data-tip), solid popover surface */
+[data-tip] {
+	position: relative;
+}
+[data-tip]::after {
+	content: attr(data-tip);
+	position: absolute;
+	top: calc(100% + 8px);
+	left: 50%;
+	transform: translateX(-50%);
+	z-index: 40;
+	white-space: nowrap;
+	pointer-events: none;
+	padding: 0.3rem 0.5rem;
+	border-radius: 6px;
+	font: 500 11.5px / 1.2 var(--sl-font);
+	color: var(--background);
+	background: var(--foreground);
+	opacity: 0;
+	visibility: hidden;
+	transition: opacity 0.12s;
+}
+[data-tip][data-tip-align="end"]::after {
+	left: auto;
+	right: 0;
+	transform: none;
+}
+[data-tip]:hover::after,
+[data-tip]:focus-visible::after {
+	opacity: 1;
+	visibility: visible;
+}
+[data-tip][aria-expanded="true"]::after {
+	display: none;
+}
+
+/* popovers: anchored under their trigger */
+.edmi-ex-panel {
+	position: absolute;
+	top: calc(100% + 0.5rem);
+	right: 0;
+	z-index: 30;
+	background: var(--popover);
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	padding: 0.5rem;
+	box-shadow: var(--bv-float);
+}
+.edmi-ex-panel[hidden] {
+	display: none;
+}
+.edmi-ex-bar > .edmi-ex-info {
+	right: 0;
+}
+.edmi-ex-theme {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	width: 14rem;
+	padding: 0.75rem;
+}
+.edmi-ex-theme .edmi-ex-select,
+.edmi-ex-menu .edmi-ex-select {
+	justify-content: space-between;
+}
+.edmi-ex-menu {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	width: 14.5rem;
+}
+.edmi-ex-menu .edmi-ex-select {
+	padding: 0.25rem 0.5rem;
+}
+.edmi-ex-item {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	width: 100%;
+	height: 32px;
+	padding: 0 0.5rem;
+	border-radius: 7px;
+	cursor: pointer;
+	text-decoration: none;
+	font: 500 13px / 1 var(--sl-font);
+	color: var(--foreground);
+	background: transparent;
+	border: 0;
+	text-align: left;
+}
+.edmi-ex-item:hover,
+.edmi-ex-item:focus-visible {
+	background: var(--accent);
+}
+.edmi-ex-item kbd {
+	font: 500 10.5px / 1 var(--sl-font-mono);
+	color: var(--muted-foreground);
+	border: 1px solid var(--border);
+	border-radius: 4px;
+	padding: 0.15rem 0.3rem;
+}
+.edmi-ex-info {
+	width: min(26rem, calc(100vw - 2rem));
+	padding: 0.75rem;
+}
+.edmi-ex-info p {
+	margin: 0;
+	font-size: 0.8125rem;
+	line-height: 1.55;
+	color: var(--muted-foreground);
+}
+.edmi-ex-info p + p {
+	margin-top: 0.5rem;
+}
+.edmi-ex-info .edmi-ex-info-desc {
+	color: var(--foreground);
+	font-size: 0.875rem;
+}
+.edmi-ex-info a {
+	color: var(--foreground);
+}
+
+.edmi-ex .edmi-seg button,
+.edmi-header-slot .edmi-seg button {
+	padding: 0.32rem 0.7rem;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+.edmi-header-slot .edmi-seg-sm button {
+	padding: 0.32rem 0.55rem;
+	font-size: 12px;
+}
+.edmi-header-slot .edmi-seg button[aria-pressed="true"] {
+	background: var(--tab-active);
+	border-color: var(--border);
+	color: var(--foreground);
+}
+.edmi-ex-select {
+	position: relative;
+	display: inline-flex;
+	align-items: center;
+	gap: 0.375rem;
+	font: 500 11px / 1 var(--sl-font-mono);
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+	color: var(--muted-foreground);
+}
+.edmi-ex-select select {
+	appearance: auto;
+	height: 30px;
+	padding: 0 0.4rem;
+	font: 500 12.5px / 1 var(--sl-font);
+	text-transform: capitalize;
+	color: var(--foreground);
+	background: var(--secondary);
+	border: 1px solid var(--input);
+	border-radius: 7px;
+	cursor: pointer;
+}
+.edmi-ex-select select:hover {
+	background: var(--accent);
+}
+.edmi-header-slot .edmi-ex-zoom button[disabled] {
+	opacity: 0.4;
+	cursor: default;
+}
+.edmi-ex-zoom {
+	align-items: stretch;
+}
+.edmi-ex-zoom-value {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	align-self: stretch;
+	box-sizing: border-box;
+	width: 3.25rem;
+	padding: 0;
+	font: 500 12px / normal var(--sl-font-mono);
+	font-variant-numeric: tabular-nums;
+	color: var(--foreground);
+}
+/* narrow-only menu entries (mode, theme, framework) live in the ⋯ menu on small screens */
+.edmi-ex-narrow {
+	display: none !important;
+}
+.edmi-ex-lbl-sm {
+	display: inline;
+}
+@media (max-width: 61.99rem) {
+	.edmi-ex-lg {
+		display: none !important;
+	}
+}
+@media (max-width: 39.99rem) {
+	.edmi-ex-wide {
+		display: none !important;
+	}
+	.edmi-ex-narrow {
+		display: flex !important;
+	}
+	.edmi-ex-lbl-sm,
+	.edmi-ex-tag,
+	.edmi-ex-sep {
+		display: none;
+	}
+	.edmi-ex-back {
+		padding: 0;
+		width: 30px;
+		justify-content: center;
+	}
+	.edmi-ex-actions {
+		gap: 0.25rem;
+	}
+	.edmi-ex-pop {
+		position: static;
+	}
+	.edmi-ex-bar {
+		position: relative;
+	}
+	html:has(.edmi-ex) .edmi-wordmark {
+		display: none;
+	}
+	.edmi-ex-theme {
+		width: min(14rem, calc(100vw - 2rem));
+	}
+}
+
+.edmi-ex-restore {
+	position: absolute;
+	top: 0.5rem;
+	right: 0.5rem;
+	z-index: 7;
+	display: none;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	padding: 0;
+	border-radius: 9px;
+	cursor: pointer;
+	color: var(--foreground);
+	background: var(--popover);
+	border: 1px solid var(--border);
+}
+html[data-ex-chrome="hidden"] .edmi-ex-restore {
+	display: inline-flex;
+}
+
+.edmi-ex-stage {
+	position: absolute;
+	inset: 0;
+	padding: var(--ex-top) 0.5rem 0.5rem;
+	display: flex;
+	justify-content: flex-start;
+	overflow-x: auto;
+	overflow-y: hidden;
+	background-color: var(--stage);
+	background-image: radial-gradient(
+		color-mix(in oklab, var(--foreground) 16%, transparent) 1px,
+		transparent 1.2px
+	);
+	background-size: 16px 16px;
+}
+.edmi-ex-frame {
+	--z: 1;
+	position: relative;
+	flex: none;
+	margin: 0 auto;
+	max-width: 100%;
+	min-width: 280px;
+	height: 100%;
+	border: 1px solid var(--border);
+	border-radius: 12px;
+	background: var(--background);
+	overflow: hidden;
+}
+.edmi-ex-frame iframe {
+	position: absolute;
+	top: 0;
+	left: 0;
+	display: block;
+	width: calc(100% / var(--z));
+	height: calc(100% / var(--z));
+	transform: scale(var(--z));
+	transform-origin: 0 0;
+	border: 0;
+	border-radius: 0;
+	background: var(--background);
+}
+.edmi-ex-frame {
+	overflow: visible;
+}
+.edmi-ex-frame iframe {
+	border-radius: 11px;
+	clip-path: inset(0 round 11px);
+}
+.edmi-ex-shield {
+	display: none;
+	position: absolute;
+	inset: 0;
+	z-index: 2;
+}
+.edmi-ex[data-dragging] .edmi-ex-shield {
+	display: block;
+}
+.edmi-ex[data-dragging] {
+	user-select: none;
+	cursor: ew-resize;
+}
+.edmi-ex-handle {
+	display: none;
+	position: absolute;
+	top: 50%;
+	right: -14px;
+	width: 8px;
+	height: 56px;
+	margin-top: -28px;
+	border-radius: 4px;
+	background: var(--border);
+	cursor: ew-resize;
+	touch-action: none;
+	z-index: 3;
+}
+.edmi-ex[data-limited] .edmi-ex-handle {
+	display: block;
+}
+.edmi-ex-handle:hover,
+.edmi-ex[data-dragging] .edmi-ex-handle {
+	background: var(--muted-foreground);
+}
+html[data-ex-chrome="hidden"] .edmi-ex-frame {
+	border-radius: 0;
+}
+
+/* Code: a drawer over the right side of the preview */
+.edmi-ex-code {
+	position: absolute;
+	z-index: 6;
+	top: var(--ex-top);
+	right: 0.5rem;
+	bottom: 0.5rem;
+	width: min(56rem, calc(100% - 1rem));
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	background: var(--card);
+	border: 1px solid var(--border);
+	border-radius: 14px;
+	box-shadow: var(--bv-float);
+}
+.edmi-ex-code[hidden] {
+	display: none;
+}
+.edmi-ex-code-fw {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	flex: 1;
+}
+.edmi-ex-code-fw > [data-file] {
+	flex: 1;
+	min-height: 0;
+	overflow: auto;
+}
+.edmi-ex-files {
+	display: flex;
+	gap: 2px;
+	flex-wrap: wrap;
+	padding: 0.375rem 0.5rem;
+	border-bottom: 1px solid var(--border);
+	background: var(--muted);
+}
+.edmi-ex-files button {
+	font: 500 12px / 1 var(--sl-font-mono);
+	padding: 0.35rem 0.6rem;
+	border-radius: 6px;
+	cursor: pointer;
+	border: 1px solid transparent;
+	background: transparent;
+	color: var(--muted-foreground);
+}
+.edmi-ex-files button[aria-selected="true"] {
+	background: var(--tab-active);
+	border-color: var(--border);
+	color: var(--foreground);
+}
+.edmi-ex-code .expressive-code {
+	margin: 0;
+}
+.edmi-ex-code .expressive-code .frame {
+	border: 0 !important;
+	border-radius: 0 !important;
+	box-shadow: none !important;
+}
+.edmi-ex-code .expressive-code .frame pre {
+	border: 0 !important;
+	border-radius: 0 !important;
+	max-height: none;
+}
+.edmi-ex-code .expressive-code .frame .header {
+	border-radius: 0 !important;
+}
+@media (max-width: 61.99rem) {
+	.edmi-ex-handle {
+		display: none !important;
+	}
+}

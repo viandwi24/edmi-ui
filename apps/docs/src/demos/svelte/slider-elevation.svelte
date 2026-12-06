@@ -9,8 +9,8 @@
 		<div class="flex flex-col gap-2">
 			<p class="text-xs font-medium text-muted-foreground">{level.label}</p>
 			<div class="flex w-72 flex-col gap-5">
-				<Slider type="multiple" elevation={level.value} value={[33]} max={100} step={1} />
-				<Slider type="multiple" elevation={level.value} value={[25, 75]} />
+				<Slider aria-label="Allocation" type="multiple" elevation={level.value} value={[33]} max={100} step={1} />
+				<Slider aria-label="Price range" type="multiple" elevation={level.value} value={[25, 75]} />
 			</div>
 		</div>
 	{/each}

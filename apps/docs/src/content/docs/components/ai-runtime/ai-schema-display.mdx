@@ -26,10 +26,20 @@ Built on `collapsible` and `badge`.
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| SchemaDisplay | `method`, `path`, `description` | `GET \| POST \| PUT \| PATCH \| DELETE`, `string`, `string` | |
-| SchemaDisplay | `parameters`, `requestBody`, `responseBody` | `SchemaParameter[]`, `SchemaProperty[]`, `SchemaProperty[]` | |
-| SchemaDisplayProperty | `name`, `type`, `required`, `properties`, `items`, `depth` | recursive | `0` |
-| SchemaDisplayHeader, Method, Path, Description, Content, Parameters, Parameter, Request, Response, Example | | | |
+| SchemaDisplay | `method`, `path`, `description` | `GET \| POST \| PUT \| PATCH \| DELETE`, `string`, `string` | — |
+| SchemaDisplay | `parameters`, `requestBody`, `responseBody` | `SchemaParameter[]`, `SchemaProperty[]`, `SchemaProperty[]` | — |
+| SchemaDisplayProperty | `name` | `string` | required |
+| SchemaDisplayProperty | `type` | `string` | required |
+| SchemaDisplayProperty | `required` | `boolean` | — |
+| SchemaDisplayProperty | `description` | `string` | — |
+| SchemaDisplayProperty | `properties` | `SchemaProperty[]` | — |
+| SchemaDisplayProperty | `items` | `SchemaProperty` | — |
+| SchemaDisplayProperty | `depth` | `number` | `0` |
+
+These parts add no props of their own: `SchemaDisplayHeader`, `Method`, `Path`, `Description`, `Content`, `Parameters`, `Parameter`, `Request`, `Response`, `Example`.
+
+Notes:
+- SchemaDisplayProperty renders recursively.
 
 ## ✦ Edmi additions
 - Method colors use solid soft tokens: GET `--success`, POST `--info`, PUT and PATCH `--warning`, DELETE `--destructive`.

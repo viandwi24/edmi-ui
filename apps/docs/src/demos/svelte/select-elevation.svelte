@@ -11,7 +11,7 @@
 		<div class="flex flex-col gap-2">
 			<p class="text-xs font-medium text-muted-foreground">{level.label}</p>
 			<Select type="single" bind:value={token}>
-				<SelectTrigger elevation={level.value} class="w-48">{token}</SelectTrigger>
+				<SelectTrigger aria-label="Token" elevation={level.value} class="w-48">{token}</SelectTrigger>
 				<SelectContent>
 					<SelectItem value="nvdax" label="nvdax" />
 					<SelectItem value="msftx" label="msftx" />

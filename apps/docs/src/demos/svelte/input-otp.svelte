@@ -10,7 +10,7 @@
 	let value = $state("");
 </script>
 
-<InputOTP maxlength={6} pattern={REGEXP_ONLY_DIGITS} bind:value>
+<InputOTP aria-label="One-time code" maxlength={6} pattern={REGEXP_ONLY_DIGITS} bind:value>
 	{#snippet children({ cells })}
 		<InputOTPGroup>
 			{#each cells.slice(0, 3) as cell, i (i)}

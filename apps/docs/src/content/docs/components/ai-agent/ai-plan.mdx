@@ -34,13 +34,20 @@ The plan card are flat by default and take the surface level in layered mode (ra
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| Plan | `isStreaming` | `boolean` (title and description shimmer) | `false` |
-| Plan | `elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
-| Plan | `open`, `defaultOpen`, `onOpenChange` | collapsible state | closed |
-| PlanTitle, PlanDescription | `children` | `string` | |
-| PlanTrigger | Collapsible trigger | ghost icon button | |
-| PlanFooter | | card footer | |
+| Plan | `isStreaming` | `boolean` | `false` |
+| Plan | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| Plan | `open` | `boolean` | — |
+| Plan | `defaultOpen` | `boolean` | `false` |
+| Plan | `onOpenChange` | `(open: boolean) => void` | — |
+| PlanTitle, PlanDescription | `children` | `string` | — |
+| PlanTrigger | `…props` | — | — |
+| PlanFooter | `…props` | — | — |
+
+Notes:
+- Plan `isStreaming`: Title and description shimmer.
+- PlanTrigger: Ghost icon button.
+- PlanFooter: Card footer.
 
 ## ✦ Edmi additions
-- `elevation` ✦ goes to the Card; the footer `Button`s take their own `elevation`.
+- elevation ✦ goes to the Card; the footer `Button`s take their own `elevation`.
 - The footer sits on the shell colour, like every Card footer in Edmi.

@@ -46,7 +46,7 @@ const language = ref<"typescript" | "javascript" | "json">("typescript");
           <CodeBlockActions>
             <CodeBlockLanguageSelector v-model="language">
               <CodeBlockLanguageSelectorTrigger>
-                <CodeBlockLanguageSelectorValue />
+                <CodeBlockLanguageSelectorValue>{{ languages.find((l) => l.value === language)?.label }}</CodeBlockLanguageSelectorValue>
               </CodeBlockLanguageSelectorTrigger>
               <CodeBlockLanguageSelectorContent>
                 <CodeBlockLanguageSelectorItem v-for="l in languages" :key="l.value" :value="l.value">

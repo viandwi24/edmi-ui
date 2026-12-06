@@ -1,4 +1,5 @@
 <script lang="ts">
+	import SmileyIcon from "phosphor-svelte/lib/Smiley";
 	import * as Bubble from "@edmi-svelte/ui/bubble";
 
 	const variants = ["default", "secondary", "muted", "tinted", "outline", "ghost", "destructive"] as const;
@@ -22,7 +23,9 @@
 		<Bubble.Reactions>
 			<Bubble.Reaction active>👍 4</Bubble.Reaction>
 			<Bubble.Reaction>🚀 2</Bubble.Reaction>
-			<Bubble.Reaction aria-label="Add reaction">☺</Bubble.Reaction>
+			<Bubble.Reaction aria-label="Add reaction">
+				<SmileyIcon aria-hidden="true" class="size-3" />
+			</Bubble.Reaction>
 		</Bubble.Reactions>
 	</Bubble.Root>
 </div>

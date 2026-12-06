@@ -24,8 +24,8 @@ import ComponentSource from "../../../../components/ComponentSource.astro";
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| Message | align | `start \| end` | `start` |
-| MessageGroup, MessageAvatar, MessageContent, MessageHeader, MessageFooter | `div` props | | |
+| Message | `align` | `start \| end` | `start` |
+| MessageGroup, MessageAvatar, MessageContent, MessageHeader, MessageFooter | `…props` | `ComponentProps<"div">` | — |
 
 ## ✦ Edmi additions
 - The avatar is top-aligned with the header line, or with the first bubble line when there is no header.

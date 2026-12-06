@@ -16,7 +16,7 @@ export default function Demo() {
 	}, []);
 	return (
 		<div className="flex w-80 flex-col gap-6">
-			<Progress value={value} />
+			<Progress value={value} aria-label="Launch progress" />
 			<Progress value={value} variant="brand">
 				<ProgressLabel>Raising for launch</ProgressLabel>
 				<ProgressValue />

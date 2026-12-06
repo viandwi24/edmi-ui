@@ -34,15 +34,25 @@ The request is a flat warning alert; `elevation` goes to the action buttons (fla
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| Confirmation | `approval`, `state` | AI SDK tool approval and `ToolUIPart["state"]` | |
-| Confirmation | `elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` (the action buttons inherit it) | `"auto"` |
+| Confirmation | `approval`, `state` | `ToolUIPartApproval`, `ToolUIPart["state"]` | — |
+| Confirmation | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
 | Confirmation | `icon` | `ReactNode` | shield |
-| ConfirmationTitle | | request title (put `ConfirmationRequest` / `Accepted` / `Rejected` inside) | |
-| ConfirmationDescription | | muted second line, only while the request is open | |
-| ConfirmationActions | | row of actions, only while the request is open | |
-| ConfirmationAction | `elevation`, `variant`, `size` | Button props | `size="sm"` |
+| ConfirmationTitle | `…props` | — | — |
+| ConfirmationDescription | `…props` | — | — |
+| ConfirmationActions | `…props` | — | — |
+| ConfirmationAction | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | — |
+| ConfirmationAction | `variant` | `VariantProps<typeof buttonVariants>["variant"]` | — |
+| ConfirmationAction | `size` | `VariantProps<typeof buttonVariants>["size"]` | `"sm"` |
+
+Notes:
+- Confirmation takes the AI SDK tool approval and state.
+- Confirmation `elevation`: The action buttons inherit it.
+- ConfirmationTitle: Request title (put `ConfirmationRequest` / `Accepted` / `Rejected` inside)
+- ConfirmationDescription: Muted second line, only while the request is open.
+- ConfirmationActions: Row of actions, only while the request is open.
+- Each action accepts every Button prop.
 
 ## ✦ Edmi additions
 - The open request is a `warning` alert; once answered it collapses to a plain status line (green check when approved, muted cross when rejected).
-- `ConfirmationDescription` ✦ is the muted line under the title.
-- `elevation` ✦ is passed to every `ConfirmationAction` (each can override it); the alert itself stays flat.
+- ConfirmationDescription ✦ is the muted line under the title.
+- elevation ✦ is passed to every `ConfirmationAction` (each can override it); the alert itself stays flat.

@@ -26,15 +26,23 @@ Built on `badge` and `collapsible`.
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| ChainOfThought | `open`, `defaultOpen`, `onOpenChange` | controlled / uncontrolled open state | `defaultOpen = false` |
-| ChainOfThoughtHeader | `children` | label | `Chain of thought` |
-| ChainOfThoughtStep | `icon` | `ReactNode` (an `IconPlaceholder` or svg) | small dot |
-| ChainOfThoughtStep | `label`, `description` | `ReactNode` | |
+| ChainOfThought | `open` | `boolean` | — |
+| ChainOfThought | `defaultOpen` | `boolean` | `false` |
+| ChainOfThought | `onOpenChange` | `(open: boolean) => void` | — |
+| ChainOfThoughtHeader | `children` | — | `Chain of thought` |
+| ChainOfThoughtStep | `icon` | `ReactNode` | small dot |
+| ChainOfThoughtStep | `label` | `ReactNode` | required |
+| ChainOfThoughtStep | `description` | `ReactNode` | — |
 | ChainOfThoughtStep | `status` | `complete \| active \| pending` | `complete` |
-| ChainOfThoughtSearchResult | Badge props | secondary pill | |
-| ChainOfThoughtImage | `caption` | `string` | |
+| ChainOfThoughtSearchResult | `…props` | — | — |
+| ChainOfThoughtImage | `caption` | `string` | — |
+
+Notes:
+- ChainOfThoughtHeader `children`: Label.
+- ChainOfThoughtStep `icon`: An `IconPlaceholder` or svg.
+- ChainOfThoughtSearchResult: Badge props, secondary pill.
 
 ## ✦ Edmi additions
-- `icon` takes an element instead of an icon component, so it follows the consumer's `iconLibrary`.
+- icon takes an element instead of an icon component, so it follows the consumer's `iconLibrary`.
 - Statuses: `active` shows a `--brand` icon and a foreground label (pair it with `Shimmer`), `pending` is faint.
 - A 1px `--border` line joins the step icons and stops after the last step.

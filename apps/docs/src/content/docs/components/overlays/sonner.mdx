@@ -1,6 +1,6 @@
 ---
 title: Sonner
-description: "Toast notifications via Sonner. Types: default, success, info, warning, error, loading, plus a promise toast."
+description: "Toast notifications via Sonner: default, success, info, warning, error, loading and promise, with a soft fill and tinted border per type."
 ---
 import ComponentDemo from "../../../../components/ComponentDemo.astro";
 import ComponentInstall from "../../../../components/ComponentInstall.astro";
@@ -30,11 +30,14 @@ Flat by default. On `Toaster`, `raised` (+1) adds the bevel and `floating` (+2) 
 <ComponentDemo name="sonner" demo="sonner-elevation" />
 
 ## API
-| Prop | Type | Default |
-| --- | --- | --- |
-| `Toaster` | Sonner `ToasterProps` | bottom-right |
-| `toast(title, opts)` | `toast.success / info / warning / error / loading / promise` | none |
-| `elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| Toaster | `…props` | `ToasterProps` | bottom-right |
+| toast | `(title, options?)` | `toast`, `toast.success`, `toast.info`, `toast.warning`, `toast.error`, `toast.loading`, `toast.promise` | none |
+| Toaster | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+
+Notes:
+- Toaster takes Sonner `ToasterProps`; the default position is bottom-right.
 
 Mount `<Toaster />` once in the app root, then call `toast()` anywhere. `next-themes` is read for the theme and falls back to `system` when no ThemeProvider exists (Vite apps).
 

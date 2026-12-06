@@ -26,10 +26,12 @@ Built on `collapsible` and `badge`.
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| TestResults | `summary` | `{ passed, failed, skipped, total, duration? }` | |
-| TestSuite | `name`, `status` | `string`, `passed \| failed \| skipped \| running` | |
-| Test | `name`, `status`, `duration` | `string`, status, `number` | |
-| TestResultsHeader, Summary, Duration, Progress, Content, TestSuiteName, TestSuiteStats, TestSuiteContent, TestError, TestErrorMessage, TestErrorStack | | | |
+| TestResults | `summary` | `{ passed, failed, skipped, total, duration? }` | — |
+| TestSuite | `name`, `status` | `string`, `passed \| failed \| skipped \| running` | — |
+| TestSuiteStats | `passed`, `failed`, `skipped` | `number`, `number`, `number` | `0`, `0`, `0` |
+| Test | `name`, `status`, `duration` | `string`, `passed \| failed \| skipped \| running`, `number` | — |
+
+These parts add no props of their own: `TestResultsHeader`, `Summary`, `Duration`, `Progress`, `Content`, `TestSuiteName`, `TestSuiteContent`, `TestError`, `TestErrorMessage`, `TestErrorStack`.
 
 ## ✦ Edmi additions
 - Summary badges and the progress bar use `--success`, `--destructive`, `--warning` and `--info`; a running test shows a spinner.

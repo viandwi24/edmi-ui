@@ -26,9 +26,13 @@ Parses the markup (it is never evaluated) and renders the error through `alert`.
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| JSXPreview | `jsx`, `isStreaming` | `string`, `boolean` | `false` |
-| JSXPreview | `components`, `bindings`, `onError` | component map, binding values, callback | |
+| JSXPreview | `jsx` | `string` | required |
+| JSXPreview | `isStreaming` | `boolean` | `false` |
+| JSXPreview | `components`, `bindings`, `onError` | `Record<string, ComponentType>`, `Record<string, unknown>`, `(error: Error) => void` | — |
 | JSXPreviewError | `children` | `ReactNode \| (error) => ReactNode` | error message |
+
+Notes:
+- JSXPreview: Component map, binding values and an error callback.
 
 ## ✦ Edmi additions
 - The error state is the destructive `alert` with a "Could not render" title.

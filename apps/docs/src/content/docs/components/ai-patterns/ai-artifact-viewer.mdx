@@ -34,12 +34,21 @@ Flat by default and a surface in layered mode. `sunken` (-1) is a soft inset, `r
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| ArtifactViewer | `elevation`, Card props | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
-| ArtifactViewerTitle | `format` | `ReactNode` (shown after the title in mono) | |
-| ArtifactViewerAction | `label` | `string` (tooltip and accessible name) | |
-| ArtifactViewerOpenIn / Download / Expand / Close | `label`, Button props | `string` | |
-| ArtifactViewerContent | | scroll area on `--muted` | |
-| ArtifactViewerPaper | | white page, same in every mode | |
+| ArtifactViewer | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| ArtifactViewer | `…props` | `ComponentProps<typeof Card>` | — |
+| ArtifactViewerTitle | `format` | `ReactNode` | — |
+| ArtifactViewerAction | `label` | `string` | — |
+| ArtifactViewerOpenIn | `label` | `string` | `"Open in"` |
+| ArtifactViewerDownload / Expand / Close | `label` | `string` | `"Download"`, `"Expand"`, `"Close"` |
+| ArtifactViewerOpenIn / Download / Expand / Close | `…props` | `ComponentProps<typeof Button>` | — |
+| ArtifactViewerContent | `…props` | — | — |
+| ArtifactViewerPaper | `…props` | — | — |
+
+Notes:
+- ArtifactViewerTitle `format`: Shown after the title in mono.
+- `label` is the tooltip and accessible name of each action.
+- ArtifactViewerContent: Scroll area on `--muted`
+- ArtifactViewerPaper: White page, same in every mode.
 
 In Vue `ReactNode` props are slots of the same name (the string prop stays as a fallback); in Svelte they accept `string | Snippet`.
 

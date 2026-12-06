@@ -26,8 +26,12 @@ Uses [ansi-to-react](https://www.npmjs.com/package/ansi-to-react) for the colors
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| Terminal | `output`, `isStreaming`, `autoScroll`, `onClear` | `string`, `boolean`, `boolean`, `() => void` | `false`, `true` |
-| TerminalHeader, Title, Status, Actions, CopyButton, ClearButton, Content | | | |
+| Terminal | `output` | `string` | required |
+| Terminal | `isStreaming` | `boolean` | `false` |
+| Terminal | `autoScroll` | `boolean` | `true` |
+| Terminal | `onClear` | `() => void` | — |
+
+These parts add no props of their own: `TerminalHeader`, `Title`, `Status`, `Actions`, `CopyButton`, `ClearButton`, `Content`.
 
 ## ✦ Edmi additions
 - The terminal is always dark in every theme and mode: its colors are fixed `oklch` literals (not tokens).

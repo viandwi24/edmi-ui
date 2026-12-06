@@ -1,6 +1,6 @@
 ---
 title: Chart
-description: A themed ChartContainer that maps series to --chart-N colors, with a shared tooltip and legend.
+description: "Charts built on ChartContainer: series map to --chart-1…5, with the floating Edmi tooltip, legend and the ChartStatWell addition. Recharts in React, Unovis in Vue, LayerChart in Svelte."
 ---
 import ComponentDemo from "../../../../components/ComponentDemo.astro";
 import ComponentInstall from "../../../../components/ComponentInstall.astro";
@@ -68,18 +68,25 @@ Every variant from the Edmi Chart Kit, live in React, Vue and Svelte:
 <ComponentDemo name="chart" demo="chart-donut" />
 
 ## API
-| Prop | Type | Default |
-| --- | --- | --- |
-| `ChartContainer config` | `{ [key]: { label?, icon?, color? \| theme? } }` | required |
-| `ChartTooltipContent indicator` | `dot \| line \| dashed \| none` | `dot` |
-| `ChartTooltipContent hideLabel / hideIndicator` | `boolean` | `false` |
-| `ChartTooltipContent nameKey / labelKey` | `string` | none |
-| `ChartTooltipContent labelFormatter / formatter` | `function` | none |
-| `ChartLegendContent hideIcon / nameKey` | `boolean / string` | `false` |
-| `ChartLegendContent swatch` ✦ (React, Vue) | `square \| line` | `square` |
-| `ChartStatWell active` ✦ | `boolean` | `false` |
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| ChartContainer | `config` | `ChartConfig` | required |
+| ChartContainer | `initialDimension` | `{ width: number; height: number }` | `{ width: 320, height: 200 }` |
+| ChartContainer | `…props` | `ComponentProps<"div">` | none |
+| ChartTooltipContent | `indicator` | `dot \| line \| dashed \| none` | `dot` |
+| ChartTooltipContent | `hideLabel`, `hideIndicator` | `boolean`, `boolean` | `false` |
+| ChartTooltipContent | `nameKey`, `labelKey` | `string`, `string` | none |
+| ChartTooltipContent | `labelFormatter`, `formatter` | `function`, `function` | none |
+| ChartLegendContent | `hideIcon` | `boolean` | `false` |
+| ChartLegendContent | `nameKey` | `string` | none |
+| ChartLegendContent | `swatch` ✦ | `square \| line` | `square` |
+| ChartStatWell | `active` ✦ | `boolean` | `false` |
+| ChartStatWell | `…props` | `ComponentProps<"button">` | none |
 
-Series colour resolves to `var(--color-<key>)`. The React port needs the `recharts` package, Vue `@unovis/vue`, Svelte `layerchart`. Vue's `ChartTooltipContent` takes `formatter(value, key, itemConfig)`; the Svelte `Tooltip` takes a `formatter` snippet.
+Notes:
+- `ChartConfig` is `{ [key]: { label?, icon?, color? \| theme? } }`; series colour resolves to `var(--color-<key>)`.
+- `ChartTooltipContent` and `ChartLegendContent` also take the Recharts tooltip / legend props.
+- The React port needs the `recharts` package, Vue `@unovis/vue`, Svelte `layerchart`.
 
 ## ✦ Edmi additions
 - Series without `color`/`theme` fall back to `--chart-1…5` by order.
@@ -95,3 +102,7 @@ Series colour resolves to `var(--color-<key>)`. The React port needs the `rechar
   <b>1,284</b>
 </ChartStatWell>
 ```
+
+## Framework notes
+- **Vue**: `ChartTooltipContent` takes `formatter(value, key, itemConfig)`.
+- **Svelte**: `ChartLegend` is also exported as `ChartLegendContent`; it takes `keys` (`string[]`, default every config key) next to `hideIcon`, `verticalAlign` (`top` or `bottom`) and `swatch`. The tooltip is `ChartTooltip` (alias `Tooltip`) and takes a `formatter` snippet.

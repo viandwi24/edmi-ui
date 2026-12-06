@@ -32,15 +32,25 @@ Flat by default. `elevation` is forwarded to the card: `sunken` (-1) a soft inse
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| `AgentCard` | `name` | `string` | required |
-| | `address` | `string` (mono sub line) | none |
-| | `tag` | `string` (secondary badge) | none |
-| | `status` | brand badge with a dot, e.g. `Live` (React `ReactNode`, Vue `status` slot, Svelte `string \| Snippet`) | none |
-| | `stats` | `{ label, value }[]` (value: React `ReactNode`, Vue `stat-value` scoped slot, Svelte `string \| number \| Snippet`) | none |
-| | `seed` | `string` identicon seed | `name` |
-| | `elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
-| | `children` ✦ | React children, Vue default slot, Svelte `children` snippet: footer under the stats | none |
-| `AgentIdenticon` | `seed`, `size` | token-coloured 5x5 grid, deterministic per seed | `size` 44 |
+| AgentCard | `name` | `string` | required |
+| AgentCard | `address` | `string` | none |
+| AgentCard | `tag` | `string` | none |
+| AgentCard | `status` | `ReactNode` | none |
+| AgentCard | `stats` | `{ label, value }[]` | none |
+| AgentCard | `seed` | `string` | `name` |
+| AgentCard | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| AgentCard | `children` ✦ | `ReactNode` | none |
+| AgentIdenticon | `seed` | `string` | required |
+| AgentIdenticon | `size` | `number` | `44` |
+
+Notes:
+- AgentCard `address`: Mono sub line.
+- AgentCard `tag`: Secondary badge.
+- AgentCard `status`: Brand badge with a dot, e.g. `Live` (Vue `status` slot, Svelte `string \| Snippet`).
+- AgentCard `stats`: The stat `value` is a Vue `stat-value` scoped slot and a Svelte `string \| number \| Snippet`.
+- AgentCard `seed`: Identicon seed.
+- AgentCard `children`: Footer under the stats (Vue default slot, Svelte `children` snippet).
+- AgentIdenticon `seed`, `size`: Token-coloured 5x5 grid, deterministic per seed.
 
 `AgentIdenticon` is intentionally not merged with the AI pack's Agent Avatar: both are seeded 5x5 identicons, but the identicon here is a full grid painted in neutral token tones (`--muted-foreground-2`, `--muted-foreground`, `--foreground-2`) on a muted tile for list cards, while Agent Avatar is a mirrored 3x5 mark tinted with a chart color. Each keeps its own look.
 

@@ -1,6 +1,6 @@
 ---
 title: Textarea
-description: Multi-line text that grows with its content.
+description: "Multi-line text on the card surface with a focus ring and an aria-invalid state; grows with its content. The elevation prop adds sunken, raised and floating depth."
 ---
 import ComponentDemo from "../../../../components/ComponentDemo.astro";
 import ComponentInstall from "../../../../components/ComponentInstall.astro";
@@ -30,10 +30,10 @@ Same levels as Input: `sunken` (-1, the layered default), `flat`, `raised` (+1),
 <ComponentDemo name="textarea" demo="textarea-elevation" />
 
 ## API
-| Prop | Type | Default |
-| --- | --- | --- |
-| Props | `React.ComponentProps<"textarea">` | none |
-| `elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| Textarea | `…props` | `ComponentProps<"textarea">` | none |
+| Textarea | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
 
 ## ✦ Edmi additions
 - Same elevation levels, halo and invalid state as Input.

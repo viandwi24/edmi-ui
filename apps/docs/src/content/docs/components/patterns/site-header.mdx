@@ -32,16 +32,28 @@ Flat by default. `elevation` sets the depth of the bar; `raised` (+1) and `float
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| `SiteHeader` | `logo` | `ReactNode` (Vue `logo` slot, Svelte snippet) | chart mark |
-| | `name` | `ReactNode` (Vue `name` slot, Svelte `string \| Snippet`) | none |
-| | `href` | `string` | `"/"` |
-| | `lead` | `ReactNode` muted text before `steps` (Vue `lead` slot, Svelte `string \| Snippet`) | none |
-| | `steps` | `{ label, href }[]` (separated by 1px dividers) | `[]` |
-| | `links` | `{ label, href }[]` | `[]` |
-| | `action` | `ReactNode`, usually a `Button` (Vue `action` slot, Svelte snippet receiving `{ elevation }`) | none |
-| | `elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
-| `SiteHeaderBrand` | `logo`, `name`, `href`, `elevation` | as above; the name is not rendered when empty | |
-| `SiteHeaderMark` | `elevation` | raised +1 / floating +2 give the mark the raised face | `"auto"` |
+| SiteHeader | `logo` | `ReactNode` | chart mark |
+| SiteHeader | `name` | `ReactNode` | none |
+| SiteHeader | `href` | `string` | `"/"` |
+| SiteHeader | `lead` | `ReactNode` | none |
+| SiteHeader | `steps` | `{ label, href }[]` | `[]` |
+| SiteHeader | `links` | `{ label, href }[]` | `[]` |
+| SiteHeader | `action` | `ReactNode` | none |
+| SiteHeader | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| SiteHeaderBrand | `logo` | `ReactNode` | — |
+| SiteHeaderBrand | `name` | `string` | — |
+| SiteHeaderBrand | `href` | `string` | `"/"` |
+| SiteHeaderBrand | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | — |
+| SiteHeaderMark | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+
+Notes:
+- SiteHeader `logo`: Vue `logo` slot, Svelte snippet.
+- SiteHeader `name`: Vue `name` slot, Svelte `string \| Snippet`
+- SiteHeader `lead`: Muted text before `steps` (Vue `lead` slot, Svelte `string \| Snippet`)
+- SiteHeader `steps`: Separated by 1px dividers.
+- SiteHeader `action`: Usually a `Button` (Vue `action` slot, Svelte snippet receiving `{ elevation }`)
+- SiteHeaderBrand `logo`, `name`, `href`, `elevation`: As above; the name is not rendered when empty.
+- SiteHeaderMark `elevation`: Raised +1 / floating +2 give the mark the raised face.
 
 Nav hides below `md`.
 

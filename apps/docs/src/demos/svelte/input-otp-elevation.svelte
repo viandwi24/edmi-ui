@@ -9,7 +9,7 @@
 	{#each levels as level (level.value)}
 		<div class="flex flex-col gap-2">
 			<p class="text-xs font-medium text-muted-foreground">{level.label}</p>
-			<InputOTP maxlength={4} pattern={REGEXP_ONLY_DIGITS} elevation={level.value}>
+			<InputOTP aria-label="One-time code" maxlength={4} pattern={REGEXP_ONLY_DIGITS} elevation={level.value}>
 				{#snippet children({ cells })}
 					<InputOTPGroup>
 						{#each cells as cell, i (i)}

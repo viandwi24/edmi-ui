@@ -1,0 +1,154 @@
+/* Tailwind preflight, scoped to registry previews, the landing and every Astro island and every Edmi `[data-slot]` subtree (portalled Dialog/Popover content lands on <body>, outside the island). The docs site does not load
+   the global preflight (Starlight owns its own reset), but registry components assume it: UA button
+   fill/borders, list bullets, link underline and block svg would otherwise leak into previews. Layered
+   in `base`, so every utility in the components still wins. */
+@layer base {
+	:where(
+			.edmi-preview,
+			.edmi-showcase,
+			.edmi-hero,
+			.edmi-footer-wrap,
+			astro-island,
+			[data-slot]
+		)
+		:where(*, ::before, ::after) {
+		border: 0 solid var(--border);
+	}
+	:where(
+			.edmi-preview,
+			.edmi-showcase,
+			.edmi-hero,
+			.edmi-footer-wrap,
+			astro-island,
+			[data-slot]
+		)
+		:where(h1, h2, h3, h4, h5, h6) {
+		font-size: inherit;
+		font-weight: inherit;
+	}
+	:where(
+			.edmi-preview,
+			.edmi-showcase,
+			.edmi-footer-wrap,
+			astro-island,
+			[data-slot]
+		)
+		:where(ul, ol, menu) {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+	:where(
+			.edmi-preview,
+			.edmi-showcase,
+			.edmi-footer-wrap,
+			astro-island,
+			[data-slot]
+		)
+		:where(a) {
+		color: inherit;
+		text-decoration: inherit;
+	}
+	:where(
+			.edmi-preview,
+			.edmi-showcase,
+			.edmi-hero,
+			.edmi-footer-wrap,
+			astro-island,
+			[data-slot]
+		)
+		:where(button, input, select, textarea) {
+		font: inherit;
+		letter-spacing: inherit;
+		color: inherit;
+		background-color: transparent;
+		border-radius: 0;
+		opacity: 1;
+	}
+	:where(
+			.edmi-preview,
+			.edmi-showcase,
+			.edmi-footer-wrap,
+			astro-island,
+			[data-slot]
+		)
+		:where(img, svg, video, canvas, iframe) {
+		display: block;
+		vertical-align: middle;
+	}
+	:where(
+			.edmi-preview,
+			.edmi-showcase,
+			.edmi-footer-wrap,
+			astro-island,
+			[data-slot]
+		)
+		:where(img, video) {
+		max-width: 100%;
+		height: auto;
+	}
+	:where(
+			.edmi-preview,
+			.edmi-showcase,
+			.edmi-footer-wrap,
+			astro-island,
+			[data-slot]
+		)
+		:where(table) {
+		border-collapse: collapse;
+		text-indent: 0;
+		border-color: inherit;
+	}
+	:where(
+			.edmi-preview,
+			.edmi-showcase,
+			.edmi-footer-wrap,
+			astro-island,
+			[data-slot]
+		)
+		:where(textarea) {
+		resize: vertical;
+	}
+	:where(
+			.edmi-preview,
+			.edmi-showcase,
+			.edmi-footer-wrap,
+			astro-island,
+			[data-slot]
+		)
+		:where(code, kbd, samp, pre) {
+		font-family: var(--font-mono);
+		font-size: 1em;
+	}
+	:where(
+			.edmi-preview,
+			.edmi-showcase,
+			.edmi-footer-wrap,
+			astro-island,
+			[data-slot]
+		)
+		:where(strong, b) {
+		font-weight: bolder;
+	}
+}
+
+/* Component preview card */
+.edmi-preview {
+	background-color: var(--background);
+	color: var(--foreground);
+	font-family: "Instrument Sans", system-ui, sans-serif;
+}
+.edmi-preview *,
+.edmi-preview ::before,
+.edmi-preview ::after {
+	box-sizing: border-box;
+}
+/* Default border color for previews, but in `components` (above Starlight, below utilities) so utilities
+   like `border-transparent` / `border-sk-bd` in the registry components still win. */
+@layer components {
+	.edmi-preview *,
+	.edmi-preview ::before,
+	.edmi-preview ::after {
+		border-color: var(--border);
+	}
+}

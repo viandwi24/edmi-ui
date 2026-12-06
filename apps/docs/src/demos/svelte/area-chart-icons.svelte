@@ -141,7 +141,7 @@
 			<div class="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 pt-2.5 text-[12.5px] text-foreground-2">
 				{#each Object.values(config) as item}
 					<div class="flex items-center gap-1.5 [&>svg]:size-3 [&>svg]:text-muted-foreground">
-						<item.icon />
+						<item.icon aria-hidden="true" />
 						{item.label}
 					</div>
 				{/each}

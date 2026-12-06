@@ -13,7 +13,7 @@ import {
 
 <template>
   <Select default-value="nvdax">
-    <SelectTrigger class="w-52">
+    <SelectTrigger aria-label="Token" class="w-52">
       <SelectValue placeholder="Select a token" />
     </SelectTrigger>
     <SelectContent>

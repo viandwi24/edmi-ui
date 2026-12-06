@@ -1,4 +1,7 @@
 <script lang="ts">
+	import SparkleIcon from "phosphor-svelte/lib/Sparkle";
+	import CopyIcon from "phosphor-svelte/lib/Copy";
+	import ThumbsUpIcon from "phosphor-svelte/lib/ThumbsUp";
 	import * as Bubble from "@edmi-svelte/ui/bubble";
 	import { Button } from "@edmi-svelte/ui/button";
 	import * as Message from "@edmi-svelte/ui/message";
@@ -6,7 +9,9 @@
 
 <Message.Group class="w-full max-w-lg gap-5">
 	<Message.Root>
-		<Message.Avatar class="size-6 border border-border bg-brand-soft text-brand-text">✦</Message.Avatar>
+		<Message.Avatar class="size-6 border border-border bg-brand-soft text-brand-text">
+			<SparkleIcon aria-hidden="true" class="size-3" />
+		</Message.Avatar>
 		<Message.Content>
 			<Message.Header>
 				<span class="font-semibold text-foreground">Research agent</span>
@@ -18,8 +23,12 @@
 				</Bubble.Content>
 			</Bubble.Root>
 			<Message.Footer>
-				<Button variant="ghost" size="icon-xs" aria-label="Copy">⧉</Button>
-				<Button variant="ghost" size="icon-xs" aria-label="Like">👍</Button>
+				<Button variant="ghost" size="icon-xs" aria-label="Copy">
+					<CopyIcon aria-hidden="true" />
+				</Button>
+				<Button variant="ghost" size="icon-xs" aria-label="Like">
+					<ThumbsUpIcon aria-hidden="true" />
+				</Button>
 			</Message.Footer>
 		</Message.Content>
 	</Message.Root>

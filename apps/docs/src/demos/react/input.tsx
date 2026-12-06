@@ -4,10 +4,10 @@ export default function Demo() {
 	return (
 		<div className="grid w-full max-w-sm gap-3">
 			<Input placeholder="Magnificent Four" />
-			<Input defaultValue="MAG4" />
+			<Input aria-label="Ticker" defaultValue="MAG4" />
 			<Input placeholder="Invalid" aria-invalid defaultValue="mag 4" />
 			<Input placeholder="Disabled" disabled />
-			<Input type="file" />
+			<Input aria-label="Upload file" type="file" />
 		</div>
 	);
 }

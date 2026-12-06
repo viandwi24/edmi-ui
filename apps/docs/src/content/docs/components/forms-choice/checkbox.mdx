@@ -1,6 +1,6 @@
 ---
 title: Checkbox
-description: Toggle one option on or off; checked state is a solid primary fill, with an indeterminate state for partial selections.
+description: "Toggle one option on or off; checked state is a solid primary fill, with an indeterminate state for partial selections. The elevation prop raises the checked box."
 ---
 import ComponentDemo from "../../../../components/ComponentDemo.astro";
 import ComponentInstall from "../../../../components/ComponentInstall.astro";
@@ -32,14 +32,14 @@ Only the checked (and indeterminate) box rises: `raised` (+1) or `floating` (+2)
 ## API
 Built on Base UI `Checkbox`. Same props as shadcn.
 
-| Prop | Type | Default |
-| --- | --- | --- |
-| `checked` / `defaultChecked` | `boolean` | `false` |
-| `indeterminate` | `boolean` | `false` |
-| `onCheckedChange` | `(checked: boolean, event) => void` | - |
-| `disabled` | `boolean` | `false` |
-| `aria-invalid` | `boolean` | - |
-| `elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| Checkbox | `checked` / `defaultChecked` | `boolean` | `false` |
+| Checkbox | `indeterminate` | `boolean` | `false` |
+| Checkbox | `onCheckedChange` | `(checked: boolean, event) => void` | - |
+| Checkbox | `disabled` | `boolean` | `false` |
+| Checkbox | `aria-invalid` | `boolean` | - |
+| Checkbox | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
 
 ## ✦ Edmi additions
 - Checked and indeterminate use a solid `--primary` fill (`elevation` raises the checked box) with a check/minus icon.

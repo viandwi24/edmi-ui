@@ -22,15 +22,15 @@ import ComponentSource from "../../../../components/ComponentSource.astro";
 <ComponentSource name="scroll-area" />
 
 ## API
-| Prop | Type | Default |
-| --- | --- | --- |
-| `ScrollBar orientation` | `"vertical" \| "horizontal"` | `"vertical"` |
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| ScrollBar | `orientation` | `"vertical" \| "horizontal"` | `"vertical"` |
 
 Size the area with `className` (`h-*`, `w-*`).
 
 ## ✦ Edmi additions
 - Thumb is a 6px `--input` pill with no track.
 
-## Vue / Svelte differences
+## Framework notes
 - **Svelte**: `ScrollArea` takes `orientation="vertical" | "horizontal" | "both"`; there is no separate `ScrollBar` component to add.
 - **Vue**: exports `ScrollBar` like React.

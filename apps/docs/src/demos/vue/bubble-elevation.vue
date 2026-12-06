@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { SmileIcon } from "@lucide/vue";
 import { Bubble, BubbleContent, BubbleReaction, BubbleReactions } from "@edmi-vue/ui/bubble";
 
 const levels = [
@@ -17,6 +18,9 @@ const levels = [
       <BubbleReactions>
         <BubbleReaction active>👍 4</BubbleReaction>
         <BubbleReaction>🚀 2</BubbleReaction>
+        <BubbleReaction aria-label="Add reaction">
+          <SmileIcon class="size-3" />
+        </BubbleReaction>
       </BubbleReactions>
     </Bubble>
     <Bubble variant="secondary">
@@ -24,6 +28,9 @@ const levels = [
       <BubbleReactions :elevation="l.value">
         <BubbleReaction active>👍 4</BubbleReaction>
         <BubbleReaction>🚀 2</BubbleReaction>
+        <BubbleReaction aria-label="Add reaction">
+          <SmileIcon class="size-3" />
+        </BubbleReaction>
       </BubbleReactions>
     </Bubble>
   </div>

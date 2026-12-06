@@ -1,4 +1,6 @@
 <script lang="ts">
+	import SparkleIcon from "phosphor-svelte/lib/Sparkle";
+	import CheckCircleIcon from "phosphor-svelte/lib/CheckCircle";
 	import * as Marker from "@edmi-svelte/ui/marker";
 </script>
 
@@ -7,11 +9,11 @@
 		<Marker.Content>Today</Marker.Content>
 	</Marker.Root>
 	<Marker.Root>
-		<Marker.Icon>✦</Marker.Icon>
+		<Marker.Icon><SparkleIcon aria-hidden="true" /></Marker.Icon>
 		<Marker.Content>Keeper rebalanced MAG4 · 3 trades</Marker.Content>
 	</Marker.Root>
 	<Marker.Root variant="border">
-		<Marker.Icon>✓</Marker.Icon>
+		<Marker.Icon><CheckCircleIcon aria-hidden="true" /></Marker.Icon>
 		<Marker.Content>Transaction confirmed · slot 318,204,551</Marker.Content>
 	</Marker.Root>
 </div>

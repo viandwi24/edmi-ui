@@ -1,4 +1,5 @@
 <script lang="ts">
+	import CaretDownIcon from "phosphor-svelte/lib/CaretDown";
 	import { Button } from "@edmi-svelte/ui/button";
 	import * as ButtonGroup from "@edmi-svelte/ui/button-group";
 </script>
@@ -12,7 +13,9 @@
 	<ButtonGroup.Root>
 		<Button>Join</Button>
 		<ButtonGroup.Separator />
-		<Button size="icon" aria-label="More">▾</Button>
+		<Button size="icon" aria-label="More">
+			<CaretDownIcon aria-hidden="true" />
+		</Button>
 	</ButtonGroup.Root>
 	<ButtonGroup.Root>
 		<ButtonGroup.Text>Amount</ButtonGroup.Text>

@@ -19,6 +19,7 @@ export default function Demo() {
 				<div key={value} className="flex flex-col gap-2">
 					<p className="text-xs font-medium text-muted-foreground">{label}</p>
 					<InputOTP
+						aria-label="One-time code"
 						maxLength={4}
 						pattern={REGEXP_ONLY_DIGITS}
 						elevation={value}

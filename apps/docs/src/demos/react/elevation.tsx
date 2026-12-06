@@ -47,7 +47,7 @@ function Sample() {
 				<CardTitle>Rebalance limits</CardTitle>
 			</CardHeader>
 			<CardContent className="flex flex-col gap-3">
-				<Input defaultValue="5%" />
+				<Input aria-label="Rebalance limit" defaultValue="5%" />
 				<div className="flex gap-2">
 					<Button>Save</Button>
 					<Popover>

@@ -34,12 +34,12 @@ The agent card are flat by default and take the surface level in layered mode (r
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| Agent | `elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
-| AgentHeader | `name`, `model` | `string`, `string` | |
-| AgentInstructions | `children` | `ReactNode` | |
-| AgentTools | `Accordion` props (`multiple`, `defaultValue`) | | |
-| AgentTool | `tool`, `value` | `{ description?, inputSchema?, jsonSchema? }`, `string` | |
-| AgentOutput | `schema` | `string` | |
+| Agent | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| AgentHeader | `name`, `model` | `string`, `string` | — |
+| AgentInstructions | `children` | `ReactNode` | — |
+| AgentTools | `multiple`, `defaultValue` | `boolean`, `string[]` | — |
+| AgentTool | `tool`, `value` | `{ description?, inputSchema?, jsonSchema? }`, `string` | — |
+| AgentOutput | `schema` | `string` | — |
 
 ## ✦ Edmi additions
 - `elevation`: depth of the card (forwarded to the Card).

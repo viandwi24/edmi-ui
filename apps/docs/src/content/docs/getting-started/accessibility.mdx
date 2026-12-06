@@ -1,0 +1,64 @@
+---
+title: Accessibility
+description: "What the primitives provide, what Edmi adds, and the known accessibility gaps."
+---
+
+Edmi components are copied into your project, so accessibility is shared between the primitive library, Edmi's styling
+and your own content.
+
+## What the primitives give you
+
+Interactive components are built on headless primitives that implement WAI-ARIA patterns:
+
+| Framework | Primitives |
+| --- | --- |
+| React | Base UI |
+| Vue | Reka UI |
+| Svelte | Bits UI |
+
+They provide roles and ARIA attributes, focus management (dialogs trap and restore focus, menus move focus) and
+keyboard interaction (arrow keys, Escape, Enter and Space, typeahead) for dialogs, menus, tabs, selects, sliders and similar widgets.
+
+## What Edmi is responsible for
+
+- **Focus-visible ring.** Controls show a ring on keyboard focus, using the `ring` token.
+- **Contrast-tuned tokens.** Text, muted text, borders and status colors are tuned per mode (stone and slate, light and dark). Pair them as the components do; custom accents should be checked.
+- **Solid surfaces.** No transparent fills, so text contrast does not depend on what sits behind a component.
+- **Labels.** Icon-only buttons need an accessible name. Components that ship icon buttons set `aria-label` where the label is known; pass your own where it is not.
+
+## Motion
+
+Animations and transitions respect `prefers-reduced-motion`. Every `animate-*` utility (spinners, pulses, enter and
+exit animations, collapsible and accordion height animations) and every transform, opacity or height transition in the
+registries is paired with a `motion-reduce:` variant, so it stops or becomes instant for visitors who ask for it.
+JS-driven motion follows the same setting: the text shimmer stops sweeping (React and Vue read the preference through
+the motion library, Svelte through a media query). Spinners that stop spinning still carry a text or `aria` state.
+
+Not covered yet: the carousel's slide scrolling (a library option), the persona artwork (Rive) and smooth scrolling in
+the message scroller. If you find another animation that ignores the setting, report it.
+
+## AI components
+
+- **Conversation** is a `role="log"` region, so new messages are announced politely. Message content inside it is not
+  given a second live region, to avoid announcing text twice.
+- **Reasoning** sets `aria-busy` while `isStreaming` and announces "Thinking…" and "Thought for N seconds" through a
+  visually hidden status.
+- **Shimmer** renders `role="status"`; pass `live={false}` (Vue `:live="false"`, Svelte `live={false}`) when it sits
+  inside a control or an existing live region.
+- **Tool** state badges, **Test results** summary and **Terminal** status are `role="status"`. The terminal output is a
+  labelled `role="log"` that is polite and `aria-busy` while `isStreaming`.
+- **Chain of thought**, **Task** and **Queue** content areas announce added items politely, and the active chain step has
+  `aria-current="step"`.
+
+Test your own chat flows with a screen reader: how often announcements fire depends on how you stream content.
+
+## Known gaps
+
+- The workflow canvas uses the flow library's keyboard support (Tab to nodes and edges, arrow keys to move a selection, Delete to remove) and is exposed as a labelled `application`. Kanban columns are `group`/`list` regions with focusable items; they have no drag and drop or keyboard reordering.
+- Charts expose a tooltip on hover; provide a data table or text summary next to important charts.
+- Third-party renderers inside AI items (markdown, Rive artwork in the persona) follow those libraries' accessibility.
+
+## Reporting issues
+
+Open a bug report with the [bug report template](https://github.com/viandwi24/edmi-ui/issues/new?template=bug_report.yml):
+include the component, framework, browser and the assistive technology you used.

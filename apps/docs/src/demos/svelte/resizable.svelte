@@ -6,39 +6,39 @@
 
 <div class="flex w-full shrink-0 flex-col gap-6">
 	<div class="h-[180px] w-full max-w-md">
-	<Resizable.PaneGroup
+	<Resizable.PanelGroup
 		direction="horizontal"
 		class="rounded-xl border border-border bg-card"
 	>
-		<Resizable.Pane defaultSize={60}>
+		<Resizable.Panel defaultSize={60}>
 			<div class={pane}>Chart</div>
-		</Resizable.Pane>
+		</Resizable.Panel>
 		<Resizable.Handle withHandle />
-		<Resizable.Pane defaultSize={40}>
+		<Resizable.Panel defaultSize={40}>
 			<div class={pane}>Order book</div>
-		</Resizable.Pane>
-	</Resizable.PaneGroup>
+		</Resizable.Panel>
+	</Resizable.PanelGroup>
 	</div>
 	<div class="h-[220px] w-full max-w-md">
-	<Resizable.PaneGroup
+	<Resizable.PanelGroup
 		direction="horizontal"
 		class="rounded-xl border border-border bg-card"
 	>
-		<Resizable.Pane defaultSize={30}>
+		<Resizable.Panel defaultSize={30}>
 			<div class={pane}>Sidebar</div>
-		</Resizable.Pane>
+		</Resizable.Panel>
 		<Resizable.Handle withHandle />
-		<Resizable.Pane defaultSize={70}>
-			<Resizable.PaneGroup direction="vertical" class="h-full">
-				<Resizable.Pane defaultSize={60}>
+		<Resizable.Panel defaultSize={70}>
+			<Resizable.PanelGroup direction="vertical" class="h-full">
+				<Resizable.Panel defaultSize={60}>
 					<div class={pane}>Editor</div>
-				</Resizable.Pane>
+				</Resizable.Panel>
 				<Resizable.Handle withHandle />
-				<Resizable.Pane defaultSize={40}>
+				<Resizable.Panel defaultSize={40}>
 					<div class={pane}>Agent log</div>
-				</Resizable.Pane>
-			</Resizable.PaneGroup>
-		</Resizable.Pane>
-	</Resizable.PaneGroup>
+				</Resizable.Panel>
+			</Resizable.PanelGroup>
+		</Resizable.Panel>
+	</Resizable.PanelGroup>
 	</div>
 </div>

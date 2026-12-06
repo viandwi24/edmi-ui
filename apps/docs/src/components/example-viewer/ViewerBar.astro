@@ -1,0 +1,133 @@
+---
+// Toolbar markup of the example viewer (moved into the floating docs header by viewer.ts).
+import { BASE, FRAMEWORK_LABEL, FRAMEWORKS } from "../../config";
+import type { ExampleMeta } from "../../examples";
+
+interface Props {
+	example: ExampleMeta;
+}
+const { example } = Astro.props;
+
+const BASES = ["stone", "slate"];
+const THEMES = ["green", "ocean"];
+const RADII = ["0", "0.3", "0.5", "0.625", "0.75", "1"];
+---
+
+<!-- The bar is moved into the floating docs header (slot `data-header-slot`) by the script below. -->
+<div class="edmi-ex-bar" data-bar>
+	<div class="edmi-ex-title">
+		<a class="edmi-ex-back" href={`${BASE}/examples/`} data-tip="All examples" aria-label="Back to all examples">
+			<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+			<span class="edmi-ex-lbl-sm">Back</span>
+		</a>
+		<span class="edmi-ex-sep" aria-hidden="true"></span>
+		<span class="edmi-ex-name" title={example.title}>{example.title}</span>
+		<span class="edmi-ex-tag">{example.tag}</span>
+	</div>
+	<div class="edmi-ex-actions">
+		<label class="edmi-ex-select edmi-ex-fw edmi-ex-wide">
+			<span class="sr-only">Framework</span>
+			<select data-framework-select aria-label="Framework">
+				{FRAMEWORKS.filter((f) => example.frameworks.includes(f)).map((fw) => (
+					<option value={fw}>{FRAMEWORK_LABEL[fw]}</option>
+				))}
+			</select>
+		</label>
+		<div class="edmi-ex-grp">
+			<button type="button" class="edmi-ex-btn edmi-ex-icon edmi-ex-wide" data-mode-toggle data-tip="Toggle light / dark" aria-label="Toggle light or dark mode">
+				<svg class="edmi-ex-sun" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6 7 7M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"></path></svg>
+				<svg class="edmi-ex-moon" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4 6.5 6.5 0 0 0 20 14.5Z"></path></svg>
+			</button>
+			<div class="edmi-ex-pop">
+				<button type="button" class="edmi-ex-btn edmi-ex-icon edmi-ex-wide" data-panel-toggle="theme" aria-expanded="false" aria-haspopup="true" data-tip="Theme, base and radius" aria-label="Theme, base and radius">
+					<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3Z"></path><circle cx="7.5" cy="11" r="1"></circle><circle cx="10" cy="7" r="1"></circle><circle cx="15" cy="7" r="1"></circle></svg>
+				</button>
+				<div class="edmi-ex-panel edmi-ex-theme" data-panel="theme" hidden>
+					<label class="edmi-ex-select">
+						<span>Base</span>
+						<select data-knob-select="base" aria-label="Base color">
+							{BASES.map((b) => <option value={b}>{b}</option>)}
+						</select>
+					</label>
+					<label class="edmi-ex-select">
+						<span>Theme</span>
+						<select data-knob-select="theme" aria-label="Theme">
+							{THEMES.map((t) => <option value={t}>{t}</option>)}
+						</select>
+					</label>
+					<label class="edmi-ex-select">
+						<span>Radius</span>
+						<select data-knob-select="radius" aria-label="Radius">
+							{RADII.map((r) => <option value={r} selected={r === "0.625"}>{r}</option>)}
+						</select>
+					</label>
+				</div>
+			</div>
+		</div>
+		<div class="edmi-seg edmi-seg-sm edmi-ex-wide edmi-ex-lg" role="group" aria-label="Viewport">
+			<button type="button" data-viewport="100%" aria-label="Desktop, responsive" data-tip="Desktop">
+				<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"></rect><path d="M8 20h8M12 16v4"></path></svg>
+			</button>
+			<button type="button" data-viewport="820" aria-label="Tablet, 820 pixels" data-tip="Tablet 820px">
+				<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"></rect><path d="M11 18h2"></path></svg>
+			</button>
+			<button type="button" data-viewport="390" aria-label="Mobile, 390 pixels" data-tip="Mobile 390px">
+				<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"></rect><path d="M11 18h2"></path></svg>
+			</button>
+		</div>
+		<div class="edmi-seg edmi-seg-sm edmi-ex-zoom edmi-ex-wide edmi-ex-lg" role="group" aria-label="Zoom">
+			<button type="button" data-zoom="out" aria-label="Zoom out" data-tip="Zoom out">
+				<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path></svg>
+			</button>
+			<output class="edmi-ex-zoom-value" data-zoom-label aria-live="polite">100%</output>
+			<button type="button" data-zoom="in" aria-label="Zoom in" data-tip="Zoom in">
+				<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M12 5v14"></path></svg>
+			</button>
+		</div>
+		<button type="button" class="edmi-ex-btn" data-panel-toggle="code" aria-expanded="false" aria-controls="edmi-ex-code" data-tip="View source" aria-label="View source code">
+			<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 8-4 4 4 4M16 8l4 4-4 4M14 5l-4 14"></path></svg>
+			<span class="edmi-ex-lbl-sm">Code</span>
+		</button>
+		<div class="edmi-ex-pop">
+			<button type="button" class="edmi-ex-btn edmi-ex-icon" data-panel-toggle="menu" aria-expanded="false" aria-haspopup="menu" data-tip="More" data-tip-align="end" aria-label="More actions">
+				<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="19" cy="12" r="1.6"></circle></svg>
+			</button>
+			<div class="edmi-ex-panel edmi-ex-menu" data-panel="menu" role="menu" hidden>
+				<label class="edmi-ex-select edmi-ex-narrow">
+					<span>Framework</span>
+					<select data-framework-select aria-label="Framework">
+						{FRAMEWORKS.filter((f) => example.frameworks.includes(f)).map((fw) => (
+							<option value={fw}>{FRAMEWORK_LABEL[fw]}</option>
+						))}
+					</select>
+				</label>
+				<button type="button" role="menuitem" class="edmi-ex-item edmi-ex-narrow" data-mode-toggle>
+					<span>Toggle light / dark</span>
+				</button>
+				<button type="button" role="menuitem" class="edmi-ex-item edmi-ex-narrow" data-open-theme>
+					<span>Theme, base and radius</span>
+				</button>
+				<button type="button" role="menuitem" class="edmi-ex-item" data-open-info>
+					<span>About this example</span>
+				</button>
+				<a role="menuitem" class="edmi-ex-item" data-open href="#" target="_blank" rel="noopener">
+					<span>Open in new tab</span>
+					<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg>
+				</a>
+				<button type="button" role="menuitem" class="edmi-ex-item" data-chrome-hide>
+					<span>Hide the top bar</span>
+					<kbd>Esc</kbd>
+				</button>
+			</div>
+		</div>
+	</div>
+
+	<div class="edmi-ex-panel edmi-ex-info" data-panel="info" hidden>
+		<p class="edmi-ex-info-meta">{example.tag}</p>
+		<p class="edmi-ex-info-desc">{example.description}</p>
+		<p class="edmi-ex-info-uses">
+			Built only from registry items: {example.uses.join(", ")}. Switch the framework to see the same
+			example in React, Vue or Svelte.
+		</p>
+	</div>
+</div>

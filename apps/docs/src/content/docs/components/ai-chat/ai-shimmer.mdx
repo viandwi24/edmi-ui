@@ -24,12 +24,17 @@ Polymorphic (`as`), uses `motion`.
 <ComponentSource name="ai-shimmer" />
 
 ## API
-| Prop | Type | Default |
-| --- | --- | --- |
-| `children` | `string` | |
-| `as` | `ElementType` | `p` |
-| `duration` | `number` (seconds per sweep) | `2` |
-| `spread` | `number` (px per character) | `2` |
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| Shimmer | `children` | `string` | — |
+| Shimmer | `as` | `ElementType` | `p` |
+| Shimmer | `duration` | `number` | `2` |
+| Shimmer | `spread` | `number` | `2` |
+| Shimmer | `live` | `boolean` | `true` |
+
+Notes:
+- Shimmer `duration`: Seconds per sweep.
+- Shimmer `spread`: Px per character.
 
 ## ✦ Edmi additions
 - The sweep is a `--foreground` highlight over `--muted-foreground`, so it reads in light and dark.

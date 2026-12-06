@@ -26,7 +26,7 @@ const config = {
     </CardHeader>
     <CardContent class="flex-1 items-center px-5 pt-2.5 pb-0">
       <ChartContainer :config="config" class="aspect-auto h-auto w-full">
-        <svg viewBox="0 0 256 240" role="img" class="mx-auto aspect-square max-h-60 w-full">
+        <svg viewBox="0 0 256 240" role="img" aria-label="Radial chart, label" class="mx-auto aspect-square max-h-60 w-full">
         <path d="M128.0,12.0A108,108 0 1 1 20.0,120.0" fill="none" stroke="color-mix(in srgb,var(--foreground) 7%,var(--card))" stroke-width="14" stroke-linecap="round" />
         <path d="M128.0,12.0A108,108 0 1 1 20.0,120.0" fill="none" stroke="var(--color-chrome)" stroke-width="14" stroke-linecap="round"><title>Chrome: 275</title></path>
         <text x="120" y="23" text-anchor="end" class="fill-foreground" font-size="11" font-weight="500">Chrome</text>

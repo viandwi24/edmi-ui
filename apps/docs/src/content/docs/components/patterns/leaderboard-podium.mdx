@@ -32,11 +32,16 @@ Flat by default. `elevation` is forwarded to every card: `sunken` (-1) a soft in
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| `LeaderboardPodium` | `entries` | `{ rank: 1 \| 2 \| 3, name, meta?, image?, initials?, href? }[]` | required |
-| | `elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
-| | `variant` ✦ | `"podium" \| "cards"` | `"podium"` |
-| | `valueLabel` / `countLabel` ✦ | label of the `cards` footer stats (Svelte `string \| Snippet`) | `"Value"` / `"Count"` |
-| `entries[]` (`cards`) ✦ | `symbol`, `owner`, `change`, `spark`, `allocation`, `value`, `count` | `cards` variant fields; `spark` renders the `Sparkline` of Index Row and `allocation` the Allocation Bar (`size="sm"`) | |
+| LeaderboardPodium | `entries` | `{ rank: 1 \| 2 \| 3, name, meta?, image?, initials?, href? }[]` | required |
+| LeaderboardPodium | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| LeaderboardPodium | `variant` ✦ | `"podium" \| "cards"` | `"podium"` |
+| LeaderboardPodium | `valueLabel` ✦ | `ReactNode` | `"Value"` |
+| LeaderboardPodium | `countLabel` ✦ | `ReactNode` | `"Count"` |
+| entries[] (cards) ✦ | `symbol`, `owner`, `change`, `spark`, `allocation`, `value`, `count` | `cards` variant fields | — |
+
+Notes:
+- LeaderboardPodium `valueLabel` / `countLabel`: Labels of the `cards` footer stats (Svelte `string \| Snippet`).
+- entries[] (cards): `spark` renders the `Sparkline` of Index Row and `allocation` the Allocation Bar (`size="sm"`).
 
 Order is fixed visually (2, 1, 3) whatever the array order.
 

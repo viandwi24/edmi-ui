@@ -24,11 +24,14 @@ import ComponentSource from "../../../../components/ComponentSource.astro";
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| MessageScrollerProvider | autoScroll | `boolean` | `false` |
-| MessageScrollerItem | messageId | `string` | none |
-| MessageScrollerItem | scrollAnchor | `boolean` | `false` |
-| MessageScrollerButton | direction | `start \| end` | `end` |
-| MessageScrollerButton | variant, size | Button props | `outline`, `sm` |
+| MessageScrollerProvider | `autoScroll` | `boolean` | `false` |
+| MessageScrollerItem | `messageId` | `string` | none |
+| MessageScrollerItem | `scrollAnchor` | `boolean` | `false` |
+| MessageScrollerButton | `direction` | `start \| end` | `end` |
+| MessageScrollerButton | `variant`, `size` | `VariantProps<typeof buttonVariants>["variant"]`, `VariantProps<typeof buttonVariants>["size"]` | `outline`, `sm` |
+
+Notes:
+- `variant` and `size` are passed to the underlying Button.
 
 Built on `@shadcn/react/message-scroller`; the hooks `useMessageScroller`, `useMessageScrollerScrollable` and `useMessageScrollerVisibility` are re-exported.
 

@@ -26,11 +26,20 @@ Built on `badge`, `button`, `carousel` and `hover-card`.
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| InlineCitationCardTrigger | `sources` | `string[]` (URLs; shows the first host and `+N`) | |
-| InlineCitationCarousel | Carousel props | | |
-| InlineCitationCarouselHeader | | arrows left, index right | |
-| InlineCitationSource | `title`, `url`, `description` | `string` | |
-| InlineCitationQuote | | `blockquote` | |
+| InlineCitationCardTrigger | `sources` | `string[]` | — |
+| InlineCitationCarousel | `…props` | `ComponentProps<typeof Carousel>` | — |
+| InlineCitationCarousel | `opts`, `plugins`, `setApi` | Embla `options`, `plugins` and `(api) => void` | none |
+| InlineCitationCarousel | `orientation` | `horizontal \| vertical` | `horizontal` |
+| InlineCitationSource | `title` | `string` | — |
+| InlineCitationSource | `url` | `string` | — |
+| InlineCitationSource | `description` | `string` | — |
+| InlineCitationQuote | — | `blockquote` | — |
+
+These parts add no props of their own: `InlineCitationCarouselHeader`.
+
+Notes:
+- InlineCitationCardTrigger `sources`: URLs; shows the first host and `+N`
+- InlineCitationCarouselHeader: Arrows left, index right.
 
 ## ✦ Edmi additions
 - The hover card opens instantly (no delay) like the stock component and is a solid `--popover` surface.

@@ -14,7 +14,7 @@
 	</Card.Header>
 	<Card.Content class="flex-1 items-center px-5 pt-2.5 pb-0">
 		<Chart.Container {config} class="aspect-auto h-auto w-full">
-			<svg viewBox="0 0 256 240" role="img" class="mx-auto aspect-square max-h-60 w-full">
+			<svg viewBox="0 0 256 240" role="img" aria-label="Radial chart, text" class="mx-auto aspect-square max-h-60 w-full">
 			<path d="M128.0,24.0A96,96 0 0 1 128.0,216.0" fill="none" stroke="var(--color-safari)" stroke-width="14" stroke-linecap="round"><title>Safari: 200</title></path>
 			<text x="128" y="118" text-anchor="middle" class="fill-foreground" font-size="34" font-weight="600" letter-spacing="-1">200</text>
 			<text x="128" y="138" text-anchor="middle" class="fill-muted-foreground" font-size="12">Visitors</text>

@@ -1,6 +1,6 @@
 ---
 title: Speech Input
-description: "Dictation button using the Web Speech API (MediaRecorder fallback) with listening and processing states."
+description: "Dictation button using the Web Speech API (MediaRecorder fallback) with listening and processing states; takes elevation."
 ---
 import ComponentDemo from "../../../../components/ComponentDemo.astro";
 import ComponentInstall from "../../../../components/ComponentInstall.astro";
@@ -32,16 +32,21 @@ The speech button is a Button, so it follows the Button levels: flat by default,
 <ComponentDemo name="ai-speech-input" demo="ai-speech-input-elevation" />
 
 ## API
-| Prop | Type | Default |
-| --- | --- | --- |
-| `onTranscriptionChange` | `(text: string) => void` | |
-| `onAudioRecorded` | `(blob: Blob) => Promise<string>` (MediaRecorder fallback: return the transcript) | |
-| `lang` | `string` | `en-US` |
-| `variant`, `size` | Button props | `outline`, `icon` |
-| `elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| SpeechInput | `onTranscriptionChange` | `(text: string) => void` | — |
+| SpeechInput | `onAudioRecorded` | `(blob: Blob) => Promise<string>` | — |
+| SpeechInput | `lang` | `string` | `en-US` |
+| SpeechInput | `variant` | `ComponentProps<typeof Button>["variant"]` | `outline` |
+| SpeechInput | `size` | `ComponentProps<typeof Button>["size"]` | `icon` |
+| SpeechInput | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+
+Notes:
+- SpeechInput `onAudioRecorded`: The MediaRecorder fallback; return the transcript.
+- `variant` and `size` are passed to the underlying Button.
 
 ## ✦ Edmi additions
 - States follow the board: outline default, `--brand` fill with a solid soft ring and pulsing outlines while listening, spinner while processing, 45% opacity when disabled.
 
 ## Framework notes
-- Vue: `transcriptionChange` event and `on-audio-recorded` prop. Svelte: `onTranscriptionChange` and `onAudioRecorded` props. The mic icon in Vue is `AudioLinesIcon` (the shadcn-vue icon map has no mic icon; with the Phosphor default it renders a microphone).
+- Vue: `transcription-change` event and `on-audio-recorded` prop. Svelte: `onTranscriptionChange` and `onAudioRecorded` props. The mic icon in Vue is `AudioLinesIcon` (the shadcn-vue icon map has no mic icon; with the Phosphor default it renders a microphone).

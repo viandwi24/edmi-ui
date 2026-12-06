@@ -34,10 +34,20 @@ The chip (`PromptInputAgent`) is an outline Button: `raised` and `floating` rais
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| PromptInputAgent | `agent` | `{ id, name, scope?, color? }` | |
-| PromptInputAgent | `elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
-| PromptInputAgentMentions | `agents`, `activeIndex`, `onSelect`, `label` (Vue: `select` event) | list that opens above the nearest `relative` ancestor | |
-| useAgentMention | `agents`, `value`, `onValueChange`, `onAgentSelect` | returns `{ open, onKeyDown, mentions }` | |
+| PromptInputAgent | `agent` | `{ id, name, scope?, color? }` | — |
+| PromptInputAgent | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| PromptInputAgentMentions | `agents` | `PromptInputAgentOption[]` | required |
+| PromptInputAgentMentions | `activeIndex` | `number` | `0` |
+| PromptInputAgentMentions | `onSelect` | `(agent: PromptInputAgentOption) => void` | — |
+| PromptInputAgentMentions | `label` | `string` | `"Agents"` |
+| useAgentMention | `agents` | `PromptInputAgentOption[]` | required |
+| useAgentMention | `value` | `string` | required |
+| useAgentMention | `onValueChange` | `(value: string) => void` | required |
+| useAgentMention | `onAgentSelect` | `(agent: PromptInputAgentOption) => void` | required |
+
+Notes:
+- PromptInputAgentMentions: The list opens above the nearest `relative` ancestor (Vue: `select` event).
+- useAgentMention returns `{ open, onKeyDown, mentions }`.
 
 ## ✦ Edmi additions
 - Put `PromptInputAgent` in `PromptInputHeader`. Typing `@` opens the mention list (arrows, Enter or Tab pick, Escape closes); render it next to `PromptInput`, not inside, because the input group clips overflow.

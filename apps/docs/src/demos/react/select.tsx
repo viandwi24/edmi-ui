@@ -20,7 +20,7 @@ const tokens = [
 export default function Demo() {
 	return (
 		<Select defaultValue="nvdax" items={tokens}>
-			<SelectTrigger className="w-52">
+			<SelectTrigger aria-label="Token" className="w-52">
 				<SelectValue placeholder="Select a token" />
 			</SelectTrigger>
 			<SelectContent alignItemWithTrigger={false}>

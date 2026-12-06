@@ -1,6 +1,6 @@
 ---
 title: Data Table
-description: Table + TanStack Table v9 — filter, faceted filters, sortable columns, column visibility, row selection, row actions and pagination.
+description: "TanStack Table v9 data table: filter input, faceted filters, sortable column headers, column visibility, row selection, row actions and pagination."
 ---
 import ComponentDemo from "../../../../components/ComponentDemo.astro";
 import ComponentInstall from "../../../../components/ComponentInstall.astro";
@@ -43,23 +43,33 @@ The table container stays flat. `elevation` sets the depth of the toolbar and pa
 <ComponentDemo name="data-table" demo="data-table-elevation" />
 
 ## API
-| Prop | Type | Default |
-| --- | --- | --- |
-| `DataTable columns` | `ColumnDef<DataTableFeatures, TData, any>[]` | required |
-| `DataTable data` | `TData[]` | required |
-| `DataTable filterColumn` | `string` (column id) | none (no input) |
-| `DataTable facetedFilters` ✦ | `{ column, title, options? }[]` | none |
-| `DataTable pageSize` | `number` | `10` |
-| `DataTableColumnHeader numeric` ✦ | `boolean` | `false` |
-| `DataTablePagination pageSizes` | `number[]` (the current page size is added if missing) | `[10, 20, 30, 40, 50]` |
-| `elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| DataTable | `columns` | `ColumnDef<DataTableFeatures, TData, any>[]` | required |
+| DataTable | `data` | `TData[]` | required |
+| DataTable | `filterColumn` | `string` (column id) | none (no input) |
+| DataTable | `filterPlaceholder` | `string` | `"Filter…"` |
+| DataTable | `facetedFilters` ✦ | `{ column, title, options? }[]` | none |
+| DataTable | `pageSize` | `number` | `10` |
+| DataTable | `className` | `string` | none |
+| DataTable | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| DataTableColumnHeader | `column`, `title` | `Column`, `string` | required |
+| DataTableColumnHeader | `numeric` ✦ | `boolean` | `false` |
+| DataTablePagination | `table` | `Table` | required |
+| DataTablePagination | `pageSizes` | `number[]` | `[10, 20, 30, 40, 50]` |
+| DataTablePagination | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| DataTableViewOptions | `table` | `Table` | required |
+| DataTableViewOptions | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| DataTableFacetedFilter | `column`, `title`, `options` | `Column`, `string`, `{ label, value }[]` | `title` required |
+| DataTableFacetedFilter | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| DataTableRowActions | `label` | `string` | `"Open menu"` |
 
-Requires `@tanstack/react-table` (v9), and the `table`, `button`, `input`, `checkbox`, `select`, `dropdown-menu` and `badge` items.
+Notes:
+- The current page size is added to `pageSizes` when it is missing.
+- Faceted filter options default to the column's unique values when `options` is omitted.
+- Requires `@tanstack/react-table` (v9) and the `table`, `button`, `input`, `checkbox`, `select`, `dropdown-menu` and `badge` items.
 
 ## ✦ Edmi additions
 - Table sits in a bordered card surface (always flat); selected rows get a soft brand tint.
 - Numbers are mono and right-aligned (`numeric`), deltas use `success`/`destructive` badges.
 - Dashed faceted filter buttons and `DataTableRowActions` match the kit board.
-
-## Vue / Svelte differences
-- **Vue** and **Svelte** include an extra `TableEmpty` part for the no-results row.

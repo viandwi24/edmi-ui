@@ -34,14 +34,21 @@ The card are flat by default and take the surface level in layered mode (raised)
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| Tool | `elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
-| Tool | `open`, `defaultOpen`, `onOpenChange` | collapsible state | closed |
-| ToolHeader | `type`, `state`, `title`, `toolName` | AI SDK `ToolUIPart` / `DynamicToolUIPart` fields | |
-| ToolInput | `input` | `unknown` (shown as JSON) | |
-| ToolOutput | `output`, `errorText` | `unknown`, `string` | |
-| getStatusBadge | `state` | returns the badge for one of the seven AI SDK states | |
+| Tool | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| Tool | `open` | `boolean` | — |
+| Tool | `defaultOpen` | `boolean` | `false` |
+| Tool | `onOpenChange` | `(open: boolean) => void` | — |
+| ToolHeader | `type`, `state`, `title`, `toolName` | `ToolUIPart["type"]`, `ToolUIPart["state"]`, `string`, `string` | — |
+| ToolInput | `input` | `unknown` | — |
+| ToolOutput | `output`, `errorText` | `unknown`, `string` | — |
+| getStatusBadge | `state` | `ToolUIPart["state"]` | — |
+
+Notes:
+- ToolHeader takes the AI SDK `ToolUIPart` / `DynamicToolUIPart` fields.
+- ToolInput `input`: Shown as JSON.
+- getStatusBadge `state`: Returns the badge for one of the seven AI SDK states.
 
 ## ✦ Edmi additions
 - One badge colour per state: pending (secondary), running (info), awaiting approval (warning), responded (secondary), completed (success), denied (outline), error (destructive).
 - The parameters and result render as plain mono blocks on `--muted` (the error block on `--destructive-soft`), so the item does not depend on `ai-code-block`.
-- `elevation` ✦ puts depth on the card (surface role); a nested card drops to flat.
+- elevation ✦ puts depth on the card (surface role); a nested card drops to flat.

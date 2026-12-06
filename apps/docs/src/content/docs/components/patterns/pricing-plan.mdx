@@ -33,13 +33,23 @@ Flat by default. `elevation` is forwarded to the card: `sunken` (-1) a soft inse
 
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| `PricingPlan` | `name` | React `ReactNode`; Vue slot `name` (string prop as fallback); Svelte `string \| Snippet` | required |
-|  | `tagline, price, priceNote` | React `ReactNode`; Vue slots `tagline`, `price`, `price-note` (string props as fallback); Svelte `string \| Snippet` | none |
-|  | `action` | React `ReactNode`; Vue slot `action`; Svelte `action` snippet. Usually a `Button`; buttons there stretch full width | none |
-|  | `features` | React `ReactNode[]`; Vue `string[]`; Svelte `(string \| Snippet)[]` (rich rows: see `feature` below) | none |
-|  | `feature ✦` | Vue scoped slot `feature` (`{ feature, index }`); Svelte snippet `feature(text, index)`. React renders any node directly from `features` | the text |
-|  | `featuresLead ✦` | Lead row above the features. React `ReactNode`; Vue `string` or slot `features-lead`; Svelte `string \| Snippet` | none |
-|  | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| PricingPlan | `name` | `ReactNode` | required |
+| PricingPlan | `tagline` | `ReactNode` | — |
+| PricingPlan | `price` | `ReactNode` | — |
+| PricingPlan | `priceNote` | `ReactNode` | — |
+| PricingPlan | `action` | `ReactNode` | none |
+| PricingPlan | `features` | `ReactNode[]` | none |
+| PricingPlan | `feature` ✦ (Vue slot, Svelte snippet) | `{ feature, index }` | the text |
+| PricingPlan | `featuresLead` ✦ | `ReactNode` | — |
+| PricingPlan | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+
+Notes:
+- PricingPlan `name`: Vue slot `name` (string prop as fallback); Svelte `string \| Snippet`
+- PricingPlan `tagline, price, priceNote`: Vue slots `tagline`, `price`, `price-note` (string props as fallback); Svelte `string \| Snippet`
+- PricingPlan `action`: Vue slot `action`; Svelte `action` snippet. Usually a `Button`; buttons there stretch full width.
+- PricingPlan `features`: Vue `string[]`; Svelte `(string \| Snippet)[]` (rich rows: see `feature` below).
+- PricingPlan `feature ✦`: Vue scoped slot `feature` (`{ feature, index }`); Svelte snippet `feature(text, index)`. React renders any node directly from `features`.
+- PricingPlan `featuresLead ✦`: Lead row above the features (Vue `string` or slot `features-lead`, Svelte `string \| Snippet`).
 
 ## Lead row and rich features ✦
 

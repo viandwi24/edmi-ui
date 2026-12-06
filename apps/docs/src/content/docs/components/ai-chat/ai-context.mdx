@@ -26,13 +26,13 @@ Built on `hover-card` and `progress`; costs come from [tokenlens](https://tokenl
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| Context | `maxTokens`, `usedTokens`, `usage`, `modelId` | `number`, `number`, `LanguageModelUsage`, `string` | |
-| ContextTrigger, ContextContent, ContextContentHeader/Body/Footer | | | |
-| ContextInputUsage, ContextOutputUsage, ContextReasoningUsage, ContextCacheUsage | | | |
+| Context | `maxTokens`, `usedTokens`, `usage`, `modelId` | `number`, `number`, `LanguageModelUsage`, `string` | — |
+
+These parts add no props of their own: `ContextTrigger`, `ContextContent`, `ContextContentHeader/Body/Footer`, `ContextInputUsage`, `ContextOutputUsage`, `ContextReasoningUsage`, `ContextCacheUsage`.
 
 `usage` is the AI SDK v7 `LanguageModelUsage` (`outputTokenDetails.reasoningTokens`, `inputTokenDetails.cacheReadTokens`).
 
-## Vue and Svelte
+## Framework notes
 - `ContextTrigger` renders a ghost button with the ring and percentage; pass your own trigger with `render` (React), the default slot (Vue) or a `child` snippet (Svelte).
 
 ## ✦ Edmi additions

@@ -32,21 +32,27 @@ Flat by default. `elevation` is forwarded to the card (`sunken` -1, `raised` +1,
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| `JoinPanel` | `label` | `ReactNode` (Vue `label` slot, Svelte `string \| Snippet`) | `"Amount"` |
-| | `currency` | `string`, shown in the label and beside the field | none |
-| | `amount` / `defaultAmount` | `string` (Vue `v-model:amount`, Svelte `bind:amount`) | `""` |
-| | `onAmountChange` | `(value: string) => void` | none |
-| | `onMax` / `onJoin` | `() => void` (Vue emits `max` / `join`) | none |
-| | `rows` | `{ label, value }[]`, values mono (Vue `row-label` / `row-value` slots, Svelte `string \| Snippet`) | `[]` |
-| | `joinLabel` | `ReactNode` (Vue `join-label` slot, Svelte `string \| Snippet`) | `"Join"` |
-| | `disabled` | `boolean` | `false` |
-| | `elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
-| | `tabs` ✦ | `{ value, label }[]` mode tabs (Join / Redeem) | none |
-| | `tab` / `defaultTab` ✦, `onTabChange` | controlled tab (Vue `v-model:tab`, Svelte `bind:tab`) | first tab |
-| | `quickAmounts` ✦ | `{ label, value? }[]` chips; no `value` calls `onMax` | none |
-| | `footnote` ✦ | `ReactNode` small centred note under the action (Vue `footnote` slot, Svelte `string \| Snippet`) | none |
-| | `amountSize` ✦ | `"default" \| "lg"` | `"default"` |
-| | `maxLabel` ✦ | plain `Max 1,240` text instead of the Max button (Vue `max-label` slot, Svelte `string \| Snippet`) | none |
+| JoinPanel | `label` | `ReactNode` | `"Amount"` |
+| JoinPanel | `currency` | `string` | none |
+| JoinPanel | `amount`, `defaultAmount` | `string`, `string` | none, `""` |
+| JoinPanel | `onAmountChange` | `(value: string) => void` | none |
+| JoinPanel | `onMax`, `onJoin` | `() => void` | none |
+| JoinPanel | `rows` | `{ label, value }[]` | `[]` |
+| JoinPanel | `joinLabel` | `ReactNode` | `"Join"` |
+| JoinPanel | `disabled` | `boolean` | `false` |
+| JoinPanel | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| JoinPanel | `tabs` ✦ | `{ value, label }[]` | none |
+| JoinPanel | `tab`, `defaultTab` ✦ | `string` | first tab |
+| JoinPanel | `onTabChange` ✦ | `(value: string) => void` | none |
+| JoinPanel | `quickAmounts` ✦ | `{ label, value? }[]` | none |
+| JoinPanel | `footnote` ✦ | `ReactNode` | none |
+| JoinPanel | `amountSize` ✦ | `default \| lg` | `default` |
+| JoinPanel | `maxLabel` ✦ | `ReactNode` | none |
+
+Notes:
+- `rows` values render in mono; `currency` shows in the label and beside the field.
+- `tabs` adds mode tabs (Join / Redeem); a quick amount without a `value` calls `onMax`.
+- `footnote` is a small centred note under the action; `maxLabel` shows plain text such as `Max 1,240` instead of the Max button.
 
 ## Tabs, chips and footnote ✦
 
@@ -56,3 +62,7 @@ The IndexDetail board panel: Join / Redeem tabs, quick-amount chips, a large amo
 
 ## ✦ Edmi additions
 - Estimates are the caller's job: compute `rows` from `amount`.
+
+## Framework notes
+- **Vue**: `label`, `row-label`, `row-value`, `join-label`, `footnote` and `max-label` are slots; `v-model:amount` and `v-model:tab`; actions are the `max` and `join` events.
+- **Svelte**: ReactNode props are `string | Snippet`; `bind:amount` and `bind:tab`; `defaultAmount` and `defaultTab` set the uncontrolled start; actions are `onMax` and `onJoin`.

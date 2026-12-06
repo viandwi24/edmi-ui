@@ -26,9 +26,10 @@ Built on `collapsible`, `tabs` and `badge`.
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| Sandbox | collapsible props | `Collapsible` | `defaultOpen` |
-| SandboxHeader | `title`, `state` | `string`, `ToolUIPart["state"]` | |
-| SandboxContent, SandboxTabs, SandboxTabsBar, SandboxTabsList, SandboxTabsTrigger, SandboxTabContent | | | |
+| Sandbox | `defaultOpen` | `boolean` | `true` |
+| SandboxHeader | `title`, `state` | `string`, `ToolUIPart["state"]` | — |
+
+These parts add no props of their own: `SandboxContent`, `SandboxTabs`, `SandboxTabsBar`, `SandboxTabsList`, `SandboxTabsTrigger`, `SandboxTabContent`.
 
 `state` is the AI SDK tool state: `input-streaming` (Pending), `input-available` (Running), `output-available` (Completed), `output-error` (Error), plus the approval states.
 

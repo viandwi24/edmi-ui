@@ -23,19 +23,26 @@ Edmi ✦ addition. Built on `button` and `dropdown-menu`.
 
 <ComponentSource name="ai-chat-header" />
 
-## API
-| Part | Prop | Type | Default |
-| --- | --- | --- | --- |
-| ChatHeader | `header` props | | |
-| ChatHeaderTitle | | title row | |
-| ChatHeaderProject | `status`, `icon` | `connected \| idle`, `ReactNode` (Vue: default slot, Svelte: children snippet) | `connected` |
-| ChatHeaderMenu | DropdownMenuContent props | chevron with the `DropdownMenuItem`s as children | |
-| ChatHeaderActions | | right side | |
-| ChatHeaderShare | Button props | | `Share` |
-
 ## Elevation ✦
 
 Flat only. The header is a bar with a border; no `elevation` prop.
+
+## API
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| ChatHeader | `…props` | — | — |
+| ChatHeaderTitle | `…props` | — | — |
+| ChatHeaderProject | `status` | `connected \| idle` | `"connected"` |
+| ChatHeaderProject | `icon` | `ReactNode` | — |
+| ChatHeaderMenu | `…props` | — | — |
+| ChatHeaderActions | `…props` | — | — |
+| ChatHeaderShare | `…props` | — | `Share` |
+
+Notes:
+- ChatHeaderTitle: Title row.
+- ChatHeaderProject `status`, `icon`: Vue default slot, Svelte `children` snippet.
+- ChatHeaderMenu: DropdownMenuContent props; a chevron with the `DropdownMenuItem`s as children.
+- ChatHeaderActions: Right side.
 
 ## ✦ Edmi additions
 - Title with a project indicator (dot = connected), a menu chevron, and actions on the right.

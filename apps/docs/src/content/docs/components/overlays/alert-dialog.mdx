@@ -1,6 +1,6 @@
 ---
 title: Alert Dialog
-description: A blocking confirm for destructive or irreversible actions. No close icon; clicking outside does nothing.
+description: "A blocking confirm for destructive or irreversible actions. No close icon; clicking outside does nothing."
 ---
 import ComponentDemo from "../../../../components/ComponentDemo.astro";
 import ComponentInstall from "../../../../components/ComponentInstall.astro";
@@ -30,12 +30,13 @@ Flat by default. On `AlertDialogContent`, `raised` (+1) adds the bevel and `floa
 <ComponentDemo name="alert-dialog" demo="alert-dialog-elevation" />
 
 ## API
-| Prop | Type | Default |
-| --- | --- | --- |
-| `AlertDialogContent size` | `default \| sm` | `default` |
-| `AlertDialogAction` | Button props | `default` variant |
-| `AlertDialogCancel variant / size` | Button props | `outline` / `default` |
-| `elevation` | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| Part | Prop | Type | Default |
+| --- | --- | --- | --- |
+| AlertDialogContent | `size` | `default \| sm` | `default` |
+| AlertDialogAction | `…props` | `ComponentProps<typeof Button>` | `default` variant |
+| AlertDialogCancel | `variant` | `VariantProps<typeof buttonVariants>["variant"]` | `"outline"` |
+| AlertDialogCancel | `size` | `VariantProps<typeof buttonVariants>["size"]` | `"default"` |
+| AlertDialogContent | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
 
 Parts: `AlertDialog`, `AlertDialogTrigger`, `AlertDialogContent`, `AlertDialogHeader`, `AlertDialogMedia`, `AlertDialogTitle`, `AlertDialogDescription`, `AlertDialogFooter`, `AlertDialogCancel`, `AlertDialogAction`.
 

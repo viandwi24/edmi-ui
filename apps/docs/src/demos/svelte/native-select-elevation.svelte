@@ -8,7 +8,7 @@
 	{#each levels as level (level.value)}
 		<div class="flex flex-col gap-2">
 			<p class="text-xs font-medium text-muted-foreground">{level.label}</p>
-			<NativeSelect elevation={level.value} class="w-48">
+			<NativeSelect aria-label="Network" elevation={level.value} class="w-48">
 				<NativeSelectOption value="devnet">Solana devnet</NativeSelectOption>
 				<NativeSelectOption value="mainnet">Mainnet</NativeSelectOption>
 			</NativeSelect>

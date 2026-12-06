@@ -22,7 +22,7 @@ const config = {
     </CardHeader>
     <CardContent class="flex-1 items-center px-5 pt-2.5 pb-0">
       <ChartContainer :config="config" class="aspect-auto h-auto w-full">
-        <svg viewBox="0 0 256 240" role="img" class="mx-auto aspect-square max-h-60 w-full">
+        <svg viewBox="0 0 256 240" role="img" aria-label="Radial chart, shape" class="mx-auto aspect-square max-h-60 w-full">
         <path d="M128.0,28.0A92,92 0 1 1 60.9,183.0" fill="none" stroke="var(--color-safari)" stroke-width="22" stroke-linecap="round"><title>Safari: 1,260</title></path>
         <text x="128" y="118" text-anchor="middle" class="fill-foreground" font-size="30" font-weight="600" letter-spacing="-1">1,260</text>
         <text x="128" y="138" text-anchor="middle" class="fill-muted-foreground" font-size="12">Visitors</text>

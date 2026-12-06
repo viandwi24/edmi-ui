@@ -32,13 +32,18 @@ Flat by default. `elevation` on `Questionnaire` applies to every choice card and
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| Questionnaire | items | `{ name, choices?, required? }[]` | none |
-| Questionnaire | shortcuts | `letters \| numbers` | none |
-| Questionnaire | onSubmit | form event handler | none |
-| QuestionnaireItem | name, multiple, required, invalid | | |
-| QuestionnaireChoice | value | `string` | required |
-| QuestionnairePrevious, Skip, Next, Submit | size, variant | Button props | |
-| Questionnaire | elevation | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+| Questionnaire | `items` | `{ name, choices?, required? }[]` | none |
+| Questionnaire | `shortcuts` | `letters \| numbers` | none |
+| Questionnaire | `onSubmit` | `(event: FormEvent) => void` | none |
+| QuestionnaireItem | `name`, `multiple`, `required`, `invalid` | `string`, `boolean`, `boolean`, `boolean` | — |
+| QuestionnaireChoice | `value` | `string` | required |
+| QuestionnairePrevious | `variant` | `VariantProps<typeof buttonVariants>["variant"]` | `"ghost"` |
+| QuestionnairePrevious | `size` | `VariantProps<typeof buttonVariants>["size"]` | `"default"` |
+| QuestionnaireSkip, QuestionnaireNext, QuestionnaireSubmit | `variant`, `size` | `VariantProps<typeof buttonVariants>["variant"]`, `VariantProps<typeof buttonVariants>["size"]` | Button defaults |
+| Questionnaire | `elevation` ✦ | `"auto" \| "sunken" \| "flat" \| "raised" \| "floating"` | `"auto"` |
+
+Notes:
+- The Previous, Skip, Next and Submit buttons accept every Button prop.
 
 Put a `QuestionnaireInput` inside an item next to its choices for an "Other: ____" answer: typing selects the input and clears the choices, picking a choice selects it again (the typed text is kept but no longer submitted).
 

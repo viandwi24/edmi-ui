@@ -54,7 +54,7 @@ const KcalTooltip = defineComponent({
         h("div", { class: "flex w-full items-center gap-2" }, [
           h("div", {
             class: "size-2 shrink-0 rounded-[2px] bg-(--color-bg)",
-            style: "--color-bg: " + chartColor(props.config, key),
+            style: `--color-bg: ${chartColor(props.config, key)}`,
           }),
           h("span", { class: "flex-1 text-muted-foreground" }, String(props.config[key]?.label)),
           h(

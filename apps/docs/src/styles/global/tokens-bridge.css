@@ -1,0 +1,98 @@
+/* ------------------------------------------------------------------------------------------------
+   Starlight chrome in Edmi tokens. Every --sl-color-* is mapped to a token, so light and dark both
+   follow tokens.css (`.dark` is mirrored from data-theme by the head script in astro.config.mjs).
+   ------------------------------------------------------------------------------------------------ */
+:root {
+	--ink-soft: #3d3c38; /* DESIGN 4.11: marketing/editorial headings, never pure black */
+}
+:root.dark {
+	--ink-soft: var(--foreground);
+}
+:root,
+:root[data-theme="light"],
+:root[data-theme="dark"] {
+	--sl-font: "Instrument Sans", system-ui, sans-serif;
+	--sl-font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+	--sl-color-white: var(--foreground);
+	--sl-color-gray-1: var(--foreground);
+	--sl-color-gray-2: var(--foreground-2);
+	--sl-color-gray-3: var(--muted-foreground);
+	--sl-color-gray-4: var(--muted-foreground-2);
+	--sl-color-gray-5: var(--border);
+	--sl-color-gray-6: var(--muted);
+	--sl-color-gray-7: var(--card);
+	--sl-color-black: var(--background);
+
+	--sl-color-accent-low: var(--accent);
+	--sl-color-accent: var(--primary);
+	--sl-color-accent-high: var(--foreground);
+	--sl-color-text: var(--foreground-2);
+	--sl-color-text-accent: var(--foreground);
+	--sl-color-text-invert: var(--primary-foreground);
+	--sl-color-bg: var(--background);
+	--sl-color-bg-nav: var(--background);
+	--sl-color-bg-sidebar: var(--background);
+	--sl-color-bg-inline-code: var(--muted);
+	--sl-color-bg-accent: var(--primary);
+	--sl-color-hairline: var(--border);
+	--sl-color-hairline-light: var(--border);
+	--sl-color-hairline-shade: var(--border);
+	--sl-color-backdrop-overlay: var(--overlay);
+
+	/* asides + badges use the status palette */
+	--sl-color-blue-low: var(--info-soft);
+	--sl-color-blue: var(--info);
+	--sl-color-blue-high: var(--info-text);
+	--sl-color-green-low: var(--brand-soft);
+	--sl-color-green: var(--brand);
+	--sl-color-green-high: var(--brand-text);
+	--sl-color-orange-low: var(--warning-soft);
+	--sl-color-orange: var(--warning);
+	--sl-color-orange-high: var(--warning-text);
+	--sl-color-red-low: var(--destructive-soft);
+	--sl-color-red: var(--destructive);
+	--sl-color-red-high: var(--destructive-text);
+	--sl-color-purple-low: var(--muted);
+	--sl-color-purple: var(--chart-4);
+	--sl-color-purple-high: var(--foreground-2);
+
+	/* Docs chrome follows the elevation tokens: a hairline for small things, the one soft drop for floating layers. */
+	--sl-shadow-sm: 0 0 1.5px var(--bv-out);
+	--sl-shadow-md: 0 0 1.5px var(--bv-out);
+	--sl-shadow-lg: var(--bv-float);
+
+	/* layout: slim sidebar, wide content, right TOC */
+	--sl-nav-height: 3.5rem;
+	--sl-nav-pad-x: 1.25rem;
+	--sl-sidebar-width: 15.5rem;
+	--sl-sidebar-pad-x: 0.75rem;
+	--sl-content-width: 54rem;
+	--sl-content-pad-x: 1.25rem;
+	--sl-text-body: 0.9375rem;
+	--sl-text-code: 0.8125rem;
+	--sl-line-height: 1.7;
+	--sl-text-h1: 2.5rem;
+	--sl-text-h2: 1.5rem;
+	--sl-text-h3: 1.1875rem;
+	--sl-text-h4: 1rem;
+}
+html {
+	-webkit-font-smoothing: antialiased;
+}
+body {
+	font-family: var(--sl-font);
+	background: var(--background);
+	color: var(--foreground-2);
+}
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}

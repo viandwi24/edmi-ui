@@ -26,10 +26,13 @@ Built on `input-group`.
 ## API
 | Part | Prop | Type | Default |
 | --- | --- | --- | --- |
-| Snippet | `code` | `string` | |
+| Snippet | `code` | `string` | — |
 | SnippetAddon | `align` | `inline-start \| inline-end` | `inline-start` |
-| SnippetCopyButton | `timeout`, `onCopy`, `onError` | `number`, `() => void`, `(error) => void` | `2000` |
-| SnippetText, SnippetInput | | | |
+| SnippetCopyButton | `timeout` | `number` | `2000` |
+| SnippetCopyButton | `onCopy` | `() => void` | — |
+| SnippetCopyButton | `onError` | `(error) => void` | — |
+
+These parts add no props of their own: `SnippetText`, `SnippetInput`.
 
 ## ✦ Edmi additions
 - The input is read-only and mono at 12.5px; the prefix (`$`, `id`) sits in the muted addon.
