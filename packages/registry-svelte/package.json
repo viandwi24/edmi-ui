@@ -1,6 +1,6 @@
 {
 	"name": "@edmi-ui/registry-svelte",
-	"version": "0.6.0",
+	"version": "0.7.0",
 	"description": "Edmi UI registry for Svelte: restyled shadcn-svelte components on Bits UI plus 56 AI components, installable with the shadcn-svelte CLI",
 	"license": "MIT",
 	"files": [

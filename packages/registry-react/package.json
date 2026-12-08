@@ -1,6 +1,6 @@
 {
 	"name": "@edmi-ui/registry-react",
-	"version": "0.6.0",
+	"version": "0.7.0",
 	"description": "Edmi UI registry for React: restyled shadcn/ui components on Base UI plus 56 AI components, installable with the shadcn CLI",
 	"license": "MIT",
 	"files": [
