@@ -1,5 +1,38 @@
 # @edmi-ui/registry-react
 
+## 0.7.0
+
+### Minor Changes
+
+- 0e2971a: Accessibility fixes found by the automated axe run.
+  
+  - `slider`: `aria-label` is now forwarded to every thumb (`"<label> 1"`, `"<label> 2"` for ranges), so thumbs have an accessible name.
+  - `item`: `ItemGroup` uses `role="group"` (was `role="list"`, which requires `listitem` children that `Item` does not render).
+  - `command`: `CommandSeparator` is presentational inside the listbox; Vue `CommandList` gets a default `aria-label`; Svelte `CommandList` wraps its content in the Bits `Viewport` so the input's `aria-controls` resolves.
+  - `stat-tile`: the segmented meter is named after the tile label (override with `meter["aria-label"]`).
+  - `data-table`: the rows-per-page select has an accessible name.
+  - `ai-prompt-input`: the action menu trigger has a default `aria-label`; `ai-code-block`: the language selector trigger has a default `aria-label` (both overridable).
+  - `ai-file-tree`: folder and file items now sit inside valid `tree` / `group` roles.
+  - `ai-chain-of-thought` (React): header and content share one collapsible root, so `aria-controls` points at a real element.
+  - `ai-attachments` (Svelte): the hover-card trigger no longer adds `role="button"` around an attachment that holds a remove button.
+  - `scroll-area` (Svelte) and `ticker-strip`: scrollable regions are keyboard focusable.
+  - `chart` (Vue): `componentToString` no longer consumes a Vue id on the client only, which caused hydration mismatches between the server and client chart ids.
+- 0e2971a: Accessibility: reduced motion and live regions. Every `animate-*` utility and every transform, opacity or height transition now has a `motion-reduce:` variant (stops or becomes instant), and the text shimmer stops sweeping under `prefers-reduced-motion`. `Shimmer` renders `role="status"` (new `live` prop, `false` opts out), `Reasoning` sets `aria-busy` and announces its state, tool state badges, test summary and terminal status are status regions, the terminal output is a labelled `log`, and collapsible task, queue and chain-of-thought content announces added items. The workflow canvas enables keyboard focus for nodes and edges and is a labelled `application` (nodes get a focus ring), `KanbanColumn` / `KanbanItem` render `group` / `list` / `listitem` semantics with focusable items, and the combobox trigger, clear and chip-remove buttons have accessible names.
+- 5056bf0: Vue/Svelte parity: `StepCard` (`index`, `title`, `description`), `FeatureRow` (`index`, `title`) and `PricingPlan` (`name`, `tagline`, `price`, `priceNote`, `features`) accept rich content (Vue slots of the same name, `price-note` for `priceNote`; Svelte `string | Snippet`). String props keep working.
+- 0e2971a: Components are direction-aware: physical left/right utilities were replaced by logical ones (`ms-`/`me-`, `ps-`/`pe-`, `start-`/`end-`, `text-start`, `rounded-s`/`rounded-e`, `border-s`/`border-e`) and directional icons flip under `dir="rtl"`. Left-to-right rendering is unchanged; side-driven placement (Sheet, Drawer, Sidebar, popovers) stays physical.
+
+### Patch Changes
+
+- 0e2971a: Consistency pass across ports. Vue AI events are kebab-case: `SpeechInput` `transcriptionChange` -> `transcription-change`, `StackTrace` `filePathClick` -> `file-path-click`, `MessageBranch` `branchChange` -> `branch-change`, `Persona` `loadError` -> `load-error`. The duplicate state events are removed in favour of `v-model`: `StackTrace` `openChange` -> `v-model` (`update:modelValue`), `WebPreview` `urlChange` -> `v-model:url`, `consoleOpenChange` -> `v-model:console-open`. Vue `ComboboxAnchor` no longer hard-codes `w-[200px]` (set a width with `class`), Vue `Sidebar` gains the `sidebar-gap` / `sidebar-container` data-slots, and Vue `Reasoning` / `ChainOfThought` use the brain glyph like React. React AI parts gain the missing data-slots (`ai-message-response`, `ai-code-block-copy`, `ai-queue-item-image`, `ai-connection`, `ai-voice-selector-{accent,age,attributes,description,gender,name}`).
+  
+  Registry: the `all` (and `edmi`) aggregate now has the same membership in every port: every non-AI item outside the Patterns category (previously Svelte `all` also pulled in every pattern, and React/Vue `all` skipped `data-table` / `date-picker`). Use `patterns` for the patterns. Dependency fixes: Vue/Svelte `menubar` list `elevation`, Vue `ai-prompt-input` lists `button`, unused `checkbox` (data-table), `ai-artifact-card` (ai-artifact-stack) and `elevation` (artifact, node, speech-input, suggestion where not imported) dependencies are dropped, and manifest titles are Title Case.
+- 0e2971a: Item descriptions in the registry now match the docs pages (clearer, accurate for all three ports; Button, Chart, Date Picker and Tooltip reworded). React and Svelte `ai-agent` no longer list the unused `elevation` dependency (Vue keeps it, it imports the type).
+- 037da1d: Open-source readiness: richer npm metadata (description, keywords, homepage, bugs, author) and MIT attribution for shadcn/ui, shadcn-vue and shadcn-svelte in NOTICE and `licenses/`.
+- 0e2971a: Add the `"use client"` directive to `carousel`, `chart`, `elevation` and `bubble` so they work in Next.js server component trees.
+- 2e40a89: Release polish: every published package now ships a LICENSE file, `@edmi-ui/tokens` has a README listing its exports (and no longer publishes its test file), and the registry titles of Inset Panel and Aspect Ratio use Title Case like every other item.
+- 0e2971a: Split two oversized sources into cohesive modules without changing behaviour or the public API. React `ai-prompt-input` now installs several files under `components/ai/prompt-input/` (the import path `@/components/ai/prompt-input` is unchanged; a stale single `components/ai/prompt-input.tsx` from an earlier install should be deleted after re-adding). Vue and Svelte `message-scroller` move their scroll maths and types into separate files in the same folder.
+- 0e2971a: Svelte parity with React/Vue: `Resizable` parts renamed to `Panel`/`PanelGroup` with `resizable-panel(-group)` data-slots (the old `Pane`/`PaneGroup` names stay as deprecated aliases), `DatePicker`/`DateRangePicker` gain `defaultValue`, `onValueChange` and a bindable `ref`, `JoinPanel` gains `defaultAmount`/`defaultTab`, `DataTable` uses the default control height and a bindable `ref`, `Chart` exports `ChartLegend`/`ChartLegendContent`, every AI root part exposes a bindable `ref`, and `Input`/`Textarea`/`Separator` no longer expose a `data-slot` prop. The date pickers set `data-slot="date-picker"` / `"date-range-picker"` in all three ports (React gets `"use client"`), and the tooltip arrow position is aligned across ports.
+
 ## 0.6.0
 
 ### Minor Changes

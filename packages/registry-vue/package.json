@@ -1,6 +1,6 @@
 {
 	"name": "@edmi-ui/registry-vue",
-	"version": "0.6.0",
+	"version": "0.7.0",
 	"description": "Edmi UI registry for Vue: restyled shadcn-vue components on Reka UI plus 56 AI components, installable with the shadcn-vue CLI",
 	"license": "MIT",
 	"files": [
